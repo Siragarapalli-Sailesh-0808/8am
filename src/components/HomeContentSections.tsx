@@ -379,11 +379,11 @@ export function GetStartedSection() {
         <div className="group relative mx-auto w-full max-w-[34rem] overflow-hidden rounded-3xl border border-white/20 bg-white p-3 shadow-[0_24px_70px_rgba(0,0,0,0.25)] sm:p-5">
           <div className="overflow-hidden rounded-2xl">
             <SchoolTechIllustration
-              variant="operations"
+              variant="parent-app"
               className="aspect-[3/2] rounded-2xl transition-transform duration-700 group-hover:scale-105"
             />
           </div>
-          <span className="absolute bottom-7 left-7 rounded-full bg-white px-4 py-2 text-xs font-medium text-[#222222] shadow-lg sm:bottom-9 sm:left-9">
+          <span className="absolute bottom-7 left-7 rounded-full bg-white/80 px-4 py-2 text-xs font-medium text-[#222222] shadow-lg sm:bottom-9 sm:left-9">
             One connected school experience
           </span>
         </div>

@@ -171,10 +171,10 @@ export default function ParentsPageContent() {
             </p>
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-[32rem] overflow-hidden rounded-3xl border border-white/80 bg-white shadow-[0_24px_70px_rgba(34,34,34,0.12)]">
+          <div className="relative z-10 mx-auto w-full max-w-[32rem]">
             <SchoolTechIllustration
               variant="parent-app"
-              className="aspect-[3/2]"
+              className="aspect-[3/2] rounded-3xl"
             />
           </div>
         </div>
@@ -211,13 +211,13 @@ export default function ParentsPageContent() {
             {PARENT_HIGHLIGHTS.map(({ Icon, title, description }) => (
               <article
                 key={title}
-                className="rounded-2xl border border-[#E8E2D3] bg-[#FBF8F1] p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                className="rounded-2xl bg-[#FBF8F1] p-5 text-left sm:p-6"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D8D1C4] bg-white text-[#927000]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F3C844] text-[#222222]">
                     <Icon
                       aria-hidden="true"
-                      className="h-6 w-6"
+                      className="h-5 w-5"
                       strokeWidth={1.6}
                     />
                   </span>
@@ -225,7 +225,7 @@ export default function ParentsPageContent() {
                     {title}
                   </h3>
                 </div>
-                <p className="pt-4 text-sm leading-relaxed text-[#57534E]">
+                <p className="mt-4 text-sm leading-relaxed text-[#57534E]">
                   {description}
                 </p>
               </article>
@@ -265,19 +265,19 @@ export default function ParentsPageContent() {
             {PARENT_INFO_AREAS.map(({ Icon, ...area }) => (
               <article
                 key={area.title}
-                className="rounded-2xl border border-[#E8E2D3] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-6"
+                className="flex items-start gap-4 border-b border-[#E8E2D3] py-5"
               >
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FBF3D5] text-[#927000]">
-                    <Icon aria-hidden="true" className="h-5 w-5" />
-                  </span>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#927000]">
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </span>
+                <div>
                   <h4 className="font-serif text-base font-bold leading-snug text-[#222222]">
                     {area.title}
                   </h4>
+                  <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+                    {area.description}
+                  </p>
                 </div>
-                <p className="text-sm leading-relaxed text-[#57534E]">
-                  {area.description}
-                </p>
               </article>
             ))}
           </div>
@@ -289,11 +289,18 @@ export default function ParentsPageContent() {
         className="scroll-mt-14 bg-white py-14 md:py-20"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2 md:gap-14 md:px-8">
-          <div className="group relative mx-auto w-full max-w-md overflow-hidden rounded-3xl bg-[#FBF8F1]">
-            <SchoolTechIllustration
-              variant="family"
-              className="aspect-[2/3] transition-transform duration-700 group-hover:scale-105"
-            />
+          <div className="relative mx-auto aspect-[9/16] w-full max-w-64 overflow-hidden rounded-[2rem]">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster="/media/portal-poster.jpg"
+              aria-label="Preview of live school transport updates in the parent app"
+              className="h-full w-full object-cover"
+            >
+              <source src="/media/portal.mp4" type="video/mp4" />
+            </video>
           </div>
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
@@ -355,23 +362,23 @@ export default function ParentsPageContent() {
               and updates through the 8am digital experience.
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
             {PARENT_COMMUNICATION.map(({ Icon, title, description }) => (
               <article
                 key={title}
-                className="rounded-2xl border border-[#E2D9C6] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-6"
+                className="flex items-start gap-4 border-l-2 border-[#F3C844] py-3 pl-5"
               >
-                <div className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F3C844] text-[#222222]">
-                    <Icon aria-hidden="true" className="h-5 w-5" />
-                  </span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#927000]">
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </span>
+                <div>
                   <h3 className="font-serif text-base font-bold leading-snug text-[#222222]">
                     {title}
                   </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+                    {description}
+                  </p>
                 </div>
-                <p className="mt-4 pl-[3.75rem] text-sm leading-relaxed text-[#57534E]">
-                  {description}
-                </p>
               </article>
             ))}
           </div>
@@ -380,35 +387,38 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-benefits"
-        className="scroll-mt-14 bg-white py-14 md:py-20"
+        className="scroll-mt-14 bg-[#151515] py-14 md:py-20"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
               MADE FOR YOUR CONVENIENCE
             </p>
             <h2
-              className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+              className="mb-4 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl"
               style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
             >
               Less Searching. More Knowing.
             </h2>
-            <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
+            <p className="text-sm leading-relaxed text-white/70 sm:text-base">
               School-related information should be easy for parents to access
               and understand. 8am aims to make the parent experience more
               convenient through a simple and accessible digital environment.
             </p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PARENT_BENEFITS.map((benefit) => (
+          <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {PARENT_BENEFITS.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="rounded-2xl border border-[#E8E2D3] border-t-4 border-t-[#F3C844] bg-[#FBF8F1] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-6"
+                className="border-t border-white/20 pt-5"
               >
-                <h3 className="mb-2 font-serif text-sm font-bold text-[#222222]">
+                <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#F3C844]">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mb-2 font-serif text-base font-bold text-white">
                   {benefit.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#57534E]">
+                <p className="text-sm leading-relaxed text-white/70">
                   {benefit.description}
                 </p>
               </article>
@@ -419,18 +429,18 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-cta"
-        className="scroll-mt-14 bg-white py-8 md:py-12"
+        className="relative isolate scroll-mt-14 overflow-hidden bg-[#FBF8F1] py-14 md:py-20"
       >
-        <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[28px] bg-[#FBF8F1] px-5 py-14 text-center sm:px-8 md:py-20">
-          <div
-            aria-hidden="true"
-            className="absolute -left-12 -top-14 h-36 w-36 rounded-full bg-[#F3C844] opacity-35 sm:h-48 sm:w-48"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-16 -right-10 h-40 w-40 rounded-full bg-[#F3C844] opacity-35 sm:h-56 sm:w-56"
-          />
-          <div className="relative z-10 mx-auto max-w-3xl">
+        <div
+          aria-hidden="true"
+          className="absolute -left-12 -top-14 h-36 w-36 rounded-full bg-[#F3C844] opacity-35 sm:h-48 sm:w-48"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-16 -right-10 h-40 w-40 rounded-full bg-[#F3C844] opacity-35 sm:h-56 sm:w-56"
+        />
+        <div className="relative z-10 mx-auto max-w-6xl px-5 text-center sm:px-8">
+          <div className="mx-auto max-w-3xl">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               STAY CONNECTED WITH 8AM
             </p>

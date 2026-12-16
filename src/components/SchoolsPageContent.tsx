@@ -10,21 +10,21 @@ import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 
 const SCHOOL_CHALLENGES = [
   {
-    title: "Growing Administrative Responsibilities",
+    title: ["Growing Administrative", "Responsibilities"],
     description: "Managing increasing school activities and information.",
   },
   {
-    title: "Disconnected Information",
+    title: ["Disconnected", "Information"],
     description:
       "Keeping important school-related information organized and accessible.",
   },
   {
-    title: "Coordination Across Teams",
+    title: ["Coordination Across", "Teams"],
     description:
       "Maintaining better coordination among different people within the institution.",
   },
   {
-    title: "Changing Educational Needs",
+    title: ["Changing Educational", "Needs"],
     description:
       "Adapting to new expectations and the growing role of technology in education.",
   },
@@ -200,11 +200,15 @@ export default function SchoolsPageContent() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SCHOOL_CHALLENGES.map((challenge) => (
               <article
-                key={challenge.title}
+                key={challenge.title.join(" ")}
                 className="rounded-2xl border border-[#E8E2D3] border-t-4 border-t-[#F3C844] bg-[#FBF8F1] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-6"
               >
                 <h4 className="font-serif text-base font-bold leading-snug text-[#222222]">
-                  {challenge.title}
+                  {challenge.title.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
                 </h4>
                 <p className="mt-3 text-sm leading-relaxed text-[#57534E]">
                   {challenge.description}

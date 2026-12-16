@@ -3,8 +3,10 @@ import React, { useState, useEffect } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { EMAIL, PHONE_DISPLAY, PHONE_NUMBER, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
+import { FEATURE_SECTIONS } from "@/lib/features";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -14,9 +16,13 @@ const navLinks = [
   { name: "About Us", href: "/company" },
 ];
 const contactLink = { name: "Contact Us", href: "/contact" };
+const featureMenuItems = FEATURE_SECTIONS.flatMap((section) =>
+  section.features.map((feature) => ({ ...feature, sectionId: section.id })),
+);
 
 export default function StickyHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isFeaturesMenuOpen, setIsFeaturesMenuOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -44,8 +50,30 @@ export default function StickyHeader() {
   return (
     <>
       <header className="sticky top-0 z-[100] w-full bg-[#FBF8F1]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 md:px-8">
-          <Link href="/" aria-label="8AM home" className="flex items-center shrink-0">
+        <div
+          className="relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 md:px-8"
+          onMouseLeave={() => setIsFeaturesMenuOpen(false)}
+          onBlur={(event) => {
+            const nextTarget = event.relatedTarget;
+            if (
+              !(nextTarget instanceof Element) ||
+              !nextTarget.closest(
+                "[data-features-menu-trigger], [data-features-menu-panel]",
+              )
+            ) {
+              setIsFeaturesMenuOpen(false);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setIsFeaturesMenuOpen(false);
+          }}
+        >
+          <Link
+            href="/"
+            aria-label="8AM home"
+            onMouseEnter={() => setIsFeaturesMenuOpen(false)}
+            className="flex shrink-0 items-center"
+          >
             <Image
               src="/media/logo-horizontal.webp"
               alt="8AM"
@@ -62,24 +90,106 @@ export default function StickyHeader() {
           >
             {navLinks.map((item) => {
               const isActive = pathname === item.href;
+              const isFeatureLink = item.name === "Features";
               return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`px-1 py-1 text-[9px] font-medium transition-colors md:px-2 md:text-xs ${
-                    isActive
-                      ? "text-[#927000]"
-                      : "text-[#3F3A31]/80 hover:text-[#927000]"
-                  }`}
-                >
-                  {item.name}
-                </Link>
+                <React.Fragment key={item.name}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    aria-expanded={
+                      isFeatureLink ? isFeaturesMenuOpen : undefined
+                    }
+                    aria-controls={
+                      isFeatureLink ? "features-mega-menu" : undefined
+                    }
+                    data-features-menu-trigger={
+                      isFeatureLink ? "" : undefined
+                    }
+                    onMouseEnter={() =>
+                      setIsFeaturesMenuOpen(isFeatureLink)
+                    }
+                    onFocus={() => setIsFeaturesMenuOpen(isFeatureLink)}
+                    onClick={() => {
+                      if (isFeatureLink) setIsFeaturesMenuOpen(false);
+                    }}
+                    className={`px-1 py-1 text-[9px] font-medium transition-colors md:px-2 md:text-xs ${
+                      isActive
+                        ? "text-[#927000]"
+                        : "text-[#3F3A31]/80 hover:text-[#927000]"
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                  {isFeatureLink && (
+                    <AnimatePresence>
+                      {isFeaturesMenuOpen && (
+                        <m.div
+                          id="features-mega-menu"
+                          role="region"
+                          aria-labelledby="features-mega-menu-title"
+                          data-features-menu-panel=""
+                          initial={{ opacity: 0, y: -8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -8 }}
+                          transition={{ duration: 0.18 }}
+                          className="absolute left-1/2 top-[calc(100%+0.5rem)] z-[110] w-[calc(100vw-2rem)] max-w-5xl max-h-[calc(100vh-5rem)] -translate-x-1/2 overflow-y-auto rounded-2xl border border-[#E8E2D3] bg-white shadow-[0_20px_60px_rgba(34,34,34,0.16)] overscroll-contain"
+                        >
+                          <div className="flex items-center justify-between gap-4 border-b border-[#E8E2D3] bg-[#FBF8F1] px-5 py-4 sm:px-6">
+                            <div>
+                              <h2
+                                id="features-mega-menu-title"
+                                className="text-sm font-bold text-[#222222]"
+                              >
+                                Explore all features
+                              </h2>
+                              <p className="mt-1 text-xs text-[#746A55]">
+                                Tools to keep your school community connected.
+                              </p>
+                            </div>
+                            <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-medium text-[#746A55]">
+                              {featureMenuItems.length} features
+                            </span>
+                          </div>
+                          <div className="grid gap-1 p-3 sm:grid-cols-2 sm:p-4">
+                            {featureMenuItems.map((feature) => (
+                              <Link
+                                key={`${feature.sectionId}-${feature.title}`}
+                                href={`/features#${feature.sectionId}`}
+                                onClick={() =>
+                                  setIsFeaturesMenuOpen(false)
+                                }
+                                className="group flex min-w-0 items-start gap-3 rounded-xl p-3 transition-colors hover:bg-[#FBF8F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#927000]"
+                              >
+                                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FBF3D5] text-[#927000] transition-colors group-hover:bg-[#F3C844]">
+                                  <ArrowUpRight
+                                    aria-hidden="true"
+                                    className="h-4 w-4"
+                                  />
+                                </span>
+                                <span className="min-w-0">
+                                  <span className="block text-sm font-semibold leading-snug text-[#222222] group-hover:text-[#927000]">
+                                    {feature.title}
+                                  </span>
+                                  <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-[#746A55]">
+                                    {feature.description}
+                                  </span>
+                                </span>
+                              </Link>
+                            ))}
+                          </div>
+                        </m.div>
+                      )}
+                    </AnimatePresence>
+                  )}
+                </React.Fragment>
               );
             })}
           </nav>
 
-          <div className="hidden items-center gap-1 min-[480px]:flex">
+          <div
+            className="hidden items-center gap-1 min-[480px]:flex"
+            onMouseEnter={() => setIsFeaturesMenuOpen(false)}
+          >
             <Link
               href={contactLink.href}
               aria-current={pathname === contactLink.href ? "page" : undefined}

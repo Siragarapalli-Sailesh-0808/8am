@@ -352,7 +352,7 @@ function ParentAppScene() {
           </div>
         </div>
       </div>
-      <div className="absolute bottom-[13%] right-[8%] hidden rounded-xl border border-white bg-white px-4 py-3 shadow-lg sm:block">
+      <div className="absolute bottom-[13%] right-[8%] hidden rounded-xl border border-white/80 bg-white/80 px-3 py-2 shadow-lg sm:block">
         <p className="text-[9px] font-semibold text-[#222222]">Always in the loop</p>
         <p className="mt-1 text-[8px] text-[#746A55]">Updates when they matter</p>
       </div>
