@@ -153,77 +153,81 @@ function HeroAmbientCanvas() {
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-[#F8F7F2] pt-8 pb-16 md:pt-12 md:pb-24 text-[#222222]">
-      {/* .w-background-video .home-hero_video ambient 3D-feel looping 8AM animation */}
-      <div
-        data-autoplay="true"
-        data-loop="true"
-        data-wf-ignore="true"
-        className="home-hero_video w-background-video w-background-video-atom pointer-events-none"
-      >
-        <HeroAmbientCanvas />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-b from-[#F8F7F2]/30 via-transparent to-[#F8F7F2]/80"
-        />
-      </div>
-
-      {/* Warm Gold Ambient Radial Highlight */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[480px] w-[780px] rounded-full bg-[radial-gradient(circle,rgba(224,177,0,0.16),transparent_68%)]"
-      />
-
-      <div className="relative z-10 mx-auto max-w-4xl px-5 md:px-8">
-        <m.div
-          className="flex flex-col items-center text-center"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <m.div
-            variants={fadeInUp}
-            className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E8E2D3] bg-white px-4 py-1.5 text-xs font-black text-[#222222] shadow-sm"
+    <section className="bg-[#F8F7F2] pb-3 text-[#222222] md:pb-5">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="relative isolate overflow-hidden rounded-b-[28px] bg-[#F8F7F2] pt-8 pb-16 md:pt-12 md:pb-24">
+          {/* .w-background-video .home-hero_video ambient 3D-feel looping 8AM animation */}
+          <div
+            data-autoplay="true"
+            data-loop="true"
+            data-wf-ignore="true"
+            className="home-hero_video w-background-video w-background-video-atom pointer-events-none"
           >
-            <span className="h-2 w-2 rounded-full bg-[#E0B100] animate-pulse" />
-            <span>Unified School Operating System</span>
-          </m.div>
+            <HeroAmbientCanvas />
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-b from-[#F8F7F2]/30 via-transparent to-[#F8F7F2]/80"
+            />
+          </div>
 
-          <m.h1
-            variants={fadeInUp}
-            className="mb-5 text-4xl sm:text-5xl lg:text-[54px] font-black leading-[1.06] tracking-[-0.03em] text-[#222222]"
-          >
-            Run Your Entire School{" "}
-            <span className="text-[#D49B00]">on One Platform.</span>
-          </m.h1>
+          {/* Warm Gold Ambient Radial Highlight */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[480px] w-[780px] rounded-full bg-[radial-gradient(circle,rgba(224,177,0,0.16),transparent_68%)]"
+          />
 
-          <m.p
-            variants={fadeInUp}
-            className="mb-8 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-[#222222]/80 font-semibold"
-          >
-            Centralized school operations, smart LMS learning, AI voice calling, live GPS &amp; RFID
-            bus tracking, and automated fee management—built for modern institutions.
-          </m.p>
-
-          <m.div
-            variants={fadeInUp}
-            className="flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row"
-          >
-            <Link
-              href="/contact"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#222222] px-7 py-4 text-sm font-black text-white shadow-[0_14px_28px_-10px_rgba(34,34,34,0.28)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-black"
+          <div className="relative z-10 mx-auto max-w-4xl px-5 md:px-8">
+            <m.div
+              className="flex flex-col items-center text-center"
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
             >
-              <span>Book a Free Demo</span>
-              <ArrowRight className="h-4 w-4 text-[#FAC515]" />
-            </Link>
-            <a
-              href="#features"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#E0B100]/60 bg-[#FFF4D6] px-7 py-4 text-sm font-black text-[#222222] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#FCE8B2]"
-            >
-              <span>Explore Features</span>
-            </a>
-          </m.div>
-        </m.div>
+              <m.div
+                variants={fadeInUp}
+                className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E8E2D3] bg-white px-4 py-1.5 text-xs font-bold text-[#222222] shadow-sm"
+              >
+                <span className="h-2 w-2 rounded-full bg-[#E0B100] animate-pulse" />
+                <span>Unified School Operating System</span>
+              </m.div>
+
+              <m.h1
+                variants={fadeInUp}
+                className="mb-5 text-4xl sm:text-5xl lg:text-[48px] font-bold leading-[1.06] tracking-[-0.03em] text-[#222222]"
+              >
+                Run Your Entire School{" "}
+                <span className="text-[#D49B00]">on One Platform.</span>
+              </m.h1>
+
+              <m.p
+                variants={fadeInUp}
+                className="mb-8 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-[#222222]/80 font-medium"
+              >
+                Centralized school operations, smart LMS learning, AI voice calling, live GPS &amp; RFID
+                bus tracking, and automated fee management—built for modern institutions.
+              </m.p>
+
+              <m.div
+                variants={fadeInUp}
+                className="flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row"
+              >
+                <Link
+                  href="/contact"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#222222] px-7 py-4 text-sm font-bold text-white shadow-[0_14px_28px_-10px_rgba(34,34,34,0.28)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-black"
+                >
+                  <span>Book a Free Demo</span>
+                  <ArrowRight className="h-4 w-4 text-[#FAC515]" />
+                </Link>
+                <a
+                  href="#features"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#E0B100]/60 bg-[#FFF4D6] px-7 py-4 text-sm font-bold text-[#222222] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#FCE8B2]"
+                >
+                  <span>Explore Features</span>
+                </a>
+              </m.div>
+            </m.div>
+          </div>
+        </div>
       </div>
     </section>
   );

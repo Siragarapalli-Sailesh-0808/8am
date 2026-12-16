@@ -4,6 +4,37 @@
 @theme inline {
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-weight-medium: 400;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 700;
+  --font-weight-black: 800;
+  --text-xs: 0.6875rem;
+  --text-xs--line-height: 0.875rem;
+  --text-sm: 0.75rem;
+  --text-sm--line-height: 1rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.25rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.125rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.25rem;
+  --text-2xl--line-height: 1.75rem;
+  --text-3xl: 1.5rem;
+  --text-3xl--line-height: 2rem;
+  --text-4xl: 1.875rem;
+  --text-4xl--line-height: 2.25rem;
+  --text-5xl: 2.25rem;
+  --text-5xl--line-height: 2.5rem;
+  --text-6xl: 3rem;
+  --text-6xl--line-height: 1;
+  --text-7xl: 3.75rem;
+  --text-7xl--line-height: 1;
+  --text-8xl: 4.5rem;
+  --text-8xl--line-height: 1;
+  --text-9xl: 6rem;
+  --text-9xl--line-height: 1;
 }
 
 :root {
@@ -47,7 +78,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-inter, "Inter", sans-serif);
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.02;
   text-wrap: balance;
@@ -69,9 +100,9 @@ h2 .font-serif {
   font-weight: 400;
 }
 
-.display-xl { font-size: clamp(2.4rem, 5.2vw + 0.5rem, 4.75rem); }
-.display-lg { font-size: clamp(2.1rem, 4.2vw + 0.5rem, 3.75rem); }
-.display-md { font-size: clamp(1.75rem, 3.2vw + 0.5rem, 2.85rem); }
+.display-xl { font-size: clamp(2.2rem, 4.8vw + 0.45rem, 4.25rem); }
+.display-lg { font-size: clamp(1.9rem, 3.8vw + 0.4rem, 3.35rem); }
+.display-md { font-size: clamp(1.6rem, 2.9vw + 0.4rem, 2.55rem); }
 
 @keyframes marquee {
   0% { transform: translate3d(0, 0, 0); }

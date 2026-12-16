@@ -2,7 +2,16 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/parents", "/schools", "/company", "/contact", "/privacy", "/terms"];
+  const routes = [
+    "",
+    "/parents",
+    "/schools",
+    "/features",
+    "/company",
+    "/contact",
+    "/privacy",
+    "/terms",
+  ];
   return routes.map((r) => ({
     url: `${SITE_URL}${r}`,
     lastModified: new Date(),

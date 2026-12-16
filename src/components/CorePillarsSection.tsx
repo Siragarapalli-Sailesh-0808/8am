@@ -102,7 +102,7 @@ export default function CorePillarsSection() {
   return (
     <section
       id="features"
-      className="bg-white border-t border-[#E8E2D3] py-12 md:py-16 px-3 sm:px-5 md:px-8 scroll-mt-20"
+      className="bg-white border-t border-[#E8E2D3] py-12 md:py-16 px-5 md:px-8 scroll-mt-20"
     >
       <div className="mx-auto max-w-5xl">
         {/* Section Header */}

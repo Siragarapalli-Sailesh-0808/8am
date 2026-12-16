@@ -52,8 +52,8 @@ export default function PlatformHighlights() {
   const CurrentIcon = current.icon;
 
   return (
-    <section id="workflow" className="bg-[#F8F7F2] py-20 md:py-28 px-5 md:px-8 scroll-mt-20">
-      <div className="mx-auto max-w-6xl">
+    <section id="workflow" className="bg-[#F8F7F2] py-20 md:py-28 scroll-mt-20">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-2 text-sm font-black tracking-wide text-[#B48200]">
             A Day on 8AM

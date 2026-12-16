@@ -31,8 +31,8 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-white py-20 md:py-28 px-5 md:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section className="bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <p className="mb-3 text-sm font-black tracking-wide text-[#B48200]">FAQs</p>
