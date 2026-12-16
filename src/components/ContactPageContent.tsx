@@ -1,0 +1,325 @@
+import {
+  ArrowDown,
+  ArrowRight,
+  CalendarDays,
+  Clock3,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
+import Link from "next/link";
+import ContactEnquiryForm from "@/components/ContactEnquiryForm";
+import { EMAIL, PHONE_DISPLAY, PHONE_NUMBER } from "@/lib/site";
+
+const faqs = [
+  {
+    question: "What is 8am?",
+    answer:
+      "8am is a digital school management platform designed to support educational institutions and their communities.",
+  },
+  {
+    question: "Who can use 8am?",
+    answer:
+      "Schools, administrators, staff members, and parents can use the platform according to their assigned access.",
+  },
+  {
+    question: "How can our school get started?",
+    answer:
+      "Contact our team or submit a demo request to learn more about the platform.",
+  },
+  {
+    question: "How can I request a product demonstration?",
+    answer:
+      "Use the Book a Demo option on our website to share your institution's details and request a personalized walkthrough.",
+  },
+];
+
+const contactItems = [
+  {
+    title: "Email Us",
+    description: EMAIL,
+    href: `mailto:${EMAIL}`,
+    Icon: Mail,
+  },
+  {
+    title: "Call Us",
+    description: PHONE_DISPLAY,
+    href: `tel:${PHONE_NUMBER}`,
+    Icon: Phone,
+  },
+  {
+    title: "Office Address",
+    description: "Please email us for office details.",
+    Icon: MapPin,
+  },
+  {
+    title: "Working Hours",
+    description: "Please contact us to confirm availability.",
+    Icon: Clock3,
+  },
+];
+
+export default function ContactPageContent() {
+  return (
+    <>
+      <section
+        id="contact-hero"
+        className="relative isolate overflow-hidden bg-[#FBF8F1]"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#F3C844]/20 blur-3xl"
+        />
+        <div className="relative mx-auto grid min-h-[calc(88svh-3.5rem)] max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1fr_0.85fr] md:px-8 md:py-20">
+          <div className="relative z-10">
+            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+              GET IN TOUCH
+            </p>
+            <h1 className="mb-5 max-w-xl font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
+              We&apos;d Love to Hear From You.
+            </h1>
+            <p className="mb-7 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+              Have questions about 8am or want to explore how it can support
+              your institution? Our team is here to help you.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="#contact-info"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#222222] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#927000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000]"
+              >
+                Contact Our Team
+                <ArrowDown
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform group-hover:translate-y-1"
+                />
+              </Link>
+              <Link
+                href="/demo"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D8D1C4] bg-white/70 px-6 py-3.5 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000]"
+              >
+                <CalendarDays aria-hidden="true" className="h-4 w-4" />
+                Book a Demo
+              </Link>
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="relative mx-auto w-full max-w-[28rem] py-6"
+          >
+            <div className="absolute inset-4 rounded-[2.5rem] bg-[#F3C844]/25 blur-xl" />
+            <div className="relative rounded-[2rem] border border-white bg-white p-5 shadow-[0_30px_90px_rgba(34,34,34,0.12)] sm:p-7">
+              <div className="mb-7 flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#927000]">
+                    8am
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-[#222222]">
+                    Let&apos;s connect
+                  </p>
+                </div>
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF4D6] text-[#927000]">
+                  <MessageCircle aria-hidden="true" className="h-6 w-6" />
+                </span>
+              </div>
+              <div className="space-y-3">
+                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#F3F0E8] px-4 py-3 text-xs leading-relaxed text-[#57534E]">
+                  Looking for a more connected school experience?
+                </div>
+                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#222222] px-4 py-3 text-xs leading-relaxed text-white">
+                  We&apos;re here to hear what your institution needs.
+                </div>
+                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#F3F0E8] px-4 py-3 text-xs leading-relaxed text-[#57534E]">
+                  Great things start with a conversation.
+                </div>
+              </div>
+              <div className="mt-6 flex items-center gap-2 border-t border-[#EEE8DC] pt-5">
+                <span className="h-2 w-2 rounded-full bg-[#E0B100]" />
+                <span className="text-[11px] text-[#746A55]">
+                  Ready to help you get started
+                </span>
+              </div>
+            </div>
+            <span className="absolute -bottom-1 -right-2 flex h-14 w-14 items-center justify-center rounded-full border-4 border-[#FBF8F1] bg-[#E0B100] text-[#222222] shadow-lg">
+              <Mail aria-hidden="true" className="h-6 w-6" />
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="contact-intro"
+        className="scroll-mt-16 bg-white py-14 md:py-20"
+      >
+        <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
+          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+            LET&apos;S CONNECT
+          </p>
+          <h2 className="mx-auto mb-4 max-w-3xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+            Every Great Connection Starts with a Conversation.
+          </h2>
+          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+            Whether you have a question, need more information, or want to
+            discuss your requirements, we&apos;re happy to connect with you.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="contact-info"
+        className="scroll-mt-16 bg-[#F3F0E8] py-14 md:py-20"
+      >
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+                REACH OUT TO US
+              </p>
+              <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+                We&apos;re Just a Message Away.
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-[#57534E]">
+              Choose the way that works best for you. We&apos;ll be glad to
+              connect.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {contactItems.map(({ title, description, href, Icon }) => (
+              <article
+                key={title}
+                className="group rounded-2xl border border-[#E8E2D3] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9BF6E] hover:shadow-lg sm:p-6"
+              >
+                <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#927000] transition-colors group-hover:bg-[#E0B100] group-hover:text-[#222222]">
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </span>
+                <h3 className="mb-2 text-sm font-semibold text-[#222222]">
+                  {title}
+                </h3>
+                {href ? (
+                  <a
+                    className="break-words text-sm leading-relaxed text-[#57534E] underline decoration-[#D9BF6E] underline-offset-4 transition-colors hover:text-[#927000]"
+                    href={href}
+                  >
+                    {description}
+                  </a>
+                ) : (
+                  <p className="text-sm leading-relaxed text-[#57534E]">
+                    {description}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="contact-form"
+        className="scroll-mt-16 bg-white py-14 md:py-20"
+      >
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.75fr_1.25fr] md:gap-16 md:px-8">
+          <div className="md:sticky md:top-28 md:self-start">
+            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+              SEND US AN ENQUIRY
+            </p>
+            <h2 className="mb-4 max-w-md font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+              Tell Us How We Can Help.
+            </h2>
+            <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
+              Please share your details and message. Our team will get in touch
+              with you.
+            </p>
+            <div className="mt-7 rounded-2xl bg-[#FBF8F1] p-5">
+              <p className="text-sm font-semibold text-[#222222]">
+                Prefer to email us directly?
+              </p>
+              <a
+                className="mt-2 inline-flex items-center gap-2 text-sm text-[#927000] underline decoration-[#D9BF6E] underline-offset-4"
+                href={`mailto:${EMAIL}`}
+              >
+                <Mail aria-hidden="true" className="h-4 w-4" />
+                {EMAIL}
+              </a>
+            </div>
+          </div>
+          <div className="rounded-3xl border border-[#E8E2D3] bg-[#FBF8F1] p-5 sm:p-8 md:p-10">
+            <ContactEnquiryForm />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="contact-faq"
+        className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20"
+      >
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="mb-9 max-w-2xl">
+            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+              NEED HELP?
+            </p>
+            <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+              Common Questions, Clear Answers.
+            </h2>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {faqs.map(({ question, answer }) => (
+              <article
+                key={question}
+                className="rounded-2xl border border-[#E8E2D3] bg-white p-5 transition-colors hover:border-[#D9BF6E] sm:p-6"
+              >
+                <h3 className="mb-3 text-base font-semibold leading-snug text-[#222222]">
+                  {question}
+                </h3>
+                <p className="text-sm leading-relaxed text-[#57534E]">
+                  {answer}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="contact-cta"
+        className="relative isolate overflow-hidden bg-[#222222] py-14 text-white md:py-20"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute -left-20 -top-28 h-80 w-80 rounded-full border border-white/10"
+        />
+        <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
+          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
+            HERE WHEN YOU&apos;RE READY
+          </p>
+          <h2 className="mb-4 font-serif text-3xl font-bold leading-tight sm:text-4xl">
+            Have Something in Mind? Let&apos;s Talk.
+          </h2>
+          <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
+            We&apos;re ready to understand your requirements and help you
+            explore the right digital experience with 8am.
+          </p>
+          <div className="flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              href="/demo"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#F3C844] px-6 py-3.5 text-sm font-semibold text-[#222222] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              Book a Demo
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+              />
+            </Link>
+            <Link
+              href="#contact-form"
+              className="inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              Send an Enquiry
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -12,7 +12,7 @@ export default function BookDemoCTA() {
           fees, and transport tools in 8AM.
         </p>
         <Link
-          href="/contact"
+          href="/demo"
           className="inline-flex items-center justify-center rounded-xl bg-[#222222] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-black"
         >
           Book a demo

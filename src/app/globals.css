@@ -66,7 +66,14 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-text-size-adjust: 100%;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -74,6 +81,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter, "Inter", sans-serif);
   overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 h1, h2, h3, h4, h5, h6 {

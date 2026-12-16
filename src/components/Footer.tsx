@@ -1,141 +1,119 @@
-import React from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { Phone, MapPin, Mail, MessageCircle } from "lucide-react";
-import {
-  EMAIL,
-  PHONE_DISPLAY,
-  PHONE_NUMBER,
-  whatsappLink,
-} from "@/lib/site";
+import Link from "next/link";
+import { EMAIL, PHONE_NUMBER } from "@/lib/site";
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "Schools", href: "/schools" },
+  { label: "Parents", href: "/parents" },
+  { label: "Features", href: "/features" },
+  { label: "About Us", href: "/company" },
+  { label: "Contact Us", href: "/contact" },
+];
 
-  const footerLinkGroups = [
-    {
-      title: "Platform",
-      links: [
-        { name: "Core Features", href: "/features" },
-      ],
-    },
-    {
-      title: "Portals",
-      links: [
-        { name: "School Portal", href: "/schools" },
-        { name: "Parent Portal", href: "/parents" },
-      ],
-    },
-    {
-      title: "Company",
-      links: [
-        { name: "About Us", href: "/company" },
-        { name: "Contact Us", href: "/contact" },
-      ],
-    },
-    {
-      title: "Legal",
-      links: [
-        { name: "Privacy Policy", href: "/privacy" },
-        { name: "Terms of Service", href: "/terms" },
-        { name: "Compliance", href: "/privacy#grievance" },
-      ],
-    },
-  ];
+const socialNetworks = ["LinkedIn", "Instagram", "Facebook"];
 
+const footerLinkClass =
+  "text-sm text-[#57534E] transition-colors hover:text-[#927000]";
+
+export default function Footer() {
   return (
-    <footer className="border-t border-[#E8E2D3] bg-white py-12 text-[#222222] md:py-14">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="grid gap-10 border-b border-[#E8E2D3] pb-10 md:grid-cols-[1.5fr_1fr]">
-          <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center">
+    <footer className="relative isolate overflow-hidden bg-[#FBF8F1] text-[#222222]">
+      <div
+        aria-hidden="true"
+        className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-20 sm:h-72 sm:w-72"
+      />
+      <div className="relative mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-14">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-b border-[#E8E2D3] pb-10 lg:grid-cols-[1.3fr_repeat(4,minmax(0,1fr))]">
+          <div className="col-span-2 lg:col-span-1">
+            <Link href="/" className="mb-4 inline-flex items-center">
               <Image
                 src="/media/logo-horizontal.webp"
-                alt="8AM"
+                alt="8am"
                 width={576}
                 height={176}
-                className="h-9 w-auto object-contain"
+                className="h-10 w-auto object-contain"
               />
             </Link>
-            <p className="max-w-xs text-sm font-medium leading-relaxed text-[#57534E]">
-              Centralized school management, smart academics &amp; LMS, AI communication, live bus tracking, and smart fees in one unified platform.
+            <p className="max-w-xs text-sm leading-relaxed text-[#57534E]">
+              Empowering Education Through Technology.
             </p>
-            <div className="max-w-xs border border-[#E8E2D3] bg-[#FAFAF8] p-3 text-[11px] leading-relaxed text-[#57534E]">
-              <p className="mb-3">
-                © {currentYear} Dotmornings Technologies Private Limited. All rights reserved.
-              </p>
-              <p className="flex items-start gap-2">
-                <MapPin size={14} className="mt-0.5 shrink-0 text-[#B48200]" />
-                <span>Rajahmundry, Andhra Pradesh - 533104</span>
-              </p>
-            </div>
           </div>
 
+          <nav aria-label="Quick Links">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em]">
+              Quick Links
+            </h2>
+            <ul className="space-y-3">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className={footerLinkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <div>
-            <h2 className="mb-5 text-[10px] font-black uppercase tracking-[0.12em] text-[#222222]">
-              Contact
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em]">
+              Get in Touch
             </h2>
             <ul className="space-y-3">
               <li>
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="flex items-start gap-2 text-sm font-medium text-[#57534E] transition-colors hover:text-[#B48200]"
-                >
-                  <Mail size={14} className="mt-0.5 shrink-0" />
-                  <span className="break-all">{EMAIL}</span>
+                <a href={`mailto:${EMAIL}`} className={footerLinkClass}>
+                  Email Us
                 </a>
               </li>
               <li>
-                <a
-                  href={`tel:${PHONE_NUMBER}`}
-                  className="flex items-center gap-2 text-sm font-medium text-[#57534E] transition-colors hover:text-[#B48200]"
-                >
-                  <Phone size={14} className="shrink-0" />
-                  {PHONE_DISPLAY}
+                <a href={`tel:${PHONE_NUMBER}`} className={footerLinkClass}>
+                  Call Us
                 </a>
               </li>
               <li>
-                <a
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm font-medium text-[#57534E] transition-colors hover:text-[#128C7E]"
-                >
-                  <MessageCircle size={14} className="shrink-0" />
-                  WhatsApp
-                </a>
+                <Link href="/demo" className={footerLinkClass}>
+                  Book a Demo
+                </Link>
               </li>
             </ul>
           </div>
+
+          <div>
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em]">
+              Follow Us
+            </h2>
+            <ul className="space-y-3">
+              {socialNetworks.map((network) => (
+                <li key={network} className={footerLinkClass}>
+                  {network}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <nav aria-label="Legal">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em]">
+              Legal
+            </h2>
+            <ul className="space-y-3">
+              <li>
+                <Link href="/privacy" className={footerLinkClass}>
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className={footerLinkClass}>
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
 
-        <nav
-          aria-label="Footer"
-          className="grid grid-cols-2 gap-x-8 gap-y-10 pt-8 sm:grid-cols-4"
-        >
-          {footerLinkGroups.map((group) => (
-            <div key={group.title}>
-              <h2 className="mb-5 text-[10px] font-black uppercase tracking-[0.12em] text-[#222222]">
-                {group.title}
-              </h2>
-              <ul className="space-y-3">
-                {group.links.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="text-sm font-medium text-[#57534E] transition-colors hover:text-[#B48200]"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
+        <p className="pt-6 text-center text-xs text-[#746A55] sm:text-left">
+          © 2026 8am. All Rights Reserved.
+        </p>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}
