@@ -11,18 +11,17 @@ const INTRODUCTION_HIGHLIGHTS = [
   {
     Icon: Network,
     title: "One Connected Environment",
-    description: "A unified digital experience for the school community.",
+    description: "Connected school community.",
   },
   {
     Icon: GraduationCap,
     title: "Designed for Education",
-    description: "Built around the needs of modern educational institutions.",
+    description: "Built for modern education.",
   },
   {
     Icon: Sparkles,
     title: "Technology with Purpose",
-    description:
-      "Making everyday educational experiences simpler and more accessible.",
+    description: "Simpler, accessible learning.",
   },
 ];
 
@@ -73,7 +72,7 @@ export default function IntroductionSection() {
       id="what-is-8am"
       className="scroll-mt-14 bg-white pt-12 pb-6 md:pt-20 md:pb-10"
     >
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             INTRODUCING 8AM
@@ -97,14 +96,11 @@ export default function IntroductionSection() {
             involved.
           </p>
         </div>
-        <div
-          className="mt-10 grid gap-4 md:mt-14 md:gap-12"
-          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))" }}
-        >
+        <div className="mt-10 grid grid-cols-2 gap-4 md:mt-14 md:grid-cols-3 md:gap-4">
           {INTRODUCTION_HIGHLIGHTS.map(({ Icon, ...highlight }, index) => (
             <article
               key={highlight.title}
-              className={`mx-auto w-full max-w-xs text-center ${
+              className={`mx-auto w-full px-0 text-center sm:px-2 ${
                 index === 2 ? "col-span-full md:col-span-1" : ""
               }`}
             >
@@ -121,7 +117,7 @@ export default function IntroductionSection() {
               >
                 {highlight.title}
               </h3>
-              <p className="text-left text-[11px] leading-relaxed text-[#706A60] sm:text-sm">
+              <p className="whitespace-nowrap text-center text-[9px] leading-relaxed text-[#706A60] sm:text-xs">
                 {highlight.description}
               </p>
             </article>
