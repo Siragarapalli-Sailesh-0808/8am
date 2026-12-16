@@ -165,7 +165,7 @@ export default function DemoPageContent() {
         className="scroll-mt-16 bg-[#222222] py-14 text-white md:py-20"
       >
         <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.78fr_1.22fr] md:items-start md:gap-16 md:px-8">
-          <div className="md:sticky md:top-28">
+          <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
               WHAT TO EXPECT
             </p>
@@ -205,7 +205,7 @@ export default function DemoPageContent() {
         className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20"
       >
         <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.72fr_1.28fr] md:gap-14 md:px-8">
-          <div className="md:sticky md:top-28 md:self-start">
+          <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               REQUEST YOUR DEMO
             </p>

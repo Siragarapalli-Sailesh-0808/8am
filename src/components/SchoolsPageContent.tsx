@@ -32,20 +32,24 @@ const SCHOOL_CHALLENGES = [
 
 const SCHOOL_ADVANTAGES = [
   {
+    Icon: Building2,
     title: "Centralized Administration",
     description:
       "Maintain a more organized approach to managing school operations.",
   },
   {
+    Icon: Users,
     title: "Improved Coordination",
     description:
       "Support smoother coordination between school management and staff.",
   },
   {
+    Icon: ClipboardList,
     title: "Better Information Access",
     description: "Make essential institutional information easier to access.",
   },
   {
+    Icon: GraduationCap,
     title: "Organized Academic Operations",
     description:
       "Create a more structured approach to managing academic activities.",
@@ -167,54 +171,65 @@ export default function SchoolsPageContent() {
         id="understanding-schools"
         className="scroll-mt-14 bg-white py-14 md:py-20"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               UNDERSTANDING SCHOOLS
             </p>
             <h2
-              className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+              className="mb-5 max-w-xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
             >
               Every School Has Unique Needs. We Understand Them.
             </h2>
-            <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
               Running a school involves coordinating people, information, and
               everyday responsibilities. As institutions grow, maintaining
               consistency and keeping everything organized can become
               increasingly challenging.
             </p>
-            <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
+            <p className="mt-4 border-l-2 border-[#F3C844] pl-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
               8am is designed with these everyday school requirements in mind,
               offering a digital environment that supports a more structured
               and connected way of working.
             </p>
           </div>
 
-          <h3
-            className="mb-5 mt-10 text-center font-serif text-xl font-bold text-[#222222] sm:text-2xl md:mt-12 md:mb-7"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
-          >
-            Common Challenges Schools Face
-          </h3>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SCHOOL_CHALLENGES.map((challenge) => (
-              <article
-                key={challenge.title.join(" ")}
-                className="rounded-2xl border border-[#E8E2D3] border-t-4 border-t-[#F3C844] bg-[#FBF8F1] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-6"
+          <div className="lg:pt-2">
+            <div className="mb-2 flex items-center justify-between border-b border-[#E8E2D3] pb-4">
+              <h3
+                className="font-serif text-xl font-bold text-[#222222] sm:text-2xl"
+                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
               >
-                <h4 className="font-serif text-base font-bold leading-snug text-[#222222]">
-                  {challenge.title.map((line) => (
-                    <span key={line} className="block">
-                      {line}
+                Common Challenges Schools Face
+              </h3>
+              <span className="ml-3 shrink-0 text-[10px] font-semibold tracking-[0.14em] text-[#927000]">
+                04 AREAS
+              </span>
+            </div>
+            <div className="grid sm:grid-cols-2">
+              {SCHOOL_CHALLENGES.map((challenge, index) => (
+                <article
+                  key={challenge.title.join(" ")}
+                  className={`border-b border-[#E8E2D3] py-5 sm:py-6 ${
+                    index % 2 === 0 ? "sm:pr-6" : "sm:pl-6"
+                  }`}
+                >
+                  <div className="mb-3 flex items-center gap-3">
+                    <span className="font-serif text-2xl leading-none text-[#C3A642]">
+                      0{index + 1}
                     </span>
-                  ))}
-                </h4>
-                <p className="mt-3 text-sm leading-relaxed text-[#57534E]">
-                  {challenge.description}
-                </p>
-              </article>
-            ))}
+                    <span className="h-px flex-1 bg-[#E8E2D3]" />
+                  </div>
+                  <h4 className="font-serif text-base font-bold leading-snug text-[#222222] sm:text-lg">
+                    {challenge.title.join(" ")}
+                  </h4>
+                  <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+                    {challenge.description}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -223,19 +238,21 @@ export default function SchoolsPageContent() {
         id="school-operations"
         className="scroll-mt-14 bg-[#FBF8F1] py-14 md:py-20"
       >
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
-          <div>
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              SIMPLIFY YOUR SCHOOL OPERATIONS
-            </p>
-            <h2
-              className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
-            >
-              Bring Your School&apos;s Everyday Activities into One Organized
-              Space.
-            </h2>
-            <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="grid gap-8 border-b border-[#E2D9C6] pb-8 md:grid-cols-[1fr_0.85fr] md:items-end md:gap-14 md:pb-10">
+            <div>
+              <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+                SIMPLIFY YOUR SCHOOL OPERATIONS
+              </p>
+              <h2
+                className="max-w-2xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              >
+                Bring Your School&apos;s Everyday Activities into One Organized
+                Space.
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
               Give your school management team a more convenient way to oversee
               institutional activities. With 8am, schools can move towards a
               structured digital environment where essential information and
@@ -243,34 +260,31 @@ export default function SchoolsPageContent() {
             </p>
           </div>
 
-          <div>
-            <h3
-              className="mb-5 font-serif text-xl font-bold text-[#222222] sm:text-2xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
-            >
-              Key Advantages
-            </h3>
-            <div className="divide-y divide-[#E2D9C6] border-y border-[#E2D9C6]">
-              {SCHOOL_ADVANTAGES.map((advantage) => (
-                <article
-                  key={advantage.title}
-                  className="flex items-start gap-4 border-b border-[#E2D9C6] py-5 last:border-b-0"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 h-3 w-3 shrink-0 rounded-full bg-[#F3C844]"
-                  />
-                  <div>
-                    <h4 className="font-serif text-base font-bold leading-snug text-[#222222]">
-                      {advantage.title}
-                    </h4>
-                    <p className="pt-2 text-sm leading-relaxed text-[#57534E]">
-                      {advantage.description}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
+          <h3
+            className="mb-5 mt-7 font-serif text-lg font-bold text-[#222222] sm:mt-9 sm:text-xl"
+            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+          >
+            Key Advantages
+          </h3>
+          <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+            {SCHOOL_ADVANTAGES.map(({ Icon, ...advantage }, index) => (
+              <article
+                key={advantage.title}
+                className={`border-t border-[#E2D9C6] pt-5 ${
+                  index > 0 ? "lg:border-l lg:pl-6" : ""
+                }`}
+              >
+                <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#F3C844]/25 text-[#927000]">
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </span>
+                <h4 className="font-serif text-base font-bold leading-snug text-[#222222] sm:text-lg">
+                  {advantage.title}
+                </h4>
+                <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+                  {advantage.description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

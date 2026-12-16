@@ -220,7 +220,7 @@ export default function ContactPageContent() {
         className="scroll-mt-16 bg-white py-6 md:py-10"
       >
         <div className="mx-auto grid max-w-6xl gap-3 px-5 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10 md:px-8">
-          <div className="md:sticky md:top-28 md:self-start">
+          <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               SEND US AN ENQUIRY
             </p>

@@ -44,6 +44,22 @@ export interface FeatureSection {
   features: PlatformFeature[];
 }
 
+export type FeatureGroupIcon =
+  | "building"
+  | "community"
+  | "bus"
+  | "learning"
+  | "voice";
+
+export interface FeatureGroup {
+  id: string;
+  title: string;
+  description: string;
+  icon: FeatureGroupIcon;
+  sectionIds: string[];
+  features: PlatformFeature[];
+}
+
 export const FEATURE_SECTIONS: FeatureSection[] = [
   {
     id: "school-administration",
@@ -244,3 +260,61 @@ export const FEATURE_SECTIONS: FeatureSection[] = [
     ],
   },
 ];
+
+const FEATURE_GROUP_CONFIG: Omit<FeatureGroup, "features">[] = [
+  {
+    id: "school-operations",
+    title: "School Operations",
+    description:
+      "Administration, access controls, and a clear view of school activity.",
+    icon: "building",
+    sectionIds: ["school-administration", "dashboard-reports"],
+  },
+  {
+    id: "people-communication",
+    title: "People & Communication",
+    description:
+      "Organize student, staff, and family information with school communication.",
+    icon: "community",
+    sectionIds: ["people-management", "communication"],
+  },
+  {
+    id: "transport-connectivity",
+    title: "Transport & Connectivity",
+    description:
+      "Manage routes, live tracking, identification cards, and connected devices.",
+    icon: "bus",
+    sectionIds: ["transportation", "rfid-devices"],
+  },
+  {
+    id: "academics-finance",
+    title: "Academics & Finance",
+    description:
+      "Support digital learning, student progression, and fee administration.",
+    icon: "learning",
+    sectionIds: ["academic-management", "fee-management"],
+  },
+  {
+    id: "intelligent-automation",
+    title: "AI & Automation",
+    description:
+      "Use voice-based tools for routine communication and attendance follow-up.",
+    icon: "voice",
+    sectionIds: ["ai-automation"],
+  },
+];
+
+export const FEATURE_GROUPS: FeatureGroup[] = FEATURE_GROUP_CONFIG.map(
+  (group) => ({
+    ...group,
+    features: group.sectionIds.flatMap((sectionId) => {
+      const section = FEATURE_SECTIONS.find(
+        (candidate) => candidate.id === sectionId,
+      );
+      if (!section) {
+        throw new Error(`Unknown feature section: ${sectionId}`);
+      }
+      return section.features;
+    }),
+  }),
+);

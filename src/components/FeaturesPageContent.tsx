@@ -5,6 +5,7 @@ import {
   Bus,
   Building2,
   ChartNoAxesCombined,
+  ChevronDown,
   ContactRound,
   GraduationCap,
   MapPinned,
@@ -27,6 +28,7 @@ import {
   type FeatureSection,
   type PlatformFeature,
 } from "@/lib/features";
+import FeatureGroupsSection from "@/components/FeatureGroupsSection";
 
 const FEATURE_ICONS: Record<FeatureIcon, LucideIcon> = {
   building: Building2,
@@ -749,11 +751,25 @@ export default function FeaturesPageContent() {
         </div>
       </section>
 
-      <div id="platform-features" className="scroll-mt-16">
-        {FEATURE_SECTIONS.map((section) => (
-          <FeatureSectionView key={section.id} section={section} />
-        ))}
-      </div>
+      <FeatureGroupsSection />
+
+      <details className="group bg-white">
+        <summary className="mx-auto flex max-w-6xl cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-sm font-semibold text-[#222222] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#927000] md:px-8">
+          <span>View full feature details</span>
+          <ChevronDown
+            aria-hidden="true"
+            className="h-4 w-4 shrink-0 text-[#927000] transition-transform group-open:rotate-180"
+          />
+        </summary>
+        <div className="border-t border-[#E8E2D3]">
+          {FEATURE_SECTIONS.map((section) => (
+            <FeatureSectionView
+              key={section.id}
+              section={{ ...section, id: `all-${section.id}` }}
+            />
+          ))}
+        </div>
+      </details>
 
       <section
         id="features-cta"

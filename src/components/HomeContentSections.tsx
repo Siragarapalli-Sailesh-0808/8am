@@ -136,7 +136,7 @@ export function Why8amSection() {
       className="scroll-mt-14 bg-[#F3F0E8] py-14 md:py-20"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div>
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             WHY 8AM
           </p>
