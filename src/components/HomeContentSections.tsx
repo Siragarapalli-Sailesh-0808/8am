@@ -133,7 +133,7 @@ export function Why8amSection() {
   return (
     <section
       id="why-8am"
-      className="scroll-mt-14 bg-[#FBF8F1] py-14 md:py-20"
+      className="scroll-mt-14 bg-[#F3F0E8] py-14 md:py-20"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
@@ -187,57 +187,74 @@ export function ExperienceSection() {
   return (
     <section
       id="8am-experience"
-      className="relative isolate scroll-mt-14 overflow-hidden bg-[#222222] py-14 text-white md:py-20"
+      className="relative isolate scroll-mt-14 overflow-hidden bg-[#FBF8F1] py-14 text-[#222222] md:py-20"
     >
       <div
         aria-hidden="true"
-        className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 md:h-96 md:w-96"
+        className="absolute -right-32 -top-40 h-80 w-80 rounded-full bg-[#F3C844]/15 blur-3xl md:h-[28rem] md:w-[28rem]"
       />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-20 -right-16 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 md:h-96 md:w-96"
-      />
-      <div className="relative z-10 mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-        <div className="max-w-xl">
-          <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
-            THE 8AM EXPERIENCE
-          </p>
-          <h2
-            className="mb-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
-          >
-            One Platform. A More Organized School Environment.
-          </h2>
-          <p className="text-sm leading-relaxed text-white/75 sm:text-base">
-            From the beginning of the school day to its closing hours, 8am
-            provides a digital space to keep school activities organized and
-            information accessible.
-          </p>
-          <Link
-            href="#platform-highlights"
-            className="mt-7 inline-flex w-fit items-center gap-2 rounded-lg bg-[#F3C844] px-5 py-3 text-sm font-semibold text-[#222222] transition-all hover:-translate-y-0.5 hover:bg-[#F7D66B]"
-          >
-            Explore the 8am Platform
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Link>
+      <div className="relative mx-auto max-w-6xl px-5 md:px-8">
+        <div className="grid gap-8 border-b border-[#E5DDCE] pb-9 md:grid-cols-[1.05fr_0.95fr] md:items-end md:gap-16 md:pb-12">
+          <div>
+            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+              THE 8AM EXPERIENCE
+            </p>
+            <h2
+              className="max-w-2xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
+              One Platform. A More Organized School Environment.
+            </h2>
+          </div>
+          <div>
+            <p className="max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+              From the beginning of the school day to its closing hours, 8am
+              provides a digital space to keep school activities organized and
+              information accessible.
+            </p>
+            <Link
+              href="#platform-highlights"
+              className="mt-6 inline-flex w-fit items-center gap-2 rounded-lg bg-[#222222] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#4A4538] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000]"
+            >
+              Explore the 8am Platform
+              <ArrowRight aria-hidden="true" className="h-4 w-4 text-[#F3C844]" />
+            </Link>
+          </div>
         </div>
 
         <div
           id="platform-highlights"
-          className="scroll-mt-20 space-y-3 rounded-3xl border border-white/10 bg-white/[0.04] p-4 sm:p-6"
+          className="scroll-mt-20 grid gap-8 pt-8 md:grid-cols-3 md:gap-0 md:pt-10"
         >
-          <p className="mb-4 px-2 text-xs font-semibold tracking-wide text-[#F3C844]">
-            Explore the platform
-          </p>
-          {EXPERIENCE_HIGHLIGHTS.map((highlight) => (
+          {EXPERIENCE_HIGHLIGHTS.map((highlight, index) => (
             <article
               key={highlight.title}
-              className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 transition-all duration-300 hover:translate-x-1 hover:bg-white/[0.1] sm:p-5"
+              className={`${
+                index === 0
+                  ? "md:pr-8"
+                  : index === 1
+                    ? "md:border-l md:border-[#E5DDCE] md:px-8"
+                    : "md:border-l md:border-[#E5DDCE] md:pl-8"
+              }`}
             >
-              <h3 className="font-serif text-base font-bold text-white sm:text-lg">
+              <div className="mb-5 flex items-center justify-between">
+                <span className="font-serif text-5xl font-bold leading-none text-[#E5D7AE] sm:text-6xl">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E5DDCE] bg-white text-[#927000]">
+                  {index === 0 ? (
+                    <Network aria-hidden="true" className="h-5 w-5" />
+                  ) : index === 1 ? (
+                    <Sparkles aria-hidden="true" className="h-5 w-5" />
+                  ) : (
+                    <GraduationCap aria-hidden="true" className="h-5 w-5" />
+                  )}
+                </span>
+              </div>
+              <h3 className="font-serif text-lg font-bold text-[#222222] sm:text-xl">
                 {highlight.title}
               </h3>
-              <p className="pt-3 text-sm leading-relaxed text-white/70">
+              <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
                 {highlight.description}
               </p>
             </article>

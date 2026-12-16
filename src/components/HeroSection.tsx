@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="bg-white">
+    <section data-no-scroll-reveal className="bg-white">
       <div className="relative isolate flex min-h-[calc(100svh-3.5rem)] items-start justify-center overflow-hidden rounded-b-[28px] bg-[#FBF8F1] text-[#222222]">
         <div
           aria-hidden="true"

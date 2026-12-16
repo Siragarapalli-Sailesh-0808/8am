@@ -58,73 +58,73 @@ export default function ContactEnquiryForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="block text-sm font-medium text-[#222222]">
+      <form onSubmit={handleSubmit} className="space-y-2 sm:space-y-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-4">
+          <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
             Full Name <span className="text-[#927000]">*</span>
             <input
               autoComplete="name"
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20 sm:py-2.5"
               name="name"
               placeholder="Your name"
               required
             />
           </label>
-          <label className="block text-sm font-medium text-[#222222]">
+          <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
             Email Address <span className="text-[#927000]">*</span>
             <input
               autoComplete="email"
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20 sm:py-2.5"
               name="email"
               placeholder="you@school.com"
               required
               type="email"
             />
           </label>
-          <label className="block text-sm font-medium text-[#222222]">
+          <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
             Phone Number
             <input
               autoComplete="tel"
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20 sm:py-2.5"
               name="phone"
               placeholder="+91"
               type="tel"
             />
           </label>
-          <label className="block text-sm font-medium text-[#222222]">
+          <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
             School / Organization Name
             <input
               autoComplete="organization"
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20 sm:py-2.5"
               name="organization"
               placeholder="Your institution"
             />
           </label>
         </div>
 
-        <label className="block text-sm font-medium text-[#222222]">
+        <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
           Subject <span className="text-[#927000]">*</span>
           <input
-            className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+            className="mt-1 w-full rounded-xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20 sm:py-2.5"
             name="subject"
             placeholder="What would you like to discuss?"
             required
           />
         </label>
 
-        <label className="block text-sm font-medium text-[#222222]">
+        <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
           Your Message <span className="text-[#927000]">*</span>
           <textarea
-            className="mt-2 min-h-36 w-full resize-y rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm leading-relaxed text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+            className="mt-1 min-h-20 w-full resize-y rounded-xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm leading-relaxed text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20 sm:min-h-24 sm:py-2.5"
             name="message"
             placeholder="Share a little about what you need..."
             required
-            rows={5}
+            rows={3}
           />
         </label>
 
         <button
-          className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#222222] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#927000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000] sm:w-auto"
+          className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#222222] px-6 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#927000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000] sm:w-auto sm:py-2.5"
           type="submit"
         >
           Submit Enquiry
@@ -133,7 +133,7 @@ export default function ContactEnquiryForm() {
             className="h-4 w-4 transition-transform group-hover:translate-x-1"
           />
         </button>
-        <p className="text-xs leading-relaxed text-[#746A55]">
+        <p className="text-[10px] leading-relaxed text-[#746A55] sm:text-xs">
           Submitting opens a prefilled email draft. Your enquiry is sent only
           after you send that email.
         </p>

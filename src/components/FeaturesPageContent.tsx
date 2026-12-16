@@ -136,12 +136,12 @@ const FEATURE_LAYOUTS: Record<
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-16 md:px-8">
         <FeatureIntro section={section} dark />
-        <div className="space-y-3">
+        <div className="divide-y divide-white/15">
           {section.features.map((feature) => (
             <FeatureCard
               key={feature.title}
               feature={feature}
-              className="rounded-2xl border border-white/15 bg-white/[0.06] p-5 transition-colors hover:bg-white/[0.1] sm:p-6"
+              className="py-6 first:pt-0 last:pb-0"
               titleClassName="text-white"
               descriptionClassName="text-white/70"
               iconClassName="bg-white/10 text-[#F3C844]"
@@ -162,14 +162,12 @@ const FEATURE_LAYOUTS: Record<
           <FeatureIntro section={section} centered />
         </div>
         <div className="grid gap-4 md:grid-cols-3">
-          {section.features.map((feature, index) => (
+          {section.features.map((feature) => (
             <FeatureCard
               key={feature.title}
               feature={feature}
-              className={`min-h-56 rounded-3xl border border-[#E8E2D3] bg-white p-6 shadow-[0_12px_34px_rgba(34,34,34,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(34,34,34,0.1)] ${
-                index === 1 ? "md:translate-y-6" : ""
-              }`}
-              iconClassName="bg-[#FFF4D6] text-[#927000]"
+              className="border-t-2 border-[#E0B100] pt-5"
+              iconClassName="rounded-full bg-[#FFF4D6] text-[#927000]"
             />
           ))}
         </div>
@@ -181,25 +179,17 @@ const FEATURE_LAYOUTS: Record<
     <section id={section.id} className="scroll-mt-16 bg-white py-14 md:py-20">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-16 md:px-8">
         <FeatureIntro section={section} />
-        <div className="grid gap-4">
+        <div className="space-y-5 md:pl-8">
           {section.features.map((feature, index) => (
             <FeatureCard
               key={feature.title}
               feature={feature}
-              className={`rounded-3xl p-6 transition-transform duration-300 hover:translate-x-1 sm:p-8 ${
+              className={`max-w-[95%] border border-[#E8E2D3] p-5 sm:p-6 ${
                 index === 0
-                  ? "bg-[#FFF4D6]"
-                  : "bg-[#222222] shadow-[0_18px_40px_rgba(34,34,34,0.12)]"
+                  ? "rounded-2xl rounded-bl-sm bg-[#FFF4D6]"
+                  : "ml-auto rounded-2xl rounded-br-sm bg-[#FBF8F1]"
               }`}
-              titleClassName={index === 0 ? "text-[#222222]" : "text-white"}
-              descriptionClassName={
-                index === 0 ? "text-[#57534E]" : "text-white/75"
-              }
-              iconClassName={
-                index === 0
-                  ? "bg-white text-[#927000]"
-                  : "bg-white/10 text-[#F3C844]"
-              }
+              iconClassName="rounded-full bg-[#FFF4D6] text-[#927000]"
             />
           ))}
         </div>
@@ -210,11 +200,11 @@ const FEATURE_LAYOUTS: Record<
   reports: (section) => (
     <section
       id={section.id}
-      className="scroll-mt-16 overflow-hidden bg-[#FBF8F1] py-14 md:py-20"
+      className="scroll-mt-16 overflow-hidden bg-[#FBF8F1] py-10 md:py-14"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-2 md:gap-16 md:px-8">
-        <div className="rounded-[2rem] border border-white bg-white p-5 shadow-[0_24px_70px_rgba(34,34,34,0.1)] sm:p-8">
-          <div className="mb-7 flex items-center justify-between gap-4">
+      <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-2 md:gap-10 md:px-8">
+        <div className="rounded-[2rem] border border-white bg-white p-4 shadow-[0_18px_48px_rgba(34,34,34,0.08)] sm:p-6">
+          <div className="mb-5 flex items-center justify-between gap-4">
             <div>
               <p className="text-xs font-medium text-[#746A55]">
                 School overview
@@ -223,34 +213,66 @@ const FEATURE_LAYOUTS: Record<
                 Activity at a glance
               </p>
             </div>
-            <ChartNoAxesCombined
-              aria-hidden="true"
-              className="h-6 w-6 text-[#927000]"
-            />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
+              <ChartNoAxesCombined aria-hidden="true" className="h-5 w-5" />
+            </span>
           </div>
           <div
             aria-hidden="true"
-            className="flex h-36 items-end gap-3 rounded-2xl bg-[#F3F0E8] p-5 sm:h-48 sm:gap-5 sm:p-7"
+            className="rounded-2xl bg-[#F3F0E8] p-3 sm:p-4"
           >
-            {["h-1/3", "h-2/3", "h-1/2", "h-5/6", "h-3/5", "h-full"].map(
-              (height, index) => (
-                <span
-                  key={`${height}-${index}`}
-                  className={`flex-1 rounded-t-md ${
-                    index === 3 ? "bg-[#E0B100]" : "bg-[#E8E2D3]"
-                  } ${height}`}
-                />
-              ),
-            )}
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <p className="text-[9px] font-semibold tracking-[0.15em] text-[#746A55] sm:text-[10px]">
+                WEEKLY ACTIVITY
+              </p>
+              <p className="text-[9px] font-medium text-[#927000] sm:text-[10px]">
+                MON — SAT
+              </p>
+            </div>
+            <div className="relative">
+              <div className="absolute inset-0 flex flex-col justify-between pb-6">
+                {[0, 1, 2].map((line) => (
+                  <span
+                    key={line}
+                    className="border-t border-dashed border-[#D8D1C4]"
+                  />
+                ))}
+              </div>
+              <div className="relative grid h-24 grid-cols-6 items-end gap-2 sm:h-32 sm:gap-4">
+                {[
+                  "h-[38%]",
+                  "h-[68%]",
+                  "h-[52%]",
+                  "h-[88%]",
+                  "h-[62%]",
+                  "h-full",
+                ].map((height, index) => (
+                  <span
+                    key={index}
+                    className={`rounded-t-md ${
+                      index === 3
+                        ? "bg-gradient-to-t from-[#C89B00] to-[#F3C844]"
+                        : "bg-[#DCD5C6]"
+                    } ${height}`}
+                  />
+                ))}
+              </div>
+              <div className="mt-1 grid grid-cols-6 gap-2 text-center text-[9px] font-medium text-[#746A55] sm:gap-4">
+                {["M", "T", "W", "T", "F", "S"].map((day, index) => (
+                  <span key={`${day}-${index}`}>{day}</span>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-3">
+          <div className="mt-4 grid grid-cols-3 divide-x divide-[#E8E2D3]">
             {["Attendance", "Activities", "Reports"].map((item) => (
-              <span
+              <div
                 key={item}
-                className="rounded-lg bg-[#F3F0E8] px-2 py-2 text-center text-[10px] font-medium text-[#57534E] sm:text-xs"
+                className="flex items-center justify-center gap-1.5 px-1 text-[9px] font-medium text-[#57534E] sm:gap-2 sm:text-xs"
               >
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D9A900]" />
                 {item}
-              </span>
+              </div>
             ))}
           </div>
         </div>
@@ -258,7 +280,8 @@ const FEATURE_LAYOUTS: Record<
           <FeatureIntro section={section} />
           <FeatureCard
             feature={section.features[0]}
-            className="mt-7 rounded-2xl border border-[#E8E2D3] bg-white p-5 shadow-sm sm:p-6"
+            className="mt-5 border-l-2 border-[#E0B100] py-2 pl-5"
+            iconClassName="rounded-full bg-[#FFF4D6] text-[#927000]"
           />
         </div>
       </div>
@@ -271,24 +294,43 @@ const FEATURE_LAYOUTS: Record<
         <div className="mb-10 md:mb-12">
           <FeatureIntro section={section} centered />
         </div>
-        <div className="relative grid gap-5 md:grid-cols-2 md:gap-8">
-          <div
+        <div className="relative grid gap-10 md:grid-cols-2 md:gap-8">
+          <svg
             aria-hidden="true"
-            className="absolute left-1/4 right-1/4 top-6 hidden h-px bg-[#D9BF6E] md:block"
-          />
-          {section.features.map((feature) => {
+            viewBox="0 0 600 40"
+            preserveAspectRatio="none"
+            className="absolute left-0 right-0 top-7 hidden h-10 w-full md:block"
+          >
+            <path
+              d="M150 20 C235 20 365 20 450 20"
+              fill="none"
+              stroke="#D9BF6E"
+              strokeDasharray="5 7"
+              strokeWidth="2"
+            />
+            <circle cx="150" cy="20" r="4" fill="#E0B100" />
+            <circle cx="450" cy="20" r="4" fill="#E0B100" />
+          </svg>
+          {section.features.map((feature, index) => {
+            const Icon = FEATURE_ICONS[feature.icon];
             return (
-              <div key={feature.title} className="relative pt-3 md:pt-12">
-                <span
-                  aria-hidden="true"
-                  className="relative z-10 mb-3 block h-4 w-4 rounded-full border-4 border-white bg-[#E0B100] md:absolute md:left-9 md:top-1 md:mb-0"
-                />
-                <FeatureCard
-                  feature={feature}
-                  className="rounded-2xl border border-[#E8E2D3] bg-[#FBF8F1] p-5 transition-colors hover:bg-[#FFF4D6] sm:p-7"
-                  iconClassName="bg-[#FFF4D6] text-[#927000]"
-                />
-              </div>
+              <article
+                key={feature.title}
+                className="relative z-10 flex flex-col items-center text-center"
+              >
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-[#F3C844] text-[#222222] shadow-sm">
+                  <Icon aria-hidden="true" className="h-6 w-6" />
+                </span>
+                <p className="mt-4 text-[10px] font-semibold tracking-[0.18em] text-[#927000]">
+                  {index === 0 ? "ROUTES & FLEET" : "LIVE JOURNEY"}
+                </p>
+                <h3 className="mt-2 font-serif text-lg font-bold leading-snug text-[#222222] sm:text-xl">
+                  {feature.title}
+                </h3>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-[#57534E]">
+                  {feature.description}
+                </p>
+              </article>
             );
           })}
         </div>
@@ -305,21 +347,35 @@ const FEATURE_LAYOUTS: Record<
         <div className="mb-10 md:mb-12">
           <FeatureIntro section={section} dark centered />
         </div>
-        <div className="relative grid gap-4 md:grid-cols-2 md:gap-8">
+        <div className="relative mx-auto grid max-w-4xl gap-10 sm:grid-cols-2 sm:gap-8">
           <div
             aria-hidden="true"
-            className="absolute left-1/4 right-1/4 top-1/2 hidden border-t border-dashed border-[#D9BF6E]/60 md:block"
+            className="absolute bottom-10 left-1/2 top-10 hidden border-l border-dashed border-[#F3C844]/35 sm:block"
           />
-          {section.features.map((feature) => (
-            <FeatureCard
-              key={feature.title}
-              feature={feature}
-              className="relative z-10 rounded-3xl border border-white/10 bg-[#2B2B2B] p-6 transition-colors hover:bg-[#3A3A3A] sm:p-8"
-              titleClassName="text-white"
-              descriptionClassName="text-white/70"
-              iconClassName="bg-[#FFF4D6] text-[#927000]"
-            />
-          ))}
+          {section.features.map((feature, index) => {
+            const Icon = FEATURE_ICONS[feature.icon];
+            return (
+              <article
+                key={feature.title}
+                className="relative z-10 flex flex-col items-center text-center"
+              >
+                <span className="flex h-24 w-24 items-center justify-center rounded-full border border-dashed border-[#F3C844]/45 bg-[#F3C844]/10">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F3C844] text-[#222222]">
+                    <Icon aria-hidden="true" className="h-6 w-6" />
+                  </span>
+                </span>
+                <p className="mt-5 text-[10px] font-semibold tracking-[0.18em] text-[#F3C844]">
+                  CONNECTED NODE 0{index + 1}
+                </p>
+                <h3 className="mt-2 font-serif text-xl font-bold text-white">
+                  {feature.title}
+                </h3>
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/70">
+                  {feature.description}
+                </p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -332,23 +388,38 @@ const FEATURE_LAYOUTS: Record<
     >
       <div className="mx-auto grid max-w-6xl gap-9 px-5 md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-14 md:px-8">
         <FeatureIntro section={section} />
-        <div className="space-y-4">
-          {section.features.map((feature, index) => (
-            <FeatureCard
-              key={feature.title}
-              feature={feature}
-              className={`rounded-2xl border p-5 sm:p-6 ${
-                index === 0
-                  ? "border-[#E8E2D3] bg-white shadow-sm"
-                  : "border-[#E7D99F] bg-[#FFF9E8]"
-              }`}
-              iconClassName={
-                index === 0
-                  ? "bg-[#FFF4D6] text-[#927000]"
-                  : "bg-white text-[#927000]"
-              }
-            />
-          ))}
+        <div className="grid gap-10 sm:grid-cols-2 sm:gap-8">
+          {section.features.map((feature, index) => {
+            const Icon = FEATURE_ICONS[feature.icon];
+            return (
+              <article
+                key={feature.title}
+                className={`relative ${
+                  index === 1 ? "sm:mt-14" : ""
+                }`}
+              >
+                <p className="font-serif text-6xl font-bold leading-none text-[#E0B100]/45 sm:text-7xl">
+                  0{index + 1}
+                </p>
+                <div className="mt-4 flex items-center gap-3">
+                  <Icon
+                    aria-hidden="true"
+                    className="h-5 w-5 shrink-0 text-[#927000]"
+                  />
+                  <span className="h-px flex-1 bg-[#D8D1C4]" />
+                  <span className="text-[9px] font-semibold tracking-[0.16em] text-[#927000]">
+                    {index === 0 ? "LEARN" : "PROGRESS"}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-serif text-xl font-bold leading-snug text-[#222222]">
+                  {feature.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+                  {feature.description}
+                </p>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -358,13 +429,13 @@ const FEATURE_LAYOUTS: Record<
     <section id={section.id} className="scroll-mt-16 bg-white py-14 md:py-20">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-2 md:items-center md:gap-16 md:px-8">
         <FeatureIntro section={section} />
-        <div className="relative rounded-[2rem] bg-[#FFF4D6] p-4 sm:p-7">
+        <div className="relative rounded-[2rem] bg-[#F7F1DE] p-4 sm:p-7">
           <div
             aria-hidden="true"
-            className="absolute left-8 right-8 top-0 h-3 -translate-y-1/2 rounded-full bg-white"
+            className="absolute left-8 right-8 top-0 h-3 -translate-y-1/2 rounded-full bg-[#F7F1DE]"
           />
-          <div className="rounded-2xl border border-dashed border-[#D6C16D] bg-white p-5 sm:p-7">
-            <div className="mb-6 flex items-center justify-between border-b border-dashed border-[#E8E2D3] pb-5">
+          <div className="rounded-2xl border border-[#E8E2D3] bg-white p-5 shadow-[0_18px_50px_rgba(34,34,34,0.08)] sm:p-7">
+            <div className="mb-5 flex items-center justify-between gap-4 border-b border-[#E8E2D3] pb-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#927000]">
                   Fee workspace
@@ -373,23 +444,53 @@ const FEATURE_LAYOUTS: Record<
                   Digital fee management
                 </p>
               </div>
-              <WalletCards
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
+                <WalletCards aria-hidden="true" className="h-5 w-5" />
+              </span>
+            </div>
+            <div className="mb-5 grid items-center gap-5 rounded-2xl bg-[#FBF8F1] p-4 sm:grid-cols-[auto_1fr] sm:gap-6 sm:p-5">
+              <div
                 aria-hidden="true"
-                className="h-6 w-6 text-[#927000]"
-              />
+                className="mx-auto flex h-24 w-24 items-center justify-center rounded-full p-2 sm:mx-0"
+                style={{
+                  background:
+                    "conic-gradient(#927000 0% 78%, #E8E2D3 78% 100%)",
+                }}
+              >
+                <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-white">
+                  <span className="font-serif text-2xl font-bold text-[#222222]">
+                    78%
+                  </span>
+                  <span className="text-[9px] font-semibold uppercase tracking-wider text-[#746A55]">
+                    collected
+                  </span>
+                </div>
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-serif text-base font-bold text-[#222222]">
+                    Collection progress
+                  </p>
+                  <span className="rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#806300]">
+                    Sample preview
+                  </span>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-[#57534E]">
+                  A quick view of collected and upcoming fees.
+                </p>
+                <div
+                  aria-hidden="true"
+                  className="mt-4 h-2 overflow-hidden rounded-full bg-[#E8E2D3]"
+                >
+                  <span className="block h-full w-[78%] rounded-full bg-[#D9A900]" />
+                </div>
+              </div>
             </div>
             <FeatureCard
               feature={section.features[0]}
-              className="rounded-xl bg-[#FBF8F1] p-4 sm:p-5"
+              className="rounded-xl border border-[#EEE8DC] bg-white p-4 sm:p-5"
               iconClassName="bg-white text-[#927000]"
             />
-            <div
-              aria-hidden="true"
-              className="mt-6 space-y-3 border-t border-dashed border-[#E8E2D3] pt-5"
-            >
-              <span className="block h-2 w-3/4 rounded-full bg-[#EEE9DD]" />
-              <span className="block h-2 w-1/2 rounded-full bg-[#EEE9DD]" />
-            </div>
           </div>
         </div>
       </div>
@@ -399,37 +500,40 @@ const FEATURE_LAYOUTS: Record<
   automation: (section) => (
     <section
       id={section.id}
-      className="scroll-mt-16 bg-[#222222] py-14 md:py-20"
+      className="scroll-mt-16 bg-[#F7F1DE] py-14 md:py-20"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mb-10 md:mb-12">
-          <FeatureIntro section={section} dark centered />
+          <FeatureIntro section={section} centered />
         </div>
         <div className="grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
-          <div className="flex flex-col items-center rounded-[2rem] border border-white/10 bg-white/[0.04] px-6 py-10 text-center">
-            <div className="relative mb-6 flex h-28 w-28 items-center justify-center rounded-full border border-[#F3C844]/40 bg-[#F3C844]/10 text-[#F3C844]">
+          <div className="flex items-center gap-5 md:flex-col md:items-start md:gap-6">
+            <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-[#D9BF6E] bg-white text-[#927000] sm:h-24 sm:w-24">
               <span
                 aria-hidden="true"
-                className="absolute inset-2 rounded-full border border-[#F3C844]/25"
+                className="absolute inset-2 rounded-full border border-[#E8E2D3]"
               />
-              <AudioLines aria-hidden="true" className="h-10 w-10" />
+              <AudioLines
+                aria-hidden="true"
+                className="h-8 w-8 sm:h-10 sm:w-10"
+              />
             </div>
-            <p className="font-serif text-xl font-bold text-white">
-              Voice-first workflows
-            </p>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/65">
-              A connected way to support routine school communication.
-            </p>
+            <div>
+              <p className="font-serif text-xl font-bold text-[#222222] sm:text-2xl">
+                Voice-first workflows
+              </p>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#57534E]">
+                A connected way to support routine school communication.
+              </p>
+            </div>
           </div>
-          <div className="space-y-3">
+          <div className="divide-y divide-[#D8D1C4]">
             {section.features.map((feature) => (
               <FeatureCard
                 key={feature.title}
                 feature={feature}
-                className="rounded-2xl border border-white/10 bg-white/[0.05] p-5 transition-colors hover:bg-white/[0.09] sm:p-6"
-                titleClassName="text-white"
-                descriptionClassName="text-white/70"
-                iconClassName="bg-[#F3C844]/10 text-[#F3C844]"
+                className="py-5 first:pt-0 last:pb-0"
+                iconClassName="rounded-full bg-white text-[#927000]"
               />
             ))}
           </div>

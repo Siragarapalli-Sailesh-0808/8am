@@ -55,7 +55,7 @@ function useScrollReveal(pathname: string) {
 
     document
       .querySelectorAll<HTMLElement>(
-        "main section, main section article, main > footer",
+        "main section:not([data-no-scroll-reveal]), main section:not([data-no-scroll-reveal]) article, main > footer",
       )
       .forEach((element) => {
         let delay = 0;
@@ -70,26 +70,32 @@ function useScrollReveal(pathname: string) {
         revealDelays.set(element, delay);
       });
 
-    document.querySelectorAll<HTMLElement>("main section h1").forEach((heading) => {
-      const content = heading.parentElement;
-      if (!content) {
-        return;
-      }
-
-      Array.from(content.children).forEach((child, index) => {
-        if (child instanceof HTMLElement) {
-          revealDelays.set(child, Math.min(index, 4) * 90);
+    document
+      .querySelectorAll<HTMLElement>(
+        "main section:not([data-no-scroll-reveal]) h1",
+      )
+      .forEach((heading) => {
+        const content = heading.parentElement;
+        if (!content) {
+          return;
         }
-      });
 
-      Array.from(content.parentElement?.children ?? [])
-        .filter((child) => child !== content && !child.hasAttribute("aria-hidden"))
-        .forEach((child, index) => {
+        Array.from(content.children).forEach((child, index) => {
           if (child instanceof HTMLElement) {
-            revealDelays.set(child, 360 + index * 90);
+            revealDelays.set(child, Math.min(index, 4) * 90);
           }
         });
-    });
+
+        Array.from(content.parentElement?.children ?? [])
+          .filter(
+            (child) => child !== content && !child.hasAttribute("aria-hidden"),
+          )
+          .forEach((child, index) => {
+            if (child instanceof HTMLElement) {
+              revealDelays.set(child, 360 + index * 90);
+            }
+          });
+      });
 
     const revealTargets = Array.from(revealDelays.keys());
     revealTargets.forEach((element) => {

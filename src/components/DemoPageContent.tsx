@@ -1,7 +1,6 @@
 import {
   ArrowDown,
   ArrowRight,
-  CalendarDays,
   ClipboardCheck,
   GraduationCap,
   MessagesSquare,
@@ -125,26 +124,13 @@ export default function DemoPageContent() {
             </Link>
           </div>
 
-          <div className="group relative mx-auto w-full max-w-[34rem]">
+          <div className="group relative mx-auto w-[88%] max-w-[28rem]">
             <div className="absolute -inset-3 -rotate-2 rounded-[2rem] bg-[#F3C844]/35" />
             <div className="relative overflow-hidden rounded-[1.75rem] border border-white bg-white p-3 shadow-[0_30px_90px_rgba(34,34,34,0.12)]">
               <SchoolTechIllustration
-                variant="demo"
+                variant="demo-booking"
                 className="aspect-square rounded-[1.25rem] transition-transform duration-700 group-hover:scale-[1.025]"
               />
-              <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-white/80 bg-white/95 px-4 py-3 shadow-lg backdrop-blur">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
-                  <CalendarDays aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-xs font-semibold text-[#222222]">
-                    Your school. Your walkthrough.
-                  </span>
-                  <span className="block text-[10px] text-[#746A55]">
-                    Explore 8am with our team
-                  </span>
-                </span>
-              </div>
             </div>
           </div>
         </div>

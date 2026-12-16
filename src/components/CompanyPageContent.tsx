@@ -123,22 +123,9 @@ export default function CompanyPageContent() {
             <div className="absolute -inset-3 rotate-2 rounded-[2rem] bg-[#F3C844]/35" />
             <div className="group relative overflow-hidden rounded-[1.75rem] border border-white bg-white p-3 shadow-[0_30px_90px_rgba(34,34,34,0.12)]">
               <SchoolTechIllustration
-                variant="community"
+                variant="about"
                 className="aspect-[3/2] rounded-[1.25rem] transition-transform duration-700 group-hover:scale-[1.025]"
               />
-              <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-white/80 bg-white/95 px-4 py-3 shadow-lg backdrop-blur">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
-                  <UsersRound aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-xs font-semibold text-[#222222]">
-                    One connected community
-                  </span>
-                  <span className="block text-[10px] text-[#746A55]">
-                    Schools · Families · Education
-                  </span>
-                </span>
-              </div>
             </div>
           </div>
         </div>
@@ -364,7 +351,7 @@ export default function CompanyPageContent() {
 
       <section
         id="our-commitment"
-        className="relative isolate overflow-hidden bg-[#222222] py-16 text-white md:py-24"
+        className="relative isolate overflow-hidden bg-[#FBF8F1] py-16 text-[#222222] md:py-24"
       >
         <div
           aria-hidden="true"
@@ -372,21 +359,21 @@ export default function CompanyPageContent() {
         />
         <div className="relative mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.7fr_1.3fr] md:items-center md:gap-16 md:px-8">
           <div>
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
+            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               OUR COMMITMENT
             </p>
-            <h2 className="max-w-sm font-serif text-3xl font-bold leading-tight sm:text-4xl">
+            <h2 className="max-w-sm font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
               Growing Alongside the Future of Education.
             </h2>
           </div>
-          <div className="border-l border-white/20 pl-6 sm:pl-9">
-            <p className="text-sm leading-[1.9] text-white/75 sm:text-base">
+          <div className="border-l border-[#D8D1C4] pl-6 sm:pl-9">
+            <p className="text-sm leading-[1.9] text-[#57534E] sm:text-base">
               We are committed to continuously improving the digital
               experiences we create. By keeping innovation, usability, and
               educational needs at the center of our thinking, we aim to make a
               positive contribution to the evolving education landscape.
             </p>
-            <p className="mt-6 font-serif text-xl leading-snug text-white sm:text-2xl">
+            <p className="mt-6 font-serif text-xl leading-snug text-[#222222] sm:text-2xl">
               At 8am, we see technology not just as a tool, but as an
               opportunity to make education better connected.
             </p>

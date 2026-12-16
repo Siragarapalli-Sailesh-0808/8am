@@ -217,26 +217,26 @@ export default function ContactPageContent() {
 
       <section
         id="contact-form"
-        className="scroll-mt-16 bg-white py-14 md:py-20"
+        className="scroll-mt-16 bg-white py-6 md:py-10"
       >
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.75fr_1.25fr] md:gap-16 md:px-8">
+        <div className="mx-auto grid max-w-6xl gap-3 px-5 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10 md:px-8">
           <div className="md:sticky md:top-28 md:self-start">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               SEND US AN ENQUIRY
             </p>
-            <h2 className="mb-4 max-w-md font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+            <h2 className="mb-2 max-w-md font-serif text-xl font-bold leading-tight text-[#222222] sm:mb-3 sm:text-3xl">
               Tell Us How We Can Help.
             </h2>
-            <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
+            <p className="text-xs leading-relaxed text-[#57534E] sm:text-base">
               Please share your details and message. Our team will get in touch
               with you.
             </p>
-            <div className="mt-7 rounded-2xl bg-[#FBF8F1] p-5">
-              <p className="text-sm font-semibold text-[#222222]">
-                Prefer to email us directly?
-              </p>
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm">
+              <span className="font-medium text-[#222222]">
+                Prefer email?
+              </span>
               <a
-                className="mt-2 inline-flex items-center gap-2 text-sm text-[#927000] underline decoration-[#D9BF6E] underline-offset-4"
+                className="inline-flex items-center gap-1.5 text-[#927000] underline decoration-[#D9BF6E] underline-offset-4"
                 href={`mailto:${EMAIL}`}
               >
                 <Mail aria-hidden="true" className="h-4 w-4" />
@@ -244,7 +244,7 @@ export default function ContactPageContent() {
               </a>
             </div>
           </div>
-          <div className="rounded-3xl border border-[#E8E2D3] bg-[#FBF8F1] p-5 sm:p-8 md:p-10">
+          <div className="rounded-3xl border border-[#E8E2D3] bg-[#FBF8F1] p-3 sm:p-5 md:p-6">
             <ContactEnquiryForm />
           </div>
         </div>

@@ -1,62 +1,29 @@
 import {
   Bell,
-  BookOpenCheck,
   Bus,
   CalendarDays,
   ChartNoAxesCombined,
   CircleCheck,
+  Clock,
   GraduationCap,
   UsersRound,
+  Video,
 } from "lucide-react";
 
 type IllustrationVariant =
-  | "family"
+  | "about"
   | "campus"
-  | "community"
-  | "operations"
+  | "demo-booking"
   | "school-dashboard"
-  | "parent-app"
-  | "demo";
+  | "parent-app";
 
 const labels: Record<IllustrationVariant, string> = {
-  family: "Illustration of a parent and child connected to their school",
+  about: "Illustration of 8am's purpose, people-first values, and vision for education",
   campus: "Illustration of a modern school campus and bus",
-  community: "Illustration of a connected school community",
-  operations: "Illustration of connected school management tools",
+  "demo-booking": "Illustration of booking a personalized 8am school demo",
   "school-dashboard": "Illustration of a school administration dashboard",
   "parent-app": "Illustration of a parent school app with updates",
-  demo: "Illustration of a personalized 8am product demonstration",
 };
-
-function FamilyPortrait() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 360 520"
-      className="absolute inset-0 h-full w-full"
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <rect width="360" height="520" fill="#FBF8F1" />
-      <circle cx="282" cy="112" r="79" fill="#F3C844" opacity=".35" />
-      <path d="M0 399c76-42 181-51 360 4v117H0z" fill="#F3E9CB" />
-      <path d="M41 520c10-111 58-164 140-164s127 53 138 164" fill="#C68C62" />
-      <path d="M95 378c28-33 56-46 85-46 32 0 61 14 84 46l22 142H71z" fill="#927000" />
-      <path d="M110 240h45v60c-11 17-34 17-45 0z" fill="#D99D70" />
-      <ellipse cx="132" cy="193" rx="55" ry="66" fill="#E8B58B" />
-      <path d="M76 189c-2-58 20-91 62-91 39 0 61 26 58 79-24-5-40-21-51-45-14 25-39 42-69 45z" fill="#332A25" />
-      <path d="M113 194h4m33 0h4" stroke="#3B3028" strokeWidth="4" strokeLinecap="round" />
-      <path d="M119 217c8 7 17 7 25 0" fill="none" stroke="#9D5E4E" strokeWidth="3" strokeLinecap="round" />
-      <path d="M212 327c18-21 38-31 60-31 42 0 66 34 71 91v70H189z" fill="#F3C844" />
-      <path d="M234 218h34v44c-8 12-26 12-34 0z" fill="#D99D70" />
-      <ellipse cx="251" cy="184" rx="39" ry="47" fill="#E8B58B" />
-      <path d="M212 184c-3-39 12-63 42-63 29 0 43 19 39 54-15-2-31-13-41-29-8 20-21 32-40 38z" fill="#4B3830" />
-      <path d="M237 185h3m24 0h3" stroke="#3B3028" strokeWidth="3" strokeLinecap="round" />
-      <path d="M240 203c6 5 13 5 19 0" fill="none" stroke="#9D5E4E" strokeWidth="2.5" strokeLinecap="round" />
-      <rect x="142" y="306" width="92" height="16" rx="8" fill="#FFF9E9" opacity=".8" />
-      <circle cx="302" cy="76" r="7" fill="#E0B100" opacity=".8" />
-    </svg>
-  );
-}
 
 function CampusScene() {
   return (
@@ -117,106 +84,72 @@ function CampusScene() {
   );
 }
 
-function CommunityScene() {
+function AboutUsScene() {
+  const values = [
+    { Icon: UsersRound, label: "PEOPLE FIRST", position: "left-[5%] top-[21%]" },
+    {
+      Icon: CircleCheck,
+      label: "PURPOSE-LED TECH",
+      position: "right-[5%] top-[21%]",
+    },
+    {
+      Icon: ChartNoAxesCombined,
+      label: "MEANINGFUL PROGRESS",
+      position: "left-1/2 bottom-[7%] -translate-x-1/2",
+    },
+  ];
+
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#FBF8F1]">
-      <div className="absolute -right-10 -top-14 h-52 w-52 rounded-full bg-[#F3C844]/25 blur-2xl" />
-      <div className="absolute bottom-0 h-1/3 w-full bg-[#EFE4C6]" />
-      <div className="absolute left-[12%] top-[22%] h-[56%] w-[76%] rounded-3xl border border-white bg-white/90 p-4 shadow-xl sm:p-6">
-        <div className="flex items-center justify-between border-b border-[#EEE8DC] pb-3">
-          <span className="flex items-center gap-2 text-xs font-bold text-[#222222] sm:text-sm">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F3C844]">
-              <GraduationCap aria-hidden="true" className="h-4 w-4" />
-            </span>
-            Connected community
+      <div className="absolute -right-[8%] -top-[28%] h-[80%] w-[58%] rounded-full bg-[#F3C844]/30 blur-3xl" />
+      <div className="absolute -bottom-[28%] -left-[8%] h-[74%] w-[62%] rounded-full bg-[#DDA77C]/20 blur-3xl" />
+      <div className="absolute bottom-0 h-[28%] w-full bg-[#EFE4C6]" />
+      <div className="absolute left-1/2 top-[18%] h-[65%] w-[65%] -translate-x-1/2 rounded-full border border-dashed border-[#D6C385]/70" />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 640 420"
+        className="absolute inset-0 h-full w-full"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M137 112 C180 80 235 95 320 95 C405 95 460 80 503 112 M137 112 C178 250 236 319 320 332 C404 319 462 250 503 112"
+          fill="none"
+          stroke="#C9AD54"
+          strokeDasharray="5 9"
+          strokeLinecap="round"
+          strokeWidth="2"
+        />
+        <circle cx="137" cy="112" r="5" fill="#D9A900" />
+        <circle cx="503" cy="112" r="5" fill="#D9A900" />
+        <circle cx="320" cy="332" r="5" fill="#D9A900" />
+      </svg>
+      <div className="absolute left-1/2 top-[7%] -translate-x-1/2 rounded-full bg-[#222222] px-3 py-1 text-[8px] font-semibold tracking-[0.18em] text-[#F3C844] sm:px-4 sm:py-1.5 sm:text-[10px]">
+        OUR PURPOSE
+      </div>
+      <div className="absolute left-1/2 top-[39%] flex h-[34%] w-[30%] -translate-x-1/2 flex-col items-center justify-center rounded-[1.5rem] border border-white/80 bg-white/90 shadow-[0_18px_45px_rgba(34,34,34,0.14)] sm:rounded-[2rem]">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F3C844] text-[#222222] sm:h-12 sm:w-12">
+          <GraduationCap aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
+        </span>
+        <span className="mt-2 font-serif text-sm font-bold text-[#222222] sm:text-lg">
+          8am
+        </span>
+        <span className="text-[7px] font-semibold tracking-[0.14em] text-[#927000] sm:text-[9px]">
+          EDUCATION
+        </span>
+      </div>
+      {values.map(({ Icon, label, position }) => (
+        <div
+          key={label}
+          className={`absolute flex items-center gap-1.5 rounded-full border border-white/90 bg-white/95 px-2 py-1.5 shadow-lg sm:gap-2 sm:px-3 sm:py-2 ${position}`}
+        >
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000] sm:h-8 sm:w-8">
+            <Icon aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </span>
-          <span className="h-2 w-2 rounded-full bg-[#E0B100]" />
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          {[
-            { Icon: UsersRound, label: "Families" },
-            { Icon: BookOpenCheck, label: "Learning" },
-            { Icon: Bus, label: "Transport" },
-          ].map(({ Icon, label }) => (
-            <div
-              key={label}
-              className="flex flex-col items-center gap-2 rounded-xl bg-[#FBF8F1] px-2 py-3 text-center"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F3C844]/35 text-[#74652F]">
-                <Icon aria-hidden="true" className="h-4 w-4" />
-              </span>
-              <span className="text-[9px] font-medium text-[#57534E] sm:text-[10px]">
-                {label}
-              </span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#222222] px-3 py-2.5 text-white">
-          <CircleCheck aria-hidden="true" className="h-4 w-4 text-[#F3C844]" />
-          <span className="text-[9px] sm:text-[10px]">
-            One platform, working together
-          </span>
-        </div>
-      </div>
-      <div className="absolute bottom-[11%] left-[6%] flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#FBF8F1] bg-[#DDA77C] shadow-md sm:h-16 sm:w-16">
-        <UsersRound aria-hidden="true" className="h-6 w-6 text-white sm:h-8 sm:w-8" />
-      </div>
-      <div className="absolute bottom-[10%] right-[7%] flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#FBF8F1] bg-[#927000] shadow-md sm:h-16 sm:w-16">
-        <GraduationCap aria-hidden="true" className="h-6 w-6 text-white sm:h-8 sm:w-8" />
-      </div>
-    </div>
-  );
-}
-
-function OperationsScene() {
-  return (
-    <div className="absolute inset-0 overflow-hidden bg-[#F8F5EC] p-4 sm:p-7">
-      <div className="absolute -right-14 -top-16 h-48 w-48 rounded-full bg-[#F3C844]/30 blur-2xl" />
-      <div className="relative h-full rounded-2xl border border-white bg-white p-4 shadow-xl sm:p-6">
-        <div className="flex items-center justify-between border-b border-[#EEE8DC] pb-3">
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F3C844] text-[#222222]">
-              <GraduationCap aria-hidden="true" className="h-4 w-4" />
-            </span>
-            <span>
-              <span className="block text-xs font-bold text-[#222222]">8am</span>
-              <span className="block text-[9px] text-[#746A55]">SCHOOL OPERATIONS</span>
-            </span>
-          </div>
-          <span className="rounded-full bg-[#FBF8F1] px-3 py-1 text-[9px] font-semibold text-[#74652F]">
-            CONNECTED
+          <span className="whitespace-nowrap text-[7px] font-semibold tracking-[0.08em] text-[#57534E] sm:text-[9px]">
+            {label}
           </span>
         </div>
-        <div className="mt-4 grid h-[calc(100%-3.5rem)] grid-cols-2 gap-3">
-          {[
-            { Icon: UsersRound, label: "People", detail: "Students & staff" },
-            { Icon: ChartNoAxesCombined, label: "Insights", detail: "Reports & trends" },
-            { Icon: Bus, label: "Transport", detail: "Routes & tracking" },
-            { Icon: BookOpenCheck, label: "Learning", detail: "Classes & progress" },
-          ].map(({ Icon, label, detail }, index) => (
-            <div
-              key={label}
-              className={`flex flex-col justify-between rounded-2xl border p-3 sm:p-4 ${
-                index === 0
-                  ? "border-[#E8D891] bg-[#FFF9E9]"
-                  : "border-[#EEE8DC] bg-[#FCFBF8]"
-              }`}
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#927000] shadow-sm">
-                <Icon aria-hidden="true" className="h-4 w-4" />
-              </span>
-              <span>
-                <span className="block text-xs font-semibold text-[#222222] sm:text-sm">
-                  {label}
-                </span>
-                <span className="mt-1 block text-[9px] text-[#746A55] sm:text-[10px]">
-                  {detail}
-                </span>
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      ))}
     </div>
   );
 }
@@ -309,6 +242,74 @@ function SchoolDashboardScene() {
   );
 }
 
+function DemoBookingScene() {
+  return (
+    <div className="absolute inset-0 overflow-hidden bg-[#F5F1E8]">
+      <div className="absolute -right-[8%] -top-[14%] h-[58%] w-[58%] rounded-full bg-[#F3C844]/35 blur-3xl" />
+      <div className="absolute -bottom-[20%] -left-[10%] h-[54%] w-[62%] rounded-full bg-[#DDA77C]/20 blur-3xl" />
+      <div className="absolute left-[13%] top-[15%] h-[72%] w-[78%] -rotate-6 rounded-[2rem] bg-[#E6D8B5]" />
+      <div className="absolute left-[9%] top-[11%] h-[76%] w-[82%] rounded-[1.75rem] border border-white/80 bg-white/90 p-3 shadow-[0_24px_60px_rgba(34,34,34,0.16)] sm:p-5">
+        <div className="flex items-center">
+          <span className="flex items-center gap-2">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F3C844] text-[#222222]">
+              <GraduationCap aria-hidden="true" className="h-4 w-4" />
+            </span>
+            <span className="text-[10px] font-bold text-[#222222] sm:text-xs">
+              8am
+            </span>
+          </span>
+        </div>
+        <div className="mt-3">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-serif text-sm font-bold leading-tight text-[#222222] sm:text-lg">
+              Book your demo
+            </p>
+            <span className="rounded-full bg-[#FBF8F1] px-2 py-1 text-[8px] font-semibold tracking-wide text-[#927000] sm:text-[9px]">
+              PERSONALIZED
+            </span>
+          </div>
+          <p className="mt-1 text-[8px] leading-relaxed text-[#746A55] sm:text-[10px]">
+            A walkthrough made for your school.
+          </p>
+        </div>
+        <div className="mt-3 rounded-xl bg-[#FBF8F1] p-2.5 sm:mt-4 sm:p-3">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="flex items-center gap-1.5 text-[9px] font-semibold text-[#222222] sm:text-[10px]">
+              <CalendarDays aria-hidden="true" className="h-3.5 w-3.5 text-[#927000]" />
+              Choose a time
+            </span>
+            <span className="flex items-center gap-1 text-[8px] text-[#746A55]">
+              <Clock aria-hidden="true" className="h-3 w-3" />
+              30 min
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            <span className="flex items-center justify-center gap-1 rounded-lg bg-[#F3C844] px-1.5 py-2 text-[8px] font-semibold text-[#222222] sm:text-[9px]">
+              <CircleCheck aria-hidden="true" className="h-3 w-3" />
+              Morning
+            </span>
+            <span className="flex items-center justify-center rounded-lg border border-[#E8E2D3] bg-white px-1.5 py-2 text-[8px] font-medium text-[#57534E] sm:text-[9px]">
+              Afternoon
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className="absolute right-[9%] top-[8%] z-10 flex items-center gap-1.5 rounded-full border border-white/80 bg-white/70 px-2.5 py-2 text-[8px] font-semibold text-[#57534E] shadow-lg backdrop-blur-sm sm:gap-2 sm:px-3 sm:text-[9px]">
+        <Video aria-hidden="true" className="h-3.5 w-3.5 text-[#927000]" />
+        1:1 walkthrough
+      </div>
+      <div className="absolute bottom-[7%] left-[3%] flex items-center gap-1.5 rounded-full border border-white/80 bg-white/70 px-2 py-1.5 shadow-lg backdrop-blur-sm sm:gap-2 sm:px-3 sm:py-2">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000] sm:h-8 sm:w-8">
+          <UsersRound aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+        </span>
+        <span className="text-[7px] font-semibold text-[#57534E] sm:text-[9px]">
+          Made for your school
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function ParentAppScene() {
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#F5F1E8]">
@@ -360,66 +361,6 @@ function ParentAppScene() {
   );
 }
 
-function DemoScene() {
-  return (
-    <div className="absolute inset-0 overflow-hidden bg-[#F5F1E8] p-4 sm:p-7">
-      <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-[#F3C844]/30 blur-2xl" />
-      <div className="relative grid h-full grid-cols-[1.1fr_0.9fr] overflow-hidden rounded-2xl border border-white bg-white shadow-xl">
-        <div className="flex flex-col justify-between bg-[#222222] p-4 text-white sm:p-6">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F3C844] text-[#222222]">
-                <GraduationCap aria-hidden="true" className="h-4 w-4" />
-              </span>
-              <span className="text-xs font-bold">8am</span>
-            </div>
-            <p className="mt-8 text-[9px] font-semibold tracking-[0.14em] text-[#F3C844]">
-              PERSONALIZED WALKTHROUGH
-            </p>
-            <p className="mt-2 text-base font-bold leading-tight sm:text-2xl">
-              See your school&apos;s next step.
-            </p>
-            <p className="mt-2 text-[9px] leading-relaxed text-white/70 sm:text-xs">
-              Explore the tools that fit your institution.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 rounded-xl bg-white/10 p-3">
-            <CalendarDays aria-hidden="true" className="h-4 w-4 text-[#F3C844]" />
-            <span className="text-[9px] text-white/85 sm:text-[10px]">
-              Choose a time with our team
-            </span>
-          </div>
-        </div>
-        <div className="flex flex-col justify-center gap-3 bg-[#FCFBF8] p-3 sm:p-5">
-          <div className="rounded-xl border border-[#EEE8DC] bg-white p-3">
-            <p className="text-[9px] font-semibold text-[#222222] sm:text-xs">
-              Your demo agenda
-            </p>
-            {[
-              "Platform walkthrough",
-              "Your requirements",
-              "Questions with our team",
-            ].map((item, index) => (
-              <div key={item} className="mt-3 flex items-center gap-2">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[8px] font-semibold text-[#927000]">
-                  {index + 1}
-                </span>
-                <span className="text-[8px] leading-tight text-[#57534E] sm:text-[9px]">
-                  {item}
-                </span>
-              </div>
-            ))}
-          </div>
-          <div className="rounded-xl bg-[#F3C844] p-3">
-            <p className="text-[9px] font-semibold text-[#222222]">Made for your school</p>
-            <p className="mt-1 text-[8px] text-[#3F3A31]">A focused, personal session</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function SchoolTechIllustration({
   variant,
   className = "",
@@ -433,13 +374,11 @@ export default function SchoolTechIllustration({
       aria-label={labels[variant]}
       className={`relative isolate w-full overflow-hidden ${className}`}
     >
-      {variant === "family" && <FamilyPortrait />}
+      {variant === "about" && <AboutUsScene />}
       {variant === "campus" && <CampusScene />}
-      {variant === "community" && <CommunityScene />}
-      {variant === "operations" && <OperationsScene />}
+      {variant === "demo-booking" && <DemoBookingScene />}
       {variant === "school-dashboard" && <SchoolDashboardScene />}
       {variant === "parent-app" && <ParentAppScene />}
-      {variant === "demo" && <DemoScene />}
     </div>
   );
 }

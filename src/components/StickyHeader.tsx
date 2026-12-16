@@ -47,6 +47,15 @@ export default function StickyHeader() {
     };
   }, [isMenuOpen]);
 
+  useEffect(() => {
+    if (!isFeaturesMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsFeaturesMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isFeaturesMenuOpen]);
+
   return (
     <>
       <header className="sticky top-0 z-[100] w-full bg-[#FBF8F1]/95 backdrop-blur-md">
@@ -132,25 +141,17 @@ export default function StickyHeader() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -8 }}
                           transition={{ duration: 0.18 }}
-                          className="absolute left-1/2 top-[calc(100%+0.5rem)] z-[110] w-[calc(100vw-2rem)] max-w-5xl max-h-[calc(100vh-5rem)] -translate-x-1/2 overflow-y-auto rounded-2xl border border-[#E8E2D3] bg-white shadow-[0_20px_60px_rgba(34,34,34,0.16)] overscroll-contain"
+                          className="absolute left-1/2 top-full z-[110] w-[calc(100vw-2rem)] max-w-3xl max-h-[calc(100vh-5rem)] -translate-x-1/2 overflow-y-auto rounded-2xl border border-[#E8E2D3] bg-white shadow-[0_20px_60px_rgba(34,34,34,0.16)] overscroll-contain"
                         >
-                          <div className="flex items-center justify-between gap-4 border-b border-[#E8E2D3] bg-[#FBF8F1] px-5 py-4 sm:px-6">
-                            <div>
-                              <h2
-                                id="features-mega-menu-title"
-                                className="text-sm font-bold text-[#222222]"
-                              >
-                                Explore all features
-                              </h2>
-                              <p className="mt-1 text-xs text-[#746A55]">
-                                Tools to keep your school community connected.
-                              </p>
-                            </div>
-                            <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-medium text-[#746A55]">
-                              {featureMenuItems.length} features
-                            </span>
+                          <div className="border-b border-[#E8E2D3] bg-[#FBF8F1] px-4 py-2.5">
+                            <h2
+                              id="features-mega-menu-title"
+                              className="text-xs font-bold text-[#222222]"
+                            >
+                              Explore all features
+                            </h2>
                           </div>
-                          <div className="grid gap-1 p-3 sm:grid-cols-2 sm:p-4">
+                          <div className="grid grid-cols-1 gap-0 p-1.5 min-[480px]:grid-cols-2 min-[900px]:grid-cols-3">
                             {featureMenuItems.map((feature) => (
                               <Link
                                 key={`${feature.sectionId}-${feature.title}`}
@@ -158,20 +159,17 @@ export default function StickyHeader() {
                                 onClick={() =>
                                   setIsFeaturesMenuOpen(false)
                                 }
-                                className="group flex min-w-0 items-start gap-3 rounded-xl p-3 transition-colors hover:bg-[#FBF8F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#927000]"
+                                className="group flex min-w-0 items-center gap-1.5 rounded-lg p-1.5 transition-colors hover:bg-[#FBF8F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#927000]"
                               >
-                                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FBF3D5] text-[#927000] transition-colors group-hover:bg-[#F3C844]">
+                                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FBF3D5] text-[#927000] transition-colors group-hover:bg-[#F3C844]">
                                   <ArrowUpRight
                                     aria-hidden="true"
-                                    className="h-4 w-4"
+                                    className="h-3.5 w-3.5"
                                   />
                                 </span>
                                 <span className="min-w-0">
-                                  <span className="block text-sm font-semibold leading-snug text-[#222222] group-hover:text-[#927000]">
+                                  <span className="block text-xs font-semibold leading-snug text-[#222222] group-hover:text-[#927000]">
                                     {feature.title}
-                                  </span>
-                                  <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-[#746A55]">
-                                    {feature.description}
                                   </span>
                                 </span>
                               </Link>

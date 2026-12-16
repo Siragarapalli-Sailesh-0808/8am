@@ -72,6 +72,87 @@ const PARENT_JOURNEY_HIGHLIGHTS = [
   "Keep track of attendance updates.",
 ];
 
+const SCHOOL_DAY_UPDATES = [
+  {
+    Icon: Bus,
+    time: "8:05 AM",
+    title: "Bus arrived at school",
+    description: "Your child is safely on campus.",
+  },
+  {
+    Icon: CalendarCheck,
+    time: "8:12 AM",
+    title: "Attendance updated",
+    description: "Checked in and ready for class.",
+  },
+  {
+    Icon: Bell,
+    time: "10:30 AM",
+    title: "A classroom moment",
+    description: "A new update from the school.",
+  },
+];
+
+function SchoolDayVisual() {
+  return (
+    <div
+      role="img"
+      aria-label="A visual timeline of school bus arrival, attendance, and classroom updates"
+      className="relative mx-auto w-full max-w-[30rem] overflow-hidden rounded-[2rem] bg-[#F5F1E8] px-6 py-7 sm:px-9 sm:py-9"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute -right-10 -top-14 h-44 w-44 rounded-full bg-[#F3C844]/40"
+      />
+      <div className="relative flex items-start justify-between gap-4">
+        <div>
+          <p className="text-[10px] font-semibold tracking-[0.2em] text-[#927000]">
+            A SCHOOL DAY, IN SYNC
+          </p>
+          <h3 className="mt-2 font-serif text-2xl font-bold text-[#222222] sm:text-3xl">
+            The little updates
+            <br />
+            that matter.
+          </h3>
+        </div>
+        <span className="mt-1 flex shrink-0 items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1.5 text-[10px] font-semibold text-[#3F3A31]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#70A36B]" />
+          TODAY
+        </span>
+      </div>
+
+      <ol className="relative mt-8 space-y-5">
+        {SCHOOL_DAY_UPDATES.map(({ Icon, time, title, description }, index) => (
+          <li key={title} className="relative flex items-start gap-4">
+            {index < SCHOOL_DAY_UPDATES.length - 1 && (
+              <span
+                aria-hidden="true"
+                className="absolute left-[17px] top-10 h-[calc(100%+1.25rem)] w-px bg-[#D8D1C4]"
+              />
+            )}
+            <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#927000]">
+              <Icon aria-hidden="true" className="h-4 w-4" />
+            </span>
+            <span className="min-w-0 flex-1 border-b border-[#D8D1C4]/70 pb-4">
+              <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <span className="text-sm font-semibold text-[#222222]">
+                  {title}
+                </span>
+                <span className="text-[10px] font-medium text-[#927000]">
+                  {time}
+                </span>
+              </span>
+              <span className="mt-1 block text-xs leading-relaxed text-[#746A55]">
+                {description}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 const PARENT_COMMUNICATION = [
   {
     Icon: Megaphone,
@@ -289,19 +370,7 @@ export default function ParentsPageContent() {
         className="scroll-mt-14 bg-white py-14 md:py-20"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2 md:gap-14 md:px-8">
-          <div className="relative mx-auto aspect-[9/16] w-full max-w-64 overflow-hidden rounded-[2rem]">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              poster="/media/portal-poster.jpg"
-              aria-label="Preview of live school transport updates in the parent app"
-              className="h-full w-full object-cover"
-            >
-              <source src="/media/portal.mp4" type="video/mp4" />
-            </video>
-          </div>
+          <SchoolDayVisual />
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               BE PART OF THEIR JOURNEY
