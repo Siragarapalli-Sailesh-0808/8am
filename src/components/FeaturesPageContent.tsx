@@ -18,7 +18,6 @@ import {
   WalletCards,
   type LucideIcon,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactElement } from "react";
 import {
@@ -493,42 +492,154 @@ export default function FeaturesPageContent() {
           </div>
 
           <div className="relative mx-auto w-full max-w-[38rem] pb-5 pr-2 sm:pb-7 sm:pr-5">
-            <div className="overflow-hidden rounded-2xl border border-white bg-white shadow-[0_24px_70px_rgba(34,34,34,0.16)] sm:rounded-3xl">
-              <Image
-                src="/media/admin-panel.webp"
-                alt="8am school administration dashboard with fleet map, activity reports, and transport overview"
-                width={1024}
-                height={1024}
-                priority
-                sizes="(max-width: 768px) 92vw, 52vw"
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </div>
-            <div className="absolute -left-1 -top-4 flex items-center gap-3 rounded-xl border border-[#E8E2D3] bg-white p-3 shadow-lg sm:-left-4 sm:-top-5 sm:p-4">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFF4D6] text-[#927000]">
-                <GraduationCap aria-hidden="true" className="h-5 w-5" />
-              </span>
-              <span>
-                <span className="block text-xs font-semibold text-[#222222] sm:text-sm">
-                  Academic records
-                </span>
-                <span className="block text-[10px] text-[#746A55] sm:text-xs">
-                  Student management
-                </span>
-              </span>
-            </div>
-            <div className="absolute -bottom-1 right-0 flex items-center gap-3 rounded-xl border border-[#E8E2D3] bg-white p-3 shadow-lg sm:-right-3 sm:bottom-0 sm:p-4">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFF4D6] text-[#927000]">
-                <Bus aria-hidden="true" className="h-5 w-5" />
-              </span>
-              <span>
-                <span className="block text-xs font-semibold text-[#222222] sm:text-sm">
-                  Fleet overview
-                </span>
-                <span className="block text-[10px] text-[#746A55] sm:text-xs">
-                  Transportation tools
-                </span>
-              </span>
+            <div
+              role="img"
+              aria-label="Preview of the 8am school dashboard with attendance, student, and bus tracking summaries"
+              className="overflow-hidden rounded-2xl border border-[#E8E2D3] bg-white shadow-[0_24px_70px_rgba(34,34,34,0.12)] sm:rounded-3xl"
+            >
+              <div className="flex items-center justify-between border-b border-[#EEE8DC] px-3 py-3 sm:px-5">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F3C844] text-[#222222]">
+                    <Building2 aria-hidden="true" className="h-4 w-4" />
+                  </span>
+                  <span>
+                    <span className="block text-xs font-bold text-[#222222] sm:text-sm">
+                      8am
+                    </span>
+                    <span className="block text-[9px] font-medium tracking-wide text-[#746A55]">
+                      SCHOOL OS
+                    </span>
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="flex items-center gap-1.5 rounded-full bg-[#F7F1DE] px-2.5 py-1 text-[9px] font-semibold text-[#74652F] sm:text-[10px]">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-[#E0B100]"
+                    />
+                    UI PREVIEW
+                  </span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#222222] text-[10px] font-semibold text-white">
+                    A
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] sm:grid-cols-[3.25rem_minmax(0,1fr)]">
+                <aside
+                  aria-hidden="true"
+                  className="flex flex-col items-center gap-4 border-r border-[#EEE8DC] bg-[#FBF8F1] py-4 text-[#8C8372]"
+                >
+                  {[Building2, UsersRound, GraduationCap, Bus, WalletCards].map(
+                    (Icon, index) => (
+                      <span
+                        key={index}
+                        className={`flex h-7 w-7 items-center justify-center rounded-lg ${
+                          index === 0
+                            ? "bg-[#F3C844] text-[#222222]"
+                            : "text-[#8C8372]"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </span>
+                    ),
+                  )}
+                </aside>
+
+                <div className="min-w-0 bg-[#FCFBF8] p-3 sm:p-5">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <div>
+                      <p className="text-[9px] font-medium uppercase tracking-[0.12em] text-[#927000]">
+                        SCHOOL ADMINISTRATION
+                      </p>
+                      <p className="mt-1 text-sm font-bold text-[#222222] sm:text-base">
+                        School overview
+                      </p>
+                    </div>
+                    <span className="rounded-lg border border-[#E8E2D3] bg-white px-2 py-1.5 text-[9px] text-[#746A55]">
+                      This week
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { label: "Students", value: "1,248", Icon: UsersRound },
+                      { label: "Attendance", value: "94%", Icon: ChartNoAxesCombined },
+                      { label: "On route", value: "12 buses", Icon: Bus },
+                    ].map(({ label, value, Icon }) => (
+                      <div
+                        key={label}
+                        className="min-w-0 rounded-xl border border-[#EEE8DC] bg-white p-2 sm:p-3"
+                      >
+                        <Icon
+                          aria-hidden="true"
+                          className="mb-2 h-3.5 w-3.5 text-[#927000]"
+                        />
+                        <p className="truncate text-[9px] text-[#746A55] sm:text-[10px]">
+                          {label}
+                        </p>
+                        <p className="mt-0.5 truncate text-xs font-bold text-[#222222] sm:text-sm">
+                          {value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-3 grid gap-3 sm:grid-cols-[1.15fr_0.85fr]">
+                    <div className="rounded-xl border border-[#EEE8DC] bg-white p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[10px] font-semibold text-[#222222] sm:text-xs">
+                          Attendance trend
+                        </p>
+                        <ChartNoAxesCombined
+                          aria-hidden="true"
+                          className="h-4 w-4 text-[#927000]"
+                        />
+                      </div>
+                      <div className="mt-3 flex h-16 items-end gap-1.5 sm:h-20">
+                        {[48, 68, 56, 83, 64, 92, 76].map((height, index) => (
+                          <span
+                            key={index}
+                            className={`flex-1 rounded-t-sm ${
+                              index === 5 ? "bg-[#E0B100]" : "bg-[#F3D46B]"
+                            }`}
+                            style={{ height: `${height}%` }}
+                          />
+                        ))}
+                      </div>
+                      <div className="mt-1.5 flex justify-between text-[8px] text-[#8C8372]">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[#EEE8DC] bg-white p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[10px] font-semibold text-[#222222] sm:text-xs">
+                          Bus tracking
+                        </p>
+                        <span className="h-2 w-2 rounded-full bg-[#E0B100]" />
+                      </div>
+                      <div className="relative mt-3 flex h-16 items-center justify-center overflow-hidden rounded-lg bg-[#FBF8F1] sm:h-20">
+                        <span className="absolute left-4 right-4 border-t border-dashed border-[#D8C57C]" />
+                        <span className="absolute left-4 h-2.5 w-2.5 rounded-full border-2 border-[#E0B100] bg-white" />
+                        <span className="absolute right-4 h-2.5 w-2.5 rounded-full bg-[#E0B100]" />
+                        <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#F3C844] text-[#222222] shadow-sm">
+                          <Bus aria-hidden="true" className="h-4 w-4" />
+                        </span>
+                      </div>
+                      <p className="mt-2 text-[9px] text-[#746A55]">
+                        Route 04 · 12 stops
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

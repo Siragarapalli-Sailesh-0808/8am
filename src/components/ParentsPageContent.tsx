@@ -11,8 +11,8 @@ import {
   PhoneCall,
   Users,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 
 const PARENT_HIGHLIGHTS = [
   {
@@ -172,14 +172,9 @@ export default function ParentsPageContent() {
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[32rem] overflow-hidden rounded-3xl border border-white/80 bg-white shadow-[0_24px_70px_rgba(34,34,34,0.12)]">
-            <Image
-              src="/media/alerts.webp"
-              alt="Parent using a smartphone to receive a school arrival update"
-              width={1024}
-              height={682}
-              priority
-              sizes="(max-width: 768px) 90vw, 45vw"
-              className="h-auto w-full object-cover"
+            <SchoolTechIllustration
+              variant="parent-app"
+              className="aspect-[3/2]"
             />
           </div>
         </div>
@@ -295,13 +290,9 @@ export default function ParentsPageContent() {
       >
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2 md:gap-14 md:px-8">
           <div className="group relative mx-auto w-full max-w-md overflow-hidden rounded-3xl bg-[#FBF8F1]">
-            <Image
-              src="/media/parent.webp"
-              alt="Parent and child sharing a moment together"
-              width={273}
-              height={408}
-              sizes="(max-width: 768px) 90vw, 40vw"
-              className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            <SchoolTechIllustration
+              variant="family"
+              className="aspect-[2/3] transition-transform duration-700 group-hover:scale-105"
             />
           </div>
           <div>

@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 
 const INTRODUCTION_HIGHLIGHTS = [
   {
@@ -377,13 +378,9 @@ export function GetStartedSection() {
 
         <div className="group relative mx-auto w-full max-w-[34rem] overflow-hidden rounded-3xl border border-white/20 bg-white p-3 shadow-[0_24px_70px_rgba(0,0,0,0.25)] sm:p-5">
           <div className="overflow-hidden rounded-2xl">
-            <Image
-              src="/media/hero-3d-campus.jpg"
-              alt="Illustration of a modern school campus"
-              width={720}
-              height={480}
-              sizes="(max-width: 768px) 90vw, 45vw"
-              className="h-auto w-full rounded-2xl object-cover transition-transform duration-700 group-hover:scale-105"
+            <SchoolTechIllustration
+              variant="operations"
+              className="aspect-[3/2] rounded-2xl transition-transform duration-700 group-hover:scale-105"
             />
           </div>
           <span className="absolute bottom-7 left-7 rounded-full bg-white px-4 py-2 text-xs font-medium text-[#222222] shadow-lg sm:bottom-9 sm:left-9">

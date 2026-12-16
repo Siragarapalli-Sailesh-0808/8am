@@ -5,8 +5,8 @@ import {
   GraduationCap,
   Users,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 
 const SCHOOL_CHALLENGES = [
   {
@@ -155,14 +155,9 @@ export default function SchoolsPageContent() {
           </div>
 
           <div className="group relative z-10 mx-auto w-[90%] max-w-[26rem] overflow-hidden rounded-3xl border border-white/80 bg-white shadow-[0_24px_70px_rgba(34,34,34,0.12)]">
-            <Image
-              src="/media/admin-panel.webp"
-              alt="8am school management dashboard"
-              width={1024}
-              height={1024}
-              priority
-              sizes="(max-width: 768px) 90vw, 45vw"
-              className="h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+            <SchoolTechIllustration
+              variant="school-dashboard"
+              className="aspect-square transition-transform duration-700 group-hover:scale-[1.03]"
             />
           </div>
         </div>
@@ -431,13 +426,9 @@ export default function SchoolsPageContent() {
           </div>
 
           <div className="group mx-auto w-full max-w-[34rem] overflow-hidden rounded-3xl bg-[#FBF8F1] p-3 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:p-5">
-            <Image
-              src="/media/hero-3d-campus.jpg"
-              alt="Illustration of a modern school campus and its transport system"
-              width={720}
-              height={480}
-              sizes="(max-width: 768px) 90vw, 45vw"
-              className="h-auto w-full rounded-2xl object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+            <SchoolTechIllustration
+              variant="campus"
+              className="aspect-[3/2] rounded-2xl transition-transform duration-700 group-hover:scale-[1.03]"
             />
           </div>
         </div>

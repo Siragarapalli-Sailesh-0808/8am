@@ -14,21 +14,20 @@ export default function HeroSection() {
           className="absolute -right-10 bottom-8 h-[clamp(8rem,calc(30svh_-_24px),12rem)] w-[clamp(8rem,calc(30svh_-_24px),12rem)] rounded-full bg-[#F3C844] sm:-right-12 sm:h-40 sm:w-40 lg:bottom-16 lg:right-[-5rem] lg:h-64 lg:w-64"
         />
 
-        <figure className="absolute bottom-0 left-0 z-0 h-[clamp(6rem,calc(30svh_-_40px),11rem)] w-[30vw] min-w-[88px] max-w-[132px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]">
+        <figure className="absolute bottom-0 left-0 z-0 h-[clamp(6rem,calc(30svh_-_40px),11rem)] w-[30vw] min-w-[88px] max-w-[132px] sm:h-[clamp(8rem,26vw,14rem)] sm:w-[22vw] sm:max-w-[180px] lg:h-[clamp(14rem,20.5vw,19rem)] lg:w-[18vw] lg:max-w-[220px]">
           <Image
-            src="/media/indian-admin.webp"
-            alt="School administrator working at a computer"
+            src="/media/home-parent-child.png"
+            alt="A mother and child sharing a moment"
             fill
             priority
             sizes="(max-width: 640px) 30vw, (max-width: 1024px) 22vw, 220px"
             className="rounded-t-[999px] object-cover object-[60%_center] grayscale"
           />
         </figure>
-
-        <figure className="absolute bottom-0 right-0 z-0 h-[clamp(6rem,calc(30svh_-_40px),11rem)] w-[30vw] min-w-[88px] max-w-[132px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]">
+        <figure className="absolute bottom-0 right-0 z-0 h-[clamp(6rem,calc(30svh_-_40px),11rem)] w-[30vw] min-w-[88px] max-w-[132px] sm:h-[clamp(8rem,26vw,14rem)] sm:w-[22vw] sm:max-w-[180px] lg:h-[clamp(14rem,20.5vw,19rem)] lg:w-[18vw] lg:max-w-[220px]">
           <Image
-            src="/media/parent.webp"
-            alt="A parent and child sharing a moment"
+            src="/media/home-school-administrator.png"
+            alt="A school administrator reviewing information on a computer"
             fill
             priority
             sizes="(max-width: 640px) 30vw, (max-width: 1024px) 22vw, 220px"

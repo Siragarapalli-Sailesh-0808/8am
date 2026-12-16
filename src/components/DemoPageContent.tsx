@@ -9,9 +9,9 @@ import {
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import DemoRequestForm from "@/components/DemoRequestForm";
+import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 
 const demoBenefits: {
   title: string;
@@ -128,14 +128,9 @@ export default function DemoPageContent() {
           <div className="group relative mx-auto w-full max-w-[34rem]">
             <div className="absolute -inset-3 -rotate-2 rounded-[2rem] bg-[#F3C844]/35" />
             <div className="relative overflow-hidden rounded-[1.75rem] border border-white bg-white p-3 shadow-[0_30px_90px_rgba(34,34,34,0.12)]">
-              <Image
-                src="/media/admin-panel.webp"
-                alt="8am school management dashboard"
-                width={1024}
-                height={1024}
-                priority
-                sizes="(max-width: 768px) 90vw, 48vw"
-                className="h-auto w-full rounded-[1.25rem] object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+              <SchoolTechIllustration
+                variant="demo"
+                className="aspect-square rounded-[1.25rem] transition-transform duration-700 group-hover:scale-[1.025]"
               />
               <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-white/80 bg-white/95 px-4 py-3 shadow-lg backdrop-blur">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
