@@ -1,20 +1,13 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Phone, MapPin, ArrowRight, Mail, MessageCircle } from "lucide-react";
 import {
-  Phone,
-  MapPin, 
-  ArrowRight,
-  Mail,
-  MessageCircle,
-  ExternalLink
-} from "lucide-react";
-import { 
-  EMAIL, 
-  PHONE_DISPLAY, 
-  PHONE_NUMBER, 
-  WHATSAPP_DISPLAY, 
-  whatsappLink 
+  EMAIL,
+  PHONE_DISPLAY,
+  PHONE_NUMBER,
+  WHATSAPP_DISPLAY,
+  whatsappLink,
 } from "@/lib/site";
 
 const Footer = () => {
@@ -22,161 +15,139 @@ const Footer = () => {
 
   const footerLinks = {
     platform: [
-      { name: "Parent App", href: "/parents" },
-      { name: "School Dashboard", href: "/schools" },
+      { name: "Core Features", href: "/#features" },
+      { name: "Daily Workflow", href: "/#workflow" },
+      { name: "School Portal", href: "/schools" },
+      { name: "Parent Portal", href: "/parents" },
     ],
     company: [
-      { name: "Our Story", href: "/company" },
+      { name: "About Us", href: "/company" },
       { name: "Contact Us", href: "/contact" },
-    ],
-    legal: [
       { name: "Privacy Policy", href: "/privacy" },
       { name: "Terms of Service", href: "/terms" },
-      { name: "Compliance", href: "/privacy#grievance" },
     ],
   };
 
   return (
-    <footer className="relative bg-[#F8F7F2] text-[#222222] pt-20 pb-12 overflow-hidden border-t border-[#E8E2D3]">
-      {/* BACKGROUND DECO - Subtle Faded Lines */}
-      <div aria-hidden className="absolute inset-0 z-0 opacity-10 pointer-events-none">
-        <svg width="100%" height="100%" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
-          <path d="M-100 200 Q 200 50 400 200 T 900 200" fill="none" stroke="#E0B100" strokeWidth="1" strokeDasharray="12 12" />
-          <path d="M-100 300 Q 300 150 500 300 T 1000 300" fill="none" stroke="#E0B100" strokeWidth="1" strokeDasharray="8 8" />
-        </svg>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-16 items-start">
-          
-          {/* BRAND COLUMN (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col items-start pr-0 lg:pr-6">
-            <Link href="/" className="group mb-6 inline-block">
+    <footer className="bg-[#1C1917] text-white pt-14 pb-12 px-5 md:px-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+          <div className="lg:col-span-4 space-y-5">
+            <Link href="/" className="inline-flex items-center gap-3 rounded-2xl bg-white px-4 py-2">
               <Image
                 src="/media/logo-horizontal.webp"
                 alt="8AM"
                 width={576}
                 height={176}
-                className="h-11 md:h-12 w-auto object-contain"
+                className="h-8 w-auto object-contain"
               />
             </Link>
-            
-            <p className="text-[#555555] text-sm leading-relaxed font-medium max-w-sm">
-              Student mobility intelligence for Indian schools. We connect schools, drivers, and parents with real-time transport visibility and child safety assurance.
+            <p className="text-sm text-white/70 leading-relaxed font-medium max-w-sm">
+              Centralized school management, smart academics &amp; LMS, AI communication, live bus tracking, and smart fees in one unified platform.
             </p>
+            <div className="space-y-2 text-xs text-white/70 font-medium">
+              <p className="flex items-center gap-2">
+                <MapPin size={14} className="text-[#FAC515] shrink-0" />
+                <span>Rajahmundry, Andhra Pradesh - 533104</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <Mail size={14} className="text-[#FAC515] shrink-0" />
+                <a href={`mailto:${EMAIL}`} className="hover:text-[#FAC515] transition-colors">
+                  {EMAIL}
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <Phone size={14} className="text-[#FAC515] shrink-0" />
+                <a href={`tel:${PHONE_NUMBER}`} className="hover:text-[#FAC515] transition-colors">
+                  {PHONE_DISPLAY}
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <MessageCircle size={14} className="text-[#25D366] shrink-0" />
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#25D366] transition-colors"
+                >
+                  WhatsApp: {WHATSAPP_DISPLAY}
+                </a>
+              </p>
+            </div>
           </div>
 
-          {/* PLATFORM COLUMN (2 cols) */}
           <div className="lg:col-span-2">
-            <h4 className="text-[11px] font-black uppercase tracking-[0.2em] text-[#B08A00] mb-5">
+            <h4 className="text-xs font-black uppercase tracking-widest text-[#FAC515] mb-5">
               Platform
             </h4>
             <ul className="space-y-3">
               {footerLinks.platform.map((link) => (
                 <li key={link.name}>
-                  <Link 
-                    href={link.href} 
-                    className="text-sm text-[#555555] hover:text-[#E0B100] transition-colors inline-flex items-center group font-medium"
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/75 hover:text-white transition-colors inline-flex items-center gap-1 font-medium"
                   >
                     <span>{link.name}</span>
-                    <ArrowRight size={12} className="ml-1 opacity-0 group-hover:opacity-100 transition-all -translate-x-1 group-hover:translate-x-0 text-[#E0B100]" />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* COMPANY COLUMN (2 cols) */}
           <div className="lg:col-span-2">
-            <h4 className="text-[11px] font-black uppercase tracking-[0.2em] text-[#B08A00] mb-5">
+            <h4 className="text-xs font-black uppercase tracking-widest text-[#FAC515] mb-5">
               Company
             </h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
-                  <Link 
-                    href={link.href} 
-                    className="text-sm text-[#555555] hover:text-[#E0B100] transition-colors inline-flex items-center group font-medium"
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/75 hover:text-white transition-colors inline-flex items-center gap-1 font-medium"
                   >
                     <span>{link.name}</span>
-                    <ArrowRight size={12} className="ml-1 opacity-0 group-hover:opacity-100 transition-all -translate-x-1 group-hover:translate-x-0 text-[#E0B100]" />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* CONTACT COLUMN (4 cols - generous space so email & numbers never wrap or clip) */}
           <div className="lg:col-span-4">
-            <Link href="/contact" className="group inline-flex items-center space-x-1.5 mb-5">
-              <h4 className="text-[11px] font-black uppercase tracking-[0.2em] text-[#B08A00] group-hover:text-[#E0B100] transition-colors">
-                Contact Us
-              </h4>
-              <ArrowRight size={12} className="text-[#E0B100] opacity-0 group-hover:opacity-100 transition-opacity" />
-            </Link>
-
-            <ul className="space-y-3.5">
-              <li className="flex items-start space-x-3 text-xs md:text-sm text-[#555555] font-medium">
-                <MapPin size={17} className="text-[#E0B100] shrink-0 mt-0.5" />
-                <span className="leading-snug">Rajahmundry, Andhra Pradesh - 533104</span>
-              </li>
-
-              <li className="flex items-center space-x-3 text-xs md:text-sm text-[#555555] font-medium">
-                <Mail size={17} className="text-[#E0B100] shrink-0" />
-                <a 
-                  href={`mailto:${EMAIL}`} 
-                  className="hover:text-[#E0B100] transition-colors break-all sm:break-normal truncate sm:whitespace-nowrap"
-                  title={EMAIL}
-                >
-                  {EMAIL}
-                </a>
-              </li>
-
-              <li className="flex items-center space-x-3 text-xs md:text-sm text-[#555555] font-medium">
-                <Phone size={17} className="text-[#E0B100] shrink-0" />
-                <a 
-                  href={`tel:${PHONE_NUMBER}`} 
-                  className="hover:text-[#E0B100] transition-colors whitespace-nowrap"
-                >
-                  Mobile: {PHONE_DISPLAY}
-                </a>
-              </li>
-
-              <li className="flex items-center space-x-3 text-xs md:text-sm text-[#555555] font-medium">
-                <MessageCircle size={17} className="text-[#25D366] shrink-0" />
-                <a 
-                  href={whatsappLink()} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="hover:text-[#25D366] transition-colors whitespace-nowrap"
-                >
-                  WhatsApp: {WHATSAPP_DISPLAY}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-        </div>
-
-        {/* BOTTOM LEGAL & COPYRIGHT BAR */}
-        <div className="pt-8 border-t border-[#E8E2D3] flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
-          <div className="flex flex-wrap justify-center sm:justify-start gap-x-6 gap-y-2 text-[11px] font-bold uppercase tracking-wider text-[#666666]">
-            {footerLinks.legal.map((link) => (
-              <Link 
-                key={link.name} 
-                href={link.href} 
-                className="hover:text-[#E0B100] transition-colors"
+            <div className="rounded-3xl bg-white/5 border border-white/10 p-6">
+              <p className="text-base font-black text-white mb-2">
+                Ready to simplify school operations? Start here.
+              </p>
+              <p className="text-xs text-white/70 font-medium mb-5">
+                Schedule a live walkthrough of 8AM&apos;s school management, AI voice calling, smart fees, and fleet tracking suite.
+              </p>
+              <Link
+                href="/contact"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#E0B100] px-5 py-3.5 text-sm font-black text-[#222222] shadow-lg hover:bg-[#FAC515] transition-colors"
               >
-                {link.name}
+                <span>Book a Free Demo</span>
+                <ArrowRight size={16} />
               </Link>
-            ))}
-          </div>
-
-          <div className="text-[11px] font-semibold tracking-wider text-[#777777]">
-            © {currentYear} Dotmornings Technologies Private Limited. All rights reserved.
+            </div>
           </div>
         </div>
 
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+          <div className="flex flex-wrap justify-center sm:justify-start gap-6 text-xs font-semibold text-white/60">
+            <Link href="/privacy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-white transition-colors">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/privacy#grievance" className="hover:text-white transition-colors">
+              Compliance
+            </Link>
+          </div>
+
+          <p className="text-xs font-medium text-white/55">
+            © {currentYear} Dotmornings Technologies Private Limited. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -7,7 +7,7 @@ import "./globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "900"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -20,19 +20,19 @@ const playfairDisplay = Playfair_Display({
 });
 
 const description =
-  "8AM is a routing-intelligence platform for Indian school transport: live bus tracking, RFID boarding alerts and route optimisation for schools, drivers and parents.";
+  "8AM is the all-in-one operating system for Indian schools: centralized multi-branch administration, smart fees & auto-debits, LMS, AI voice calling for absentees & complaints, RFID attendance, and real-time GPS bus tracking.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "8AM | Smart School Transport for India",
+    default: "8AM | All-in-One School Operating System & Smart Transport",
     template: "%s | 8AM",
   },
   description,
   openGraph: {
     type: "website",
     siteName: "8AM",
-    title: "8AM | Smart School Transport for India",
+    title: "8AM | All-in-One School Operating System & Smart Transport",
     description,
     images: [{ url: "/media/hero-poster.jpg", width: 1280, height: 720 }],
   },

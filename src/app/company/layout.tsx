@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Who we are and why we are building 8am, smarter and safer school transport for India.",
+  description:
+    "8AM is building the all-in-one operating system for Indian schools—uniting administration, smart fees, LMS, AI voice automation, and live transport.",
   alternates: { canonical: "/company" },
 };
 

@@ -1,96 +1,81 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { m } from "framer-motion";
-import { ArrowRight, MessageCircle, Star } from "lucide-react";
+import { ArrowRight, MessageCircle, CheckCircle2, Sparkles } from "lucide-react";
 import { DEMO_WHATSAPP } from "@/lib/site";
 
 export const FinalCTA = () => {
   return (
-    <section className="py-20 md:py-24 px-5 md:px-8 bg-[#F8F7F2]">
-      <div className="max-w-6xl mx-auto">
+    <section className="relative bg-gradient-to-b from-white via-white to-[#1C1917] pt-10 pb-12 px-5 md:px-8">
+      <div className="mx-auto max-w-6xl">
         <m.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
           viewport={{ once: true }}
-          className="relative overflow-hidden bg-white rounded-[32px] md:rounded-[48px] p-7 sm:p-10 md:p-16 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.08)] border border-[#E8E2D3]"
+          className="relative overflow-hidden rounded-[32px] md:rounded-[40px] bg-gradient-to-br from-[#FDE68A] via-[#FCD34D] to-[#E0B100] p-8 sm:p-12 md:p-14 text-[#222222] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35)]"
         >
-          {/* Decorative golden route lines (static, cheap) */}
-          <div aria-hidden className="absolute inset-0 z-0 opacity-25 pointer-events-none">
-            <svg width="100%" height="100%" viewBox="0 0 800 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M-100 200 Q 200 50 400 200 T 900 200" fill="none" stroke="#E0B100" strokeWidth="2" strokeDasharray="8 8" />
-              <path d="M-100 300 Q 300 150 500 300 T 1000 300" fill="none" stroke="#E0B100" strokeWidth="1" strokeDasharray="12 12" />
-            </svg>
-          </div>
+          <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7 text-center lg:text-left">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-1 text-[11px] font-black uppercase tracking-wider text-[#222222]">
+                <Sparkles className="h-3.5 w-3.5 text-[#B48200]" />
+                <span>Seamless Setup · Complete School OS</span>
+              </div>
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <div className="text-center lg:text-left">
-              <p className="mb-6 text-[11px] font-black uppercase tracking-[0.2em] text-[#B08A00]">
-                Free demo · No commitment
-              </p>
-
-              <h2 className="display-md font-black text-[#222222] leading-[1.02] mb-6 tracking-tight">
-                Join the journey <br />
-                <span className="headline-italic text-[#E0B100]">tomorrow.</span>
+              <h2 className="display-md mb-4 font-black leading-[1.04] text-[#222222]">
+                Transform Your School&apos;s Operations Today!
               </h2>
 
-              <p className="text-base text-[#555555] mb-10 max-w-md mx-auto lg:mx-0 leading-relaxed font-medium">
-                See how 8AM can bring real-time visibility, instant alerts and calmer mornings to your school.
-                A short demo is all it takes.
+              <p className="mx-auto lg:mx-0 mb-8 max-w-xl text-base font-semibold leading-relaxed text-[#222222]/80">
+                Unify multi-branch administration, smart fees &amp; auto-debits, LMS, AI voice calling, RFID, and live bus tracking on one modern platform.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
+              <div className="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start">
                 <Link
                   href="/contact"
-                  className="px-8 md:px-10 py-4 md:py-5 bg-[#E0B100] text-[#222222] font-black rounded-full shadow-[0_20px_40px_-10px_rgba(224,177,0,0.4)] flex items-center justify-center gap-3 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_25px_50px_-12px_rgba(224,177,0,0.5)]"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#222222] px-7 py-4 text-sm font-black text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5 hover:bg-black"
                 >
-                  <span className="text-sm">Book a Demo</span>
-                  <ArrowRight size={18} strokeWidth={3} />
+                  <span>Get Started Today</span>
+                  <ArrowRight size={17} className="text-[#FAC515]" />
                 </Link>
                 <a
                   href={DEMO_WHATSAPP}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 md:px-10 py-4 md:py-5 bg-white border-2 border-[#25D366] text-[#128C7E] font-black rounded-full flex items-center justify-center gap-2 transition-colors hover:bg-[#25D366] hover:text-white"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-4 text-sm font-black text-[#222222] shadow-md transition-colors hover:bg-[#F8F7F2]"
                 >
-                  <MessageCircle size={18} />
-                  <span className="text-sm">Chat on WhatsApp</span>
+                  <MessageCircle size={17} className="text-[#25D366]" />
+                  <span>Chat on WhatsApp</span>
                 </a>
               </div>
             </div>
 
-            <div className="relative h-[460px] hidden lg:flex items-center justify-center">
-              {/* POLAROID CARDS */}
-              <m.div
-                initial={{ opacity: 0, rotate: 12, x: 40 }}
-                whileInView={{ opacity: 1, rotate: 6, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, ease: "easeOut" }}
-                className="absolute top-6 right-4 w-60 bg-white p-3 shadow-[0_30px_60px_-15px_rgba(224,177,0,0.2)] rounded-sm z-20 border border-[#E8E2D3] transition-transform duration-300 hover:scale-[1.04]"
-              >
-                <div className="w-full h-60 bg-gray-100 mb-3 overflow-hidden relative">
-                  <Image src="/media/parent.webp" alt="A relaxed parent" fill sizes="240px" className="object-cover" />
+            <div className="lg:col-span-5">
+              <div className="rounded-3xl bg-white/95 p-6 shadow-xl border border-white space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black uppercase tracking-wider text-[#B48200]">
+                    Seamless Rollout
+                  </span>
+                  <span className="rounded-full bg-[#FFF4D6] px-2.5 py-0.5 text-[10px] font-black text-[#222222]">
+                    Fast Onboarding
+                  </span>
                 </div>
-                <p className="text-[11px] font-bold text-black uppercase tracking-wider text-center">Parent Peace of Mind</p>
-              </m.div>
-
-              <m.div
-                initial={{ opacity: 0, rotate: -14, x: -40 }}
-                whileInView={{ opacity: 1, rotate: -8, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: 0.15, ease: "easeOut" }}
-                className="absolute bottom-6 left-6 w-60 bg-white p-3 shadow-[0_30px_60px_-15px_rgba(224,177,0,0.2)] rounded-sm z-10 border border-[#E8E2D3] transition-transform duration-300 hover:scale-[1.04]"
-              >
-                <div className="w-full h-60 bg-gray-100 mb-3 overflow-hidden relative">
-                  <Image src="/media/boarding.webp" alt="Student boarding a school bus" fill sizes="240px" className="object-cover" />
+                <div className="space-y-2.5">
+                  {[
+                    "Branches, Roles, Students & Staff Imported",
+                    "Buses, GPS Devices & RFID Cards Mapped",
+                    "Smart Fee Mandates & AI Voice Activated",
+                  ].map((step) => (
+                    <div
+                      key={step}
+                      className="flex items-center gap-2.5 rounded-xl bg-[#F8F7F2] px-3.5 py-2.5 text-xs font-bold text-[#222222]"
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B48200]" />
+                      <span>{step}</span>
+                    </div>
+                  ))}
                 </div>
-                <p className="text-[11px] font-bold text-black uppercase tracking-wider text-center">Real-Time Accountability</p>
-              </m.div>
-
-              <div className="absolute top-1/2 left-1/4 z-30 bg-[#E0B100] p-4 rounded-full shadow-[0_20px_40px_rgba(224,177,0,0.4)]">
-                <Star className="text-[#222222] fill-current" size={28} />
               </div>
             </div>
           </div>

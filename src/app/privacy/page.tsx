@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import ScrollingTicker from "@/components/ScrollingTicker";
 import StickyHeader from "@/components/StickyHeader";
 import Footer from "@/components/Footer";
 import { 
@@ -75,7 +74,6 @@ export default function PrivacyPage() {
 
   return (
     <main className="min-h-screen bg-[#F8F7F2] text-[#222222]">
-      <ScrollingTicker />
       <StickyHeader />
 
       {/* HERO SECTION */}

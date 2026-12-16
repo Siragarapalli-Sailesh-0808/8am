@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "For Schools",
-  description: "Fleet visibility, RFID attendance and route optimisation for school transport teams.",
+  description:
+    "Centralized multi-branch administration, student & staff management, role-based access control, smart fees, LMS, AI voice calling, and real-time bus tracking.",
   alternates: { canonical: "/schools" },
 };
 

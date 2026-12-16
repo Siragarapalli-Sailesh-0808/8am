@@ -3,65 +3,45 @@ import React from "react";
 import Link from "next/link";
 import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import ScrollingTicker from "@/components/ScrollingTicker";
 import StickyHeader from "@/components/StickyHeader";
-import StatsBento from "@/components/StatsBento";
+import CorePillarsSection from "@/components/CorePillarsSection";
 import FinalCTA from "@/components/FinalCTA";
-import AdminDashboardMockup from "@/components/AdminDashboardMockup";
-import InstitutionalVault from "@/components/InstitutionalVault";
 import Footer from "@/components/Footer";
 
 export default function SchoolsPage() {
   return (
-    <main className="w-full bg-[var(--background)] text-[var(--foreground)]">
-      <ScrollingTicker />
+    <main className="w-full bg-white text-[#222222]">
       <StickyHeader />
 
-      {/* 1. HERO */}
-      <section className="relative pt-36 pb-16 md:pt-44 md:pb-24 overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_75%_45%,rgba(224,177,0,0.12),transparent_70%)]" />
-        <div className="mx-auto max-w-6xl px-5 md:px-8 relative z-10 grid lg:grid-cols-2 gap-14 lg:gap-16 items-center">
-          <m.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="text-center lg:text-left"
+      <section className="bg-[#1C1917] pt-20 pb-24 md:pt-28 md:pb-32 px-5 md:px-8 text-white text-center">
+        <m.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="mx-auto max-w-4xl"
+        >
+          <span className="inline-flex items-center rounded-full bg-[#FAC515] px-4 py-1.5 text-xs font-black text-[#222222] mb-6">
+            For Schools &amp; Leadership
+          </span>
+          <h1 className="display-xl font-black leading-[1.03] mb-6">
+            <span className="text-[#FAC515]">Centralized School</span>
+            <br />
+            <span className="text-white">Management &amp; Ops</span>
+          </h1>
+          <p className="text-base md:text-lg text-white/80 max-w-2xl mx-auto mb-8 font-medium leading-relaxed">
+            Run multiple campuses, academics, AI parent communication, live transport, and smart fees with real-time reporting in one place.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#E0B100] px-8 py-4 text-sm font-black text-[#222222] shadow-xl hover:bg-[#FAC515] transition-colors"
           >
-            <div className="bg-[#E0B100]/10 text-[#222222] px-5 py-2 rounded-full w-max mx-auto lg:mx-0 text-[10px] sm:text-xs font-black mb-8 border border-[#E0B100] tracking-[0.25em] uppercase">
-              School Administration Portal
-            </div>
-            <h1 className="display-xl font-black leading-[0.92] tracking-tighter mb-8 text-[var(--foreground)]">
-              The Gold Standard <br />
-              of <span className="headline-italic text-[#E0B100]">Safety.</span>
-            </h1>
-            <p className="text-lg md:text-xl text-[var(--foreground)]/75 max-w-xl mx-auto lg:mx-0 mb-10 font-medium leading-relaxed">
-              Give your school complete fleet visibility and student accountability, from the first pickup to the
-              last drop-off, in one dashboard your transport team will actually enjoy using.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex w-full sm:w-auto bg-[#E0B100] text-[#222222] px-10 py-5 rounded-full font-black items-center justify-center gap-3 shadow-[0_20px_40px_-12px_rgba(224,177,0,0.45)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5"
-            >
-              <span>Partner with 8AM</span>
-              <ArrowRight size={20} />
-            </Link>
-          </m.div>
-
-          <m.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.15 }}
-            className="relative"
-          >
-            <AdminDashboardMockup />
-          </m.div>
-        </div>
+            <span>Book a Free Demo</span>
+            <ArrowRight size={18} />
+          </Link>
+        </m.div>
       </section>
 
-      {/* 2. STANDARDS */}
-      <InstitutionalVault />
-
-      <StatsBento />
+      <CorePillarsSection />
       <FinalCTA />
       <Footer />
     </main>

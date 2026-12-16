@@ -2,9 +2,8 @@
 import React, { useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import ScrollingTicker from "@/components/ScrollingTicker";
-import { EMAIL, PHONE_DISPLAY, PHONE_NUMBER, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 import StickyHeader from "@/components/StickyHeader";
+import { EMAIL, PHONE_DISPLAY, PHONE_NUMBER, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 import Footer from "@/components/Footer";
 import { 
   Mail, 
@@ -103,7 +102,6 @@ export default function ContactPage() {
 
   return (
     <main className="min-h-screen bg-[#F8F7F2] text-[#222222]">
-      <ScrollingTicker />
       <StickyHeader />
 
       {/* HERO SECTION */}
