@@ -17,79 +17,79 @@ import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 const PARENT_HIGHLIGHTS = [
   {
     Icon: Bell,
-    title: "Stay Informed",
-    description: "Keep up with important school information.",
+    title: "School Updates",
+    description: "Get announcements and reminders from school.",
   },
   {
     Icon: CalendarCheck,
-    title: "Stay Involved",
-    description: "Be more aware of your child's school activities.",
+    title: "Your Child's Progress",
+    description: "See learning and attendance updates.",
   },
   {
     Icon: MessageCircle,
-    title: "Stay Connected",
-    description: "Maintain a convenient connection with the school.",
+    title: "Stay in Touch",
+    description: "Share concerns and hear back from school.",
   },
 ];
 
 const PARENT_INFO_AREAS = [
   {
     Icon: Users,
-    title: "Student Information",
-    description: "View your child's relevant school and profile details.",
+    title: "Child's Profile",
+    description: "View your child's details and school information.",
   },
   {
     Icon: BookOpen,
-    title: "Academic Updates",
-    description: "Stay informed about academic activities and learning progress.",
+    title: "Learning Progress",
+    description: "See assignments, assessments, and learning updates.",
   },
   {
     Icon: CalendarCheck,
-    title: "Attendance Information",
-    description: "Keep track of your child's attendance records.",
+    title: "Attendance",
+    description: "Check attendance and absence updates.",
   },
   {
     Icon: Megaphone,
-    title: "School Announcements",
-    description: "Receive important notices and school communications.",
+    title: "Announcements",
+    description: "Read school notices and important updates.",
   },
   {
     Icon: CreditCard,
-    title: "Fee Information",
-    description: "Stay updated on fee details, payments, and pending dues.",
+    title: "Fees and Payments",
+    description: "Check payments and any fees still due.",
   },
   {
     Icon: Bus,
-    title: "Transportation Updates",
-    description: "Stay informed about school transportation and bus journeys.",
+    title: "Bus Updates",
+    description: "See bus details and transport updates.",
   },
 ];
 
 const PARENT_JOURNEY_HIGHLIGHTS = [
-  "Follow academic progress.",
-  "Stay aware of assignments and assessments.",
-  "Receive important school notifications.",
-  "Keep track of attendance updates.",
+  "See learning progress.",
+  "Check assignments and assessments.",
+  "Get attendance updates.",
+  "Read school notices.",
 ];
 
 const SCHOOL_DAY_UPDATES = [
   {
     Icon: Bus,
     time: "8:05 AM",
-    title: "Bus arrived at school",
-    description: "Your child is safely on campus.",
+    title: "Bus arrived",
+    description: "Your child is at school.",
   },
   {
     Icon: CalendarCheck,
     time: "8:12 AM",
-    title: "Attendance updated",
-    description: "Checked in and ready for class.",
+    title: "Attendance marked",
+    description: "Your child is in class.",
   },
   {
     Icon: Bell,
     time: "10:30 AM",
-    title: "A classroom moment",
-    description: "A new update from the school.",
+    title: "Class update",
+    description: "A new update from school.",
   },
 ];
 
@@ -97,7 +97,7 @@ function SchoolDayVisual() {
   return (
     <div
       role="img"
-      aria-label="A visual timeline of school bus arrival, attendance, and classroom updates"
+      aria-label="Example updates for bus arrival, attendance, and class news"
       className="relative mx-auto w-full max-w-[30rem] overflow-hidden rounded-[2rem] bg-[#F5F1E8] px-6 py-7 sm:px-9 sm:py-9"
     >
       <div
@@ -107,12 +107,12 @@ function SchoolDayVisual() {
       <div className="relative flex items-start justify-between gap-4">
         <div>
           <p className="text-[10px] font-semibold tracking-[0.2em] text-[#927000]">
-            A SCHOOL DAY, IN SYNC
+            A SCHOOL DAY AT A GLANCE
           </p>
           <h3 className="mt-2 font-serif text-2xl font-bold text-[#222222] sm:text-3xl">
-            The little updates
+            See the school day
             <br />
-            that matter.
+            as it happens.
           </h3>
         </div>
         <span className="mt-1 flex shrink-0 items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1.5 text-[10px] font-semibold text-[#3F3A31]">
@@ -157,46 +157,41 @@ const PARENT_COMMUNICATION = [
   {
     Icon: Megaphone,
     title: "School Announcements",
-    description: "Receive important notices and updates.",
+    description: "Get notices and reminders from school.",
   },
   {
     Icon: PhoneCall,
-    title: "AI-Powered Voice Calls",
-    description:
-      "Get important information and reminders through automated voice communication.",
+    title: "AI Voice Calls",
+    description: "Receive calls about important updates and reminders.",
   },
   {
     Icon: MessageCircle,
-    title: "Complaint Communication",
-    description:
-      "Share concerns with the school and stay informed about their progress.",
+    title: "Questions and Concerns",
+    description: "Send a concern to school and follow its status.",
   },
   {
     Icon: Bus,
-    title: "Transportation Notifications",
-    description:
-      "Receive relevant updates about your child's school transportation.",
+    title: "Bus Notifications",
+    description: "Get updates about your child's bus journey.",
   },
 ];
 
 const PARENT_BENEFITS = [
   {
-    title: "Easy Access",
-    description: "Find relevant school information conveniently.",
+    title: "One Place",
+    description: "Find school information in the parent app.",
   },
   {
     title: "Timely Updates",
-    description: "Stay aware of important notifications.",
+    description: "Get important messages when they are sent.",
   },
   {
-    title: "Digital Convenience",
-    description:
-      "Access information without depending entirely on physical communication.",
+    title: "Easy to Use",
+    description: "Find clear information without searching through messages.",
   },
   {
-    title: "Greater Involvement",
-    description:
-      "Remain connected with your child's educational experience.",
+    title: "Stay Involved",
+    description: "Keep up with your child's school life.",
   },
 ];
 
@@ -205,39 +200,29 @@ export default function ParentsPageContent() {
     <>
       <section
         id="parent-hero"
-        className="relative isolate overflow-hidden bg-[#FBF8F1]"
+        className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-[#F3C844] opacity-30 sm:h-56 sm:w-56"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -right-14 top-8 h-36 w-36 rounded-full bg-[#F3C844] opacity-30 sm:h-52 sm:w-52"
-        />
         <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-start gap-10 px-5 pt-6 pb-12 sm:pt-8 md:grid-cols-2 md:items-center md:px-8 md:py-12">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              DESIGNED FOR PARENTS
+              FOR PARENTS
             </p>
             <h1
               className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Stay Connected to Your Child&apos;s School Life.
+              Stay connected to your child&apos;s school.
             </h1>
             <p className="mb-6 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Stay informed about your child&apos;s educational journey with
-              8am. Access important school updates, stay aware of daily
-              activities, and enjoy a more convenient connection with your
-              child&apos;s school.
+              Get school updates, attendance alerts, fee details, and bus
+              information in one app.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="#parent-experience"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333]"
               >
-                Explore Parent Experience
+                Explore Parent Features
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
@@ -247,9 +232,6 @@ export default function ParentsPageContent() {
                 Get Started
               </Link>
             </div>
-            <p className="mt-5 text-xs font-medium tracking-wide text-[#746A55]">
-              Your Child&apos;s School Life, Closer Than Ever.
-            </p>
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[32rem]">
@@ -268,23 +250,20 @@ export default function ParentsPageContent() {
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              THE PARENT EXPERIENCE
+              THE PARENT APP
             </p>
             <h2
               className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Be a Part of Every Important Moment.
+              School updates, all in one place.
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Being involved in your child&apos;s education means staying aware
-              of more than just academic results. Parents need timely
-              information about school activities, important announcements,
-              attendance, and everyday updates.
+              See important school updates without checking multiple places.
             </p>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              8am creates a convenient digital experience that helps parents
-              stay connected with their child&apos;s school journey.
+              From attendance to learning, 8am makes your child&apos;s school
+              information easy to find.
             </p>
           </div>
 
@@ -317,22 +296,21 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-information"
-        className="scroll-mt-14 bg-[#FBF8F1] py-14 md:py-20"
+        className="scroll-mt-14 bg-[#FBF8F1] py-14 md:py-20 home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              EVERYTHING WITHIN REACH
+              IN THE PARENT APP
             </p>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Important Information, Whenever You Need It.
+              Find what you need quickly.
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Access your child&apos;s school-related information through a
-              convenient digital experience.
+              See key information about your child and their school.
             </p>
           </div>
 
@@ -340,7 +318,7 @@ export default function ParentsPageContent() {
             className="mb-5 text-center font-serif text-xl font-bold text-[#222222] sm:text-2xl md:mb-7"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            Key Areas
+            School Information
           </h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PARENT_INFO_AREAS.map(({ Icon, ...area }) => (
@@ -373,19 +351,17 @@ export default function ParentsPageContent() {
           <SchoolDayVisual />
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              BE PART OF THEIR JOURNEY
+              A SCHOOL DAY AT A GLANCE
             </p>
             <div>
               <h2
                 className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                Every Update Helps You Stay Involved.
+                Know what happens during the school day.
               </h2>
               <p className="mb-6 text-sm leading-relaxed text-[#57534E] sm:text-base">
-                Your child&apos;s school journey includes everyday
-                achievements, learning activities, and important milestones.
-                Staying informed helps you remain involved and aware of their
+                Follow bus arrival, attendance, class updates, and learning
                 progress.
               </p>
               <ul className="space-y-4">
@@ -401,10 +377,6 @@ export default function ParentsPageContent() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-7 font-serif text-base italic leading-relaxed text-[#746A55]">
-                Because every step in your child&apos;s learning journey
-                matters.
-              </p>
             </div>
           </div>
         </div>
@@ -412,23 +384,22 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-communication"
-        className="scroll-mt-14 bg-[#FBF8F1] py-14 md:py-20"
+        className="scroll-mt-14 bg-[#FBF8F1] py-14 md:py-20 home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              COMMUNICATION MADE EASIER
+              STAY IN TOUCH
             </p>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Stay in Touch Without Missing Important Updates.
+              Get updates and contact your school.
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Keep communication with your child&apos;s school accessible and
-              convenient. Receive relevant information, important reminders,
-              and updates through the 8am digital experience.
+              Read school notices, get reminders, and share a concern when you
+              need to.
             </p>
           </div>
           <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
@@ -456,38 +427,37 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-benefits"
-        className="scroll-mt-14 bg-[#151515] py-14 md:py-20"
+        className="scroll-mt-14 bg-white py-14 md:py-20"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
-              MADE FOR YOUR CONVENIENCE
+            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+              WHY PARENTS USE 8AM
             </p>
             <h2
-              className="mb-4 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl"
+              className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Less Searching. More Knowing.
+              Stay informed with less effort.
             </h2>
-            <p className="text-sm leading-relaxed text-white/70 sm:text-base">
-              School-related information should be easy for parents to access
-              and understand. 8am aims to make the parent experience more
-              convenient through a simple and accessible digital environment.
+            <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
+              Find school information in one place and follow updates as they
+              come in.
             </p>
           </div>
           <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {PARENT_BENEFITS.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="border-t border-white/20 pt-5"
+                className="border-t border-[#D8D1C4] pt-5"
               >
-                <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#F3C844]">
+                <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#927000]">
                   {String(index + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mb-2 font-serif text-base font-bold text-white">
+                <h3 className="mb-2 font-serif text-base font-bold text-[#222222]">
                   {benefit.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-white/70">
+                <p className="text-sm leading-relaxed text-[#57534E]">
                   {benefit.description}
                 </p>
               </article>
@@ -498,48 +468,44 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-cta"
-        className="relative isolate scroll-mt-14 overflow-hidden bg-[#FBF8F1] py-14 md:py-20"
+        className="relative isolate scroll-mt-14 overflow-hidden bg-[#222222] py-14 text-white md:py-20"
       >
         <div
           aria-hidden="true"
-          className="absolute -left-12 -top-14 h-36 w-36 rounded-full bg-[#F3C844] opacity-35 sm:h-48 sm:w-48"
+          className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-10 sm:h-72 sm:w-72"
         />
         <div
           aria-hidden="true"
-          className="absolute -bottom-16 -right-10 h-40 w-40 rounded-full bg-[#F3C844] opacity-35 sm:h-56 sm:w-56"
+          className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
         <div className="relative z-10 mx-auto max-w-6xl px-5 text-center sm:px-8">
           <div className="mx-auto max-w-3xl">
-            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              STAY CONNECTED WITH 8AM
+            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
+              GET STARTED
             </p>
             <h2
-              className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+              className="mb-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Be Closer to Every Step of Your Child&apos;s School Journey.
+              Keep up with your child&apos;s school life.
             </h2>
-            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Make staying informed about your child&apos;s school life a more
-              convenient experience with 8am.
+            <p className="mx-auto max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+              Ask us how the 8am parent app works at your school.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
                 href="#parent-information"
-                className="inline-flex items-center justify-center rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333]"
+                className="inline-flex items-center justify-center rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-colors hover:bg-[#F7D66B]"
               >
-                Discover 8am
+                See Parent Features
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/70 px-6 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000]"
+                className="inline-flex items-center justify-center rounded-lg border border-white/50 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
               >
                 Contact Us
               </Link>
             </div>
-            <p className="mt-5 text-[10px] font-medium tracking-wide text-[#746A55] sm:text-xs">
-              A better connection between home and school starts here.
-            </p>
           </div>
         </div>
       </section>

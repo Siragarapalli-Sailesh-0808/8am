@@ -12,6 +12,7 @@ import {
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 
@@ -19,43 +20,38 @@ const principles = [
   "Simplicity",
   "Accessibility",
   "Innovation",
-  "Meaningful technology",
+  "Useful technology",
 ];
 
 const values: { title: string; description: string; Icon: LucideIcon }[] = [
   {
     title: "Innovation",
-    description:
-      "Continuously exploring better ways to use technology to support education.",
+    description: "Find better ways to support education with technology.",
     Icon: Lightbulb,
   },
   {
     title: "Simplicity",
-    description: "Making digital experiences straightforward and accessible.",
+    description: "Make digital tools clear and easy to use.",
     Icon: Sparkles,
   },
   {
     title: "Reliability",
-    description:
-      "Building experiences that users can depend on in their everyday activities.",
+    description: "Build tools people can count on every day.",
     Icon: ShieldCheck,
   },
   {
     title: "Collaboration",
-    description:
-      "Believing that meaningful progress comes from bringing people and ideas together.",
+    description: "Bring people and ideas together.",
     Icon: UsersRound,
   },
   {
     title: "Growth",
-    description:
-      "Embracing learning, improvement, and evolving expectations.",
+    description: "Learn, improve, and adapt as needs change.",
     Icon: Sprout,
   },
   {
     title: "User Focus",
-    description:
-      "Keeping the needs and experiences of people at the center of our approach.",
+    description: "Put people's needs first.",
     Icon: Heart,
   },
 ];
@@ -63,49 +59,81 @@ const values: { title: string; description: string; Icon: LucideIcon }[] = [
 const approach = [
   {
     title: "Understand",
-    description:
-      "Recognize the needs and challenges of educational communities.",
+    description: "Listen to schools and learn what they need.",
     Icon: Target,
   },
   {
     title: "Create",
-    description:
-      "Develop practical digital experiences with purpose and simplicity.",
+    description: "Build simple tools to solve real problems.",
     Icon: Sparkles,
   },
   {
     title: "Evolve",
-    description:
-      "Keep improving as technology and educational expectations change.",
+    description: "Improve as school needs change.",
     Icon: RefreshCw,
   },
 ];
+
+function MissionIllustration() {
+  const frameShape = {
+    clipPath:
+      "polygon(0 50%, 34% 0, 100% 0, 64% 50%, 100% 100%, 34% 100%)",
+  };
+
+  return (
+    <div className="relative mx-auto aspect-[1.1/1] w-full max-w-[34rem]">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[#F3C844]"
+        style={frameShape}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-[14px] bg-white"
+        style={frameShape}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-[26px] bg-[#F3C844]"
+        style={frameShape}
+      />
+      <figure
+        className="absolute left-[3%] top-[20%] h-[60%] w-[68%] overflow-hidden"
+        style={{
+          clipPath:
+            "polygon(0 50%, 25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%)",
+        }}
+      >
+        <Image
+          src="/media/institutional-campus.webp"
+          alt="A school campus and its buses"
+          fill
+          sizes="(max-width: 1024px) 90vw, 40vw"
+          className="object-cover object-center"
+        />
+      </figure>
+    </div>
+  );
+}
 
 export default function CompanyPageContent() {
   return (
     <>
       <section
         id="about-hero"
-        className="relative isolate overflow-hidden bg-[#FBF8F1]"
+        className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div
-          aria-hidden="true"
-          className="absolute -left-20 top-16 h-56 w-56 rounded-full bg-[#F3C844]/20 blur-3xl"
-        />
         <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-[0.92fr_1.08fr] md:px-8 md:py-16">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               ABOUT 8AM
             </p>
             <h1 className="mb-5 max-w-xl font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
-              Technology with a Purpose.{" "}
-              <span className="headline-italic">Education with a Vision.</span>
+              Technology for better school experiences.
             </h1>
             <p className="mb-7 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              We believe technology can make a meaningful difference in
-              education. 8am is built around the idea of creating better
-              digital experiences for schools, families, and educational
-              communities.
+              8am brings useful digital tools to schools, families, and
+              education teams.
             </p>
             <Link
               href="#our-story"
@@ -141,27 +169,21 @@ export default function CompanyPageContent() {
               WHO WE ARE
             </p>
             <h2 className="max-w-sm font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-              The Idea Behind 8am.
+              Why 8am was created.
             </h2>
             <div className="mt-7 h-px w-20 bg-[#E0B100]" />
           </div>
           <div className="space-y-5 text-sm leading-[1.9] text-[#57534E] sm:text-base">
             <p>
-              Education is constantly evolving, and technology is becoming an
-              important part of that journey. We recognized the need for a
-              more connected digital experience within educational
-              environments.
+              Schools need clear, connected tools for their everyday work.
             </p>
             <p>
-              8am was created with the goal of bringing technology and
-              education closer together. Our focus is on making digital
-              experiences more practical, accessible, and meaningful for the
-              people who contribute to education every day.
+              8am brings useful technology and education together, with tools
+              designed around the people who use them.
             </p>
             <div className="mt-8 border-l-2 border-[#E0B100] bg-[#FBF8F1] px-5 py-4 text-[#222222] sm:px-7">
               <p className="font-serif text-xl leading-snug sm:text-2xl">
-                Better digital experiences begin with understanding the people
-                they are made for.
+                Technology should make everyday school work easier.
               </p>
             </div>
           </div>
@@ -174,53 +196,51 @@ export default function CompanyPageContent() {
       >
         <div
           aria-hidden="true"
-          className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10"
+          className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-10 sm:h-72 sm:w-72"
         />
         <div
           aria-hidden="true"
-          className="absolute -right-10 -top-10 h-52 w-52 rounded-full border border-white/10"
+          className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
-        <div className="relative mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1fr_0.8fr] md:items-center md:gap-20 md:px-8">
-          <div>
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <MissionIllustration />
+          <div className="max-w-xl">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
               OUR MISSION
             </p>
             <h2 className="max-w-xl font-serif text-3xl font-bold leading-tight sm:text-4xl">
-              Making Digital Education More Accessible.
+              Make school technology easier to use.
             </h2>
-          </div>
-          <div>
-            <p className="text-sm leading-relaxed text-white/80 sm:text-base">
-              Our mission is to simplify the way educational communities
-              experience technology by creating practical digital solutions
-              that support the changing needs of modern education.
+            <p className="mt-5 text-sm leading-relaxed text-white/80 sm:text-base">
+              We build practical tools that help schools, families, and
+              education teams work together.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
-              We aim to make technology easier to adopt, more convenient to
-              use, and meaningful in everyday educational environments.
+              Our goal is to make useful technology simple to access and use
+              every day.
             </p>
-          </div>
-          <div className="md:col-span-2">
-            <p className="mb-4 text-[10px] font-semibold tracking-[0.18em] text-white/55">
-              KEY PRINCIPLES
-            </p>
-            <ul className="flex flex-wrap gap-2.5">
-              {principles.map((principle) => (
-                <li
-                  key={principle}
-                  className="rounded-full border border-white/20 px-4 py-2 text-xs text-white/90 transition-colors hover:border-[#F3C844] hover:bg-white/10 sm:text-sm"
-                >
-                  {principle}
-                </li>
-              ))}
-            </ul>
+            <div className="mt-8">
+              <p className="mb-4 text-[10px] font-semibold tracking-[0.18em] text-white/55">
+                KEY PRINCIPLES
+              </p>
+              <ul className="flex flex-wrap gap-2.5">
+                {principles.map((principle) => (
+                  <li
+                    key={principle}
+                    className="rounded-full border border-white/20 px-4 py-2 text-xs text-white/90 transition-colors hover:border-[#F3C844] hover:bg-white/10 sm:text-sm"
+                  >
+                    {principle}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       <section
         id="our-vision"
-        className="overflow-hidden bg-[#FFF4D6] py-16 md:py-24"
+        className="overflow-hidden bg-[#F3F0E8] py-16 md:py-24 home-warm-background"
       >
         <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-16 md:px-8">
           <div>
@@ -228,17 +248,15 @@ export default function CompanyPageContent() {
               OUR VISION
             </p>
             <h2 className="mb-5 max-w-lg font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-              Inspiring a Smarter Educational Future.
+              A more connected future for schools.
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              We envision a future where every educational institution can
-              embrace technology confidently and create a more connected
-              experience for its community.
+              We want every school to use technology with confidence and keep
+              its community connected.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Our vision is to contribute to an educational ecosystem where
-              digital innovation supports better experiences, stronger
-              connections, and continuous growth.
+              Good digital tools can improve school experiences and support
+              growth.
             </p>
           </div>
           <div className="relative grid gap-3 sm:grid-cols-3">
@@ -247,9 +265,9 @@ export default function CompanyPageContent() {
               className="absolute left-[16%] right-[16%] top-8 hidden h-px bg-[#D9BF6E] sm:block"
             />
             {[
-              { title: "Confident", text: "Embrace technology", Icon: Compass },
-              { title: "Connected", text: "Strengthen community", Icon: UsersRound },
-              { title: "Growing", text: "Keep moving forward", Icon: Sprout },
+              { title: "Confident", text: "Use technology with ease", Icon: Compass },
+              { title: "Connected", text: "Bring people together", Icon: UsersRound },
+              { title: "Growing", text: "Keep improving", Icon: Sprout },
             ].map(({ title, text, Icon }) => (
               <div
                 key={title}
@@ -279,12 +297,11 @@ export default function CompanyPageContent() {
                 WHAT GUIDES US
               </p>
               <h2 className="max-w-xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-                The Values Behind Everything We Do.
+                Values that guide our work.
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-[#57534E]">
-              The principles that shape how we think, build, and grow alongside
-              educational communities.
+              These values shape what we build and how we work.
             </p>
           </div>
           <div className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -312,7 +329,7 @@ export default function CompanyPageContent() {
 
       <section
         id="our-approach"
-        className="overflow-hidden bg-[#F3F0E8] py-16 md:py-24"
+        className="overflow-hidden bg-[#F3F0E8] py-16 md:py-24 home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
@@ -320,11 +337,10 @@ export default function CompanyPageContent() {
               HOW WE THINK
             </p>
             <h2 className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-              Technology Should Solve Real Challenges.
+              Start with real school needs.
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              We believe successful technology begins with understanding
-              people and their everyday requirements.
+              We listen to people and understand their daily challenges.
             </p>
           </div>
           <div className="relative grid gap-8 md:grid-cols-3 md:gap-10">
@@ -351,31 +367,24 @@ export default function CompanyPageContent() {
 
       <section
         id="our-commitment"
-        className="relative isolate overflow-hidden bg-[#FBF8F1] py-16 text-[#222222] md:py-24"
+        className="bg-white py-16 text-[#222222] md:py-24"
       >
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-36 -left-24 h-96 w-96 rounded-full bg-[#E0B100]/10 blur-3xl"
-        />
-        <div className="relative mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.7fr_1.3fr] md:items-center md:gap-16 md:px-8">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.7fr_1.3fr] md:items-center md:gap-16 md:px-8">
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               OUR COMMITMENT
             </p>
             <h2 className="max-w-sm font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-              Growing Alongside the Future of Education.
+              We keep improving for schools.
             </h2>
           </div>
           <div className="border-l border-[#D8D1C4] pl-6 sm:pl-9">
             <p className="text-sm leading-[1.9] text-[#57534E] sm:text-base">
-              We are committed to continuously improving the digital
-              experiences we create. By keeping innovation, usability, and
-              educational needs at the center of our thinking, we aim to make a
-              positive contribution to the evolving education landscape.
+              We improve our tools based on what schools need and how people
+              use them.
             </p>
             <p className="mt-6 font-serif text-xl leading-snug text-[#222222] sm:text-2xl">
-              At 8am, we see technology not just as a tool, but as an
-              opportunity to make education better connected.
+              Our goal is to help schools stay connected.
             </p>
           </div>
         </div>
@@ -387,25 +396,28 @@ export default function CompanyPageContent() {
       >
         <div
           aria-hidden="true"
-          className="absolute -right-16 -top-32 h-80 w-80 rounded-full border border-white/10 sm:h-[28rem] sm:w-[28rem]"
+          className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-10 sm:h-72 sm:w-72"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
         <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
-            BE PART OF OUR JOURNEY
+            EXPLORE 8AM
           </p>
           <h2 className="mx-auto mb-5 max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
-            Let&apos;s Shape the Future of Education Together.
+            Let&apos;s make school work more connected.
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Discover the 8am platform and join us in moving towards a more
-            connected digital educational experience.
+            See how 8am helps schools and families stay connected.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/features"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#F3C844] px-6 py-3.5 text-sm font-semibold text-[#222222] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Explore Our Platform
+              Explore the Platform
               <ArrowRight
                 aria-hidden="true"
                 className="h-4 w-4 transition-transform group-hover:translate-x-1"

@@ -65,12 +65,8 @@ export default function ContactPageContent() {
     <>
       <section
         id="contact-hero"
-        className="relative isolate overflow-hidden bg-[#FBF8F1]"
+        className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div
-          aria-hidden="true"
-          className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#F3C844]/20 blur-3xl"
-        />
         <div className="relative mx-auto grid min-h-[calc(88svh-3.5rem)] max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1fr_0.85fr] md:px-8 md:py-20">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
@@ -168,7 +164,7 @@ export default function ContactPageContent() {
 
       <section
         id="contact-info"
-        className="scroll-mt-16 bg-[#F3F0E8] py-14 md:py-20"
+        className="scroll-mt-16 bg-[#F3F0E8] py-14 md:py-20 home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
@@ -252,7 +248,7 @@ export default function ContactPageContent() {
 
       <section
         id="contact-faq"
-        className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20"
+        className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20 home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mb-9 max-w-2xl">
@@ -287,7 +283,11 @@ export default function ContactPageContent() {
       >
         <div
           aria-hidden="true"
-          className="absolute -left-20 -top-28 h-80 w-80 rounded-full border border-white/10"
+          className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-10 sm:h-72 sm:w-72"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
         <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">

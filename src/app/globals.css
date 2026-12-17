@@ -42,6 +42,7 @@
 }
 
 html {
+  scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-text-size-adjust: 100%;
@@ -59,6 +60,20 @@ body {
   overflow-x: clip;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+.home-warm-background {
+  background-image:
+    radial-gradient(circle 7rem at calc(100% - 2rem) 2rem, rgba(243, 200, 68, 0.1) 99%, transparent 100%),
+    radial-gradient(circle 8rem at 3rem calc(100% - 2rem), rgba(243, 200, 68, 0.1) 99%, transparent 100%);
+}
+
+@media (min-width: 640px) {
+  .home-warm-background {
+    background-image:
+      radial-gradient(circle 9rem at calc(100% - 4rem) 4rem, rgba(243, 200, 68, 0.1) 99%, transparent 100%),
+      radial-gradient(circle 10rem at 5rem calc(100% - 4rem), rgba(243, 200, 68, 0.1) 99%, transparent 100%);
+  }
 }
 
 h1, h2, h3, h4, h5, h6 {

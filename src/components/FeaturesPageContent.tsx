@@ -28,7 +28,6 @@ import {
   type FeatureSection,
   type PlatformFeature,
 } from "@/lib/features";
-import FeatureGroupsSection from "@/components/FeatureGroupsSection";
 
 const FEATURE_ICONS: Record<FeatureIcon, LucideIcon> = {
   building: Building2,
@@ -157,7 +156,7 @@ const FEATURE_LAYOUTS: Record<
   people: (section) => (
     <section
       id={section.id}
-      className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20"
+      className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20 home-warm-background"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mb-10 md:mb-12">
@@ -202,7 +201,7 @@ const FEATURE_LAYOUTS: Record<
   reports: (section) => (
     <section
       id={section.id}
-      className="scroll-mt-16 overflow-hidden bg-[#FBF8F1] py-10 md:py-14"
+      className="scroll-mt-16 overflow-hidden bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-2 md:gap-10 md:px-8">
         <div className="rounded-[2rem] border border-white bg-white p-4 shadow-[0_18px_48px_rgba(34,34,34,0.08)] sm:p-6">
@@ -386,7 +385,7 @@ const FEATURE_LAYOUTS: Record<
   academics: (section) => (
     <section
       id={section.id}
-      className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20"
+      className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20 home-warm-background"
     >
       <div className="mx-auto grid max-w-6xl gap-9 px-5 md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-14 md:px-8">
         <FeatureIntro section={section} />
@@ -502,7 +501,7 @@ const FEATURE_LAYOUTS: Record<
   automation: (section) => (
     <section
       id={section.id}
-      className="scroll-mt-16 bg-[#F7F1DE] py-14 md:py-20"
+      className="scroll-mt-16 bg-[#F3F0E8] py-14 md:py-20 home-warm-background"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mb-10 md:mb-12">
@@ -554,16 +553,8 @@ export default function FeaturesPageContent() {
     <>
       <section
         id="features-hero"
-        className="relative isolate overflow-hidden bg-[#FBF8F1]"
+        className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-16 -left-16 h-40 w-40 rounded-full bg-[#F3C844] opacity-30 sm:h-56 sm:w-56"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -right-14 top-8 h-36 w-36 rounded-full bg-[#F3C844] opacity-30 sm:h-52 sm:w-52"
-        />
         <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-8 px-5 py-10 md:grid-cols-[0.9fr_1.1fr] md:gap-10 md:px-8 md:py-14">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
@@ -578,7 +569,7 @@ export default function FeaturesPageContent() {
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
-                href="#platform-features"
+                href="#feature-details"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333]"
               >
                 Explore Features
@@ -750,9 +741,7 @@ export default function FeaturesPageContent() {
         </div>
       </section>
 
-      <FeatureGroupsSection />
-
-      <details className="group bg-white">
+      <details id="feature-details" className="group bg-[#FBF8F1]">
         <summary className="mx-auto flex max-w-6xl cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-sm font-semibold text-[#222222] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#927000] md:px-8">
           <span>View full feature details</span>
           <ChevronDown
@@ -776,7 +765,11 @@ export default function FeaturesPageContent() {
       >
         <div
           aria-hidden="true"
-          className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-15 sm:h-72 sm:w-72"
+          className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-10 sm:h-72 sm:w-72"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
         <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
           <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">

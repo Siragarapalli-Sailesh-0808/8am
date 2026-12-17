@@ -128,9 +128,17 @@ export function Why8amSection() {
   return (
     <section
       id="why-8am"
-      className="scroll-mt-14 bg-[#F3F0E8] py-14 md:py-20"
+      className="relative isolate scroll-mt-14 overflow-hidden bg-[#F3F0E8] py-14 md:py-20"
     >
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div
+        aria-hidden="true"
+        className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-10 sm:h-72 sm:w-72"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
+      />
+      <div className="relative z-10 mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             WHY 8AM
@@ -183,10 +191,14 @@ export function ExperienceSection() {
     >
       <div
         aria-hidden="true"
-        className="absolute -right-32 -top-40 h-80 w-80 rounded-full bg-[#F3C844]/15 blur-3xl md:h-[28rem] md:w-[28rem]"
+        className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-10 sm:h-72 sm:w-72"
       />
-      <div className="relative mx-auto max-w-6xl px-5 md:px-8">
-        <div className="grid gap-8 border-b border-[#E5DDCE] pb-9 md:grid-cols-[1.05fr_0.95fr] md:items-end md:gap-16 md:pb-12">
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
+      />
+      <div className="relative z-10 mx-auto max-w-6xl px-5 md:px-8">
+        <div className="grid gap-8 border-b border-[#E5DDCE] pb-9 md:grid-cols-[1.05fr_0.95fr] md:items-start md:gap-16 md:pb-12">
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               WHAT 8AM HELPS YOU DO
@@ -265,9 +277,9 @@ export function VisionSection() {
   return (
     <section
       id="our-vision"
-      className="scroll-mt-14 bg-white py-12 md:py-20"
+      className="relative isolate scroll-mt-14 overflow-hidden bg-white py-12 md:py-20"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8">
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <div className="relative mx-auto aspect-[1.1/1] w-full max-w-[34rem]">
           <div
             aria-hidden="true"

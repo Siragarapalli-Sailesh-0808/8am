@@ -4,6 +4,7 @@ import { m, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 import { EMAIL, PHONE_DISPLAY, PHONE_NUMBER, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 import { FEATURE_GROUPS } from "@/lib/features";
 
@@ -95,7 +96,9 @@ export default function StickyHeader() {
             aria-label="Main"
           >
             {navLinks.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                pathname === item.href ||
+                (item.href === "/features" && pathname.startsWith("/features/"));
               const isFeatureLink = item.name === "Features";
               return (
                 <React.Fragment key={item.name}>
@@ -132,37 +135,35 @@ export default function StickyHeader() {
                         <m.div
                           id="features-mega-menu"
                           role="region"
-                          aria-labelledby="features-mega-menu-title"
+                          aria-label="Feature groups menu"
                           data-features-menu-panel=""
                           initial={{ opacity: 0, y: -8 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -8 }}
                           transition={{ duration: 0.18 }}
-                          className="absolute left-1/2 top-full z-[110] w-[calc(100vw-2rem)] max-w-xs max-h-[calc(100vh-5rem)] -translate-x-1/2 overflow-y-auto rounded-2xl border border-[#E8E2D3] bg-white shadow-[0_20px_60px_rgba(34,34,34,0.16)] overscroll-contain"
+                          className="absolute left-1/2 top-full z-[110] w-[calc(100vw-2rem)] max-w-[16rem] max-h-[calc(100vh-5rem)] -translate-x-1/2 overflow-y-auto rounded-xl border border-[#E8E2D3] bg-white shadow-[0_16px_40px_rgba(34,34,34,0.14)] overscroll-contain"
                         >
-                          <div className="border-b border-[#E8E2D3] bg-[#FBF8F1] px-4 py-2.5">
-                            <h2
-                              id="features-mega-menu-title"
-                              className="text-xs font-bold text-[#222222]"
-                            >
-                              Explore feature groups
-                            </h2>
-                          </div>
-                          <div className="grid grid-cols-1 gap-0 p-1.5">
+                          <div className="grid grid-cols-1 gap-0 p-0.5">
                             {featureMenuItems.map((feature) => (
                               <Link
                                 key={feature.id}
-                                href={`/features#${feature.id}`}
+                                href={`/features/${feature.id}`}
                                 onClick={() => setIsFeaturesMenuOpen(false)}
-                                className="group block min-w-0 rounded-lg px-3 py-1.5 transition-colors hover:bg-[#FBF8F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#927000]"
+                                className="group flex min-w-0 items-center justify-between gap-1.5 rounded-md px-2 py-0.5 transition-colors hover:bg-[#FBF8F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#927000]"
                               >
-                                <span className="block text-xs font-semibold leading-snug text-[#222222] group-hover:text-[#927000]">
-                                  {feature.title}
+                                <span className="min-w-0">
+                                  <span className="block text-[10px] font-semibold leading-snug text-[#222222] group-hover:text-[#927000]">
+                                    {feature.title}
+                                  </span>
+                                  <span className="mt-0.5 block text-[9px] leading-snug text-[#746A55]">
+                                    {feature.features.length} related
+                                    capabilities
+                                  </span>
                                 </span>
-                                <span className="mt-0.5 block text-[10px] leading-snug text-[#746A55]">
-                                  {feature.features.length} related
-                                  capabilities
-                                </span>
+                                <ArrowUpRight
+                                  aria-hidden="true"
+                                  className="h-3 w-3 shrink-0 text-[#927000] opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                                />
                               </Link>
                             ))}
                           </div>

@@ -6,7 +6,8 @@ import {
   MessageSquareText,
   type LucideIcon,
 } from "lucide-react";
-import { FEATURE_GROUPS } from "@/lib/features";
+import Link from "next/link";
+import { FEATURE_GROUPS, type FeatureGroup } from "@/lib/features";
 
 type PetalStyle = {
   rimLight: string;
@@ -17,6 +18,22 @@ type PetalStyle = {
   left: string;
   top: string;
   icon: LucideIcon;
+};
+
+type FeatureDiagramItem = Pick<FeatureGroup, "id" | "title" | "description">;
+
+type FeatureGroupsSectionProps = {
+  sectionId?: string;
+  eyebrow?: string;
+  heading?: string;
+  descriptions?: string[];
+  items?: FeatureDiagramItem[];
+  anchorGroups?: FeatureGroup[];
+  centerTitle?: string;
+  centerSubtitle?: string;
+  tags?: string[];
+  diagramOnLeft?: boolean;
+  linkGroups?: boolean;
 };
 
 const PETALS: PetalStyle[] = [
@@ -75,14 +92,35 @@ const PETALS: PetalStyle[] = [
 const PETAL_PATH =
   "M 144 200 C 220 105, 405 68, 490 128 C 535 165, 515 248, 442 278 C 385 258, 345 282, 312 308 C 260 240, 200 210, 144 200 Z";
 
-export default function FeatureGroupsSection() {
+export default function FeatureGroupsSection({
+  sectionId = "platform-features",
+  eyebrow = "PLATFORM CAPABILITIES",
+  heading = "Five simple areas. One connected school platform.",
+  descriptions = [
+    "8am brings school management, student records, communication, transportation, and smart technology into one easy-to-use platform.",
+    "Each area works together to reduce manual work and keep your school team, students, and parents connected.",
+  ],
+  items = FEATURE_GROUPS,
+  anchorGroups = FEATURE_GROUPS,
+  centerTitle = "5 PILLARS",
+  centerSubtitle = "8AM PLATFORM",
+  tags = ["Simple", "Connected", "Easy to use"],
+  diagramOnLeft = false,
+  linkGroups = true,
+}: FeatureGroupsSectionProps) {
   return (
     <section
-      id="platform-features"
-      className="scroll-mt-16 overflow-hidden border-t border-[#E8E2D3] bg-white py-14 md:py-20"
+      id={sectionId}
+      className="relative isolate scroll-mt-14 overflow-hidden border-t border-[#E8E2D3] bg-white pt-0 pb-14 md:pb-20"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[0.85fr_1.15fr] md:gap-12 md:px-8">
-        {FEATURE_GROUPS.flatMap((group) =>
+      <div
+        className={`relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 md:gap-12 md:px-8 ${
+          diagramOnLeft
+            ? "md:grid-cols-[1.15fr_0.85fr]"
+            : "md:grid-cols-[0.85fr_1.15fr]"
+        }`}
+      >
+        {anchorGroups.flatMap((group) =>
           Array.from(new Set([group.id, ...group.sectionIds])).map((anchorId) => (
             <span
               key={anchorId}
@@ -93,23 +131,27 @@ export default function FeatureGroupsSection() {
           )),
         )}
 
-        <div className="max-w-xl md:pr-4">
+        <div
+          className={`max-w-xl md:pr-4 ${
+            diagramOnLeft ? "md:order-2 md:pl-4 md:pr-0" : ""
+          }`}
+        >
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-            PLATFORM CAPABILITIES
+            {eyebrow}
           </p>
           <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl md:text-5xl">
-            Five simple areas. One connected school platform.
+            {heading}
           </h2>
-          <p className="mt-8 text-sm leading-relaxed text-[#57534E] sm:text-base md:text-lg">
-            8am brings school management, student records, communication,
-            transportation, and smart technology into one easy-to-use platform.
-          </p>
-          <p className="mt-5 text-sm leading-relaxed text-[#57534E] sm:text-base md:text-lg">
-            Each area works together to reduce manual work and keep your school
-            team, students, and parents connected.
-          </p>
+          {descriptions.map((description, index) => (
+            <p
+              key={description}
+              className={`${index === 0 ? "mt-8" : "mt-5"} text-sm leading-relaxed text-[#57534E] sm:text-base md:text-lg`}
+            >
+              {description}
+            </p>
+          ))}
           <div className="mt-6 flex flex-wrap gap-2">
-            {["Simple", "Connected", "Easy to use"].map((label) => (
+            {tags.map((label) => (
               <span
                 key={label}
                 className="rounded-full border border-[#E8E2D3] bg-white px-3 py-1.5 text-xs font-semibold text-[#74652F]"
@@ -120,7 +162,7 @@ export default function FeatureGroupsSection() {
           </div>
         </div>
 
-        <div className="block">
+        <div className={`block ${diagramOnLeft ? "md:order-1" : ""}`}>
           <div className="relative mx-auto aspect-square w-full max-w-[500px] select-none">
             <svg
               viewBox="0 0 800 800"
@@ -193,15 +235,11 @@ export default function FeatureGroupsSection() {
               </g>
             </svg>
 
-            {FEATURE_GROUPS.map((group, index) => {
+            {items.map((group, index) => {
               const petal = PETALS[index];
               const Icon = petal.icon;
-              return (
-                <div
-                  key={group.id}
-                  style={{ left: petal.left, top: petal.top }}
-                  className="absolute flex w-[26%] max-w-[90px] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center md:w-[18%] md:max-w-[132px]"
-                >
+              const content = (
+                <>
                   <span
                     className={`mb-1 flex h-7 w-7 items-center justify-center rounded-full shadow-sm md:h-8 md:w-8 ${petal.iconBg} ${petal.iconColor}`}
                   >
@@ -215,16 +253,39 @@ export default function FeatureGroupsSection() {
                   <span className="text-[7.5px] font-medium leading-[1.05] text-[#57534E] md:text-[9px] md:leading-snug">
                     {group.description}
                   </span>
+                </>
+              );
+              const className =
+                "absolute flex w-[26%] max-w-[90px] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center md:w-[18%] md:max-w-[132px]";
+              const style = { left: petal.left, top: petal.top };
+
+              return linkGroups ? (
+                <Link
+                  key={group.id}
+                  href={`/features/${group.id}`}
+                  aria-label={`Explore ${group.title}`}
+                  style={style}
+                  className={`${className} rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#927000]`}
+                >
+                  {content}
+                </Link>
+              ) : (
+                <div
+                  key={group.id}
+                  style={style}
+                  className={className}
+                >
+                  {content}
                 </div>
               );
             })}
 
             <div className="pointer-events-none absolute left-1/2 top-1/2 flex w-[24%] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
               <span className="text-[10px] font-black leading-none tracking-tight text-[#927000] md:text-xl lg:text-2xl">
-                5 PILLARS
+                {centerTitle}
               </span>
               <span className="mt-1 text-[6px] font-black uppercase tracking-[0.12em] text-[#222222] md:text-[11px] md:tracking-[0.22em]">
-                8AM PLATFORM
+                {centerSubtitle}
               </span>
               <div className="mt-2.5 flex items-center gap-1.5">
                 {PETALS.map((petal, index) => (

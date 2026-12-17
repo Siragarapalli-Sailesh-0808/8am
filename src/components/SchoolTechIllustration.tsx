@@ -9,6 +9,7 @@ import {
   UsersRound,
   Video,
 } from "lucide-react";
+import Image from "next/image";
 
 type IllustrationVariant =
   | "about"
@@ -18,7 +19,7 @@ type IllustrationVariant =
   | "parent-app";
 
 const labels: Record<IllustrationVariant, string> = {
-  about: "Illustration of 8am's purpose, people-first values, and vision for education",
+  about: "School administrator using a school transportation management system",
   campus: "Illustration of a modern school campus and bus",
   "demo-booking": "Illustration of booking a personalized 8am school demo",
   "school-dashboard": "Illustration of a school administration dashboard",
@@ -85,71 +86,15 @@ function CampusScene() {
 }
 
 function AboutUsScene() {
-  const values = [
-    { Icon: UsersRound, label: "PEOPLE FIRST", position: "left-[5%] top-[21%]" },
-    {
-      Icon: CircleCheck,
-      label: "PURPOSE-LED TECH",
-      position: "right-[5%] top-[21%]",
-    },
-    {
-      Icon: ChartNoAxesCombined,
-      label: "MEANINGFUL PROGRESS",
-      position: "left-1/2 bottom-[7%] -translate-x-1/2",
-    },
-  ];
-
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#FBF8F1]">
-      <div className="absolute -right-[8%] -top-[28%] h-[80%] w-[58%] rounded-full bg-[#F3C844]/30 blur-3xl" />
-      <div className="absolute -bottom-[28%] -left-[8%] h-[74%] w-[62%] rounded-full bg-[#DDA77C]/20 blur-3xl" />
-      <div className="absolute bottom-0 h-[28%] w-full bg-[#EFE4C6]" />
-      <div className="absolute left-1/2 top-[18%] h-[65%] w-[65%] -translate-x-1/2 rounded-full border border-dashed border-[#D6C385]/70" />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 640 420"
-        className="absolute inset-0 h-full w-full"
-        preserveAspectRatio="none"
-      >
-        <path
-          d="M137 112 C180 80 235 95 320 95 C405 95 460 80 503 112 M137 112 C178 250 236 319 320 332 C404 319 462 250 503 112"
-          fill="none"
-          stroke="#C9AD54"
-          strokeDasharray="5 9"
-          strokeLinecap="round"
-          strokeWidth="2"
-        />
-        <circle cx="137" cy="112" r="5" fill="#D9A900" />
-        <circle cx="503" cy="112" r="5" fill="#D9A900" />
-        <circle cx="320" cy="332" r="5" fill="#D9A900" />
-      </svg>
-      <div className="absolute left-1/2 top-[7%] -translate-x-1/2 rounded-full bg-[#222222] px-3 py-1 text-[8px] font-semibold tracking-[0.18em] text-[#F3C844] sm:px-4 sm:py-1.5 sm:text-[10px]">
-        OUR PURPOSE
-      </div>
-      <div className="absolute left-1/2 top-[39%] flex h-[34%] w-[30%] -translate-x-1/2 flex-col items-center justify-center rounded-[1.5rem] border border-white/80 bg-white/90 shadow-[0_18px_45px_rgba(34,34,34,0.14)] sm:rounded-[2rem]">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F3C844] text-[#222222] sm:h-12 sm:w-12">
-          <GraduationCap aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
-        </span>
-        <span className="mt-2 font-serif text-sm font-bold text-[#222222] sm:text-lg">
-          8am
-        </span>
-        <span className="text-[7px] font-semibold tracking-[0.14em] text-[#927000] sm:text-[9px]">
-          EDUCATION
-        </span>
-      </div>
-      {values.map(({ Icon, label, position }) => (
-        <div
-          key={label}
-          className={`absolute flex items-center gap-1.5 rounded-full border border-white/90 bg-white/95 px-2 py-1.5 shadow-lg sm:gap-2 sm:px-3 sm:py-2 ${position}`}
-        >
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000] sm:h-8 sm:w-8">
-            <Icon aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-          </span>
-          <span className="whitespace-nowrap text-[7px] font-semibold tracking-[0.08em] text-[#57534E] sm:text-[9px]">
-            {label}
-          </span>
-        </div>
-      ))}
+      <Image
+        src="/media/indian-admin.webp"
+        alt=""
+        fill
+        sizes="(max-width: 768px) 90vw, 45vw"
+        className="object-cover object-center"
+      />
     </div>
   );
 }
@@ -324,7 +269,7 @@ function ParentAppScene() {
           Your child arrived safely this morning.
         </p>
       </div>
-      <div className="absolute left-1/2 top-1/2 h-[84%] w-[42%] min-w-[145px] max-w-[190px] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border-[6px] border-[#302D29] bg-white p-2 shadow-2xl">
+      <div className="absolute left-1/2 top-1/2 h-full w-[42%] min-w-[145px] max-w-[190px] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border-[6px] border-[#302D29] bg-white p-2 shadow-2xl">
         <div className="h-full overflow-hidden rounded-[1.4rem] bg-[#FBF8F1]">
           <div className="flex items-center justify-between bg-white px-3 py-3">
             <span className="text-xs font-bold text-[#222222]">8am</span>
