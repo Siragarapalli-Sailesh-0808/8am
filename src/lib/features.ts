@@ -65,21 +65,21 @@ export const FEATURE_SECTIONS: FeatureSection[] = [
     id: "school-administration",
     layout: "administration",
     label: "SCHOOL ADMINISTRATION",
-    title: "Complete Control Over Your School's Administration.",
+    title: "School Setup and Control.",
     description:
-      "Manage multiple schools, branches, and administrators through a centralized administrative environment.",
+      "Manage schools, branches, admins, and daily operations in one place.",
     features: [
       {
         icon: "building",
         title: "Centralized School Administration",
         description:
-          "Organize multiple school branches, manage administrators, and oversee institutional operations from one platform.",
+          "Manage schools, branches, admins, and daily operations from one platform.",
       },
       {
         icon: "shield",
         title: "Role-Based Access Control",
         description:
-          "Provide users with access according to their assigned roles and responsibilities, helping maintain structured access across the platform.",
+          "Give each person only the access they need.",
       },
     ],
   },
@@ -87,27 +87,27 @@ export const FEATURE_SECTIONS: FeatureSection[] = [
     id: "people-management",
     layout: "people",
     label: "PEOPLE MANAGEMENT",
-    title: "Keep Your School Community Organized.",
+    title: "People in One Place.",
     description:
-      "Maintain structured information about the people who contribute to your institution's everyday activities.",
+      "Keep student, staff, and parent records clear and connected.",
     features: [
       {
         icon: "graduation",
         title: "Student Management",
         description:
-          "Maintain student profiles, admission details, enrollment information, and academic records in one organized system.",
+          "Keep admissions, student details, and academic records together.",
       },
       {
         icon: "staff",
         title: "Staff Management",
         description:
-          "Create and manage accounts for teachers, staff members, and administrators.",
+          "Add and manage teacher, staff, and admin accounts.",
       },
       {
         icon: "community",
         title: "Parent Management",
         description:
-          "Maintain parent and guardian information and link it with the respective student profiles.",
+          "Keep parent details linked to their children.",
       },
     ],
   },
@@ -115,21 +115,21 @@ export const FEATURE_SECTIONS: FeatureSection[] = [
     id: "communication",
     layout: "communication",
     label: "SCHOOL COMMUNICATION",
-    title: "Make Every Important Message Count.",
+    title: "Clear School Communication.",
     description:
-      "Support communication between schools and families while providing an organized way to manage concerns.",
+      "Send updates and handle parent concerns without confusion.",
     features: [
       {
         icon: "announcement",
         title: "Announcements & Communication",
         description:
-          "Share school announcements, important updates, and transportation notifications with parents.",
+          "Send school updates and transport notices to parents.",
       },
       {
         icon: "complaint",
         title: "Complaint Management",
         description:
-          "Receive complaints, track their progress, manage concerns, and maintain complaint records.",
+          "Receive, track, and resolve parent complaints.",
       },
     ],
   },
@@ -137,15 +137,15 @@ export const FEATURE_SECTIONS: FeatureSection[] = [
     id: "dashboard-reports",
     layout: "reports",
     label: "DATA & INSIGHTS",
-    title: "Your School Activities. Clearly Presented.",
+    title: "A Clear School Dashboard.",
     description:
-      "Get an organized overview of school activities through a centralized dashboard.",
+      "See important school activity and reports in one dashboard.",
     features: [
       {
         icon: "reports",
         title: "Dashboard & Reports",
         description:
-          "Monitor school activities and operations through dashboard information and reports that help management understand institutional performance.",
+          "Review school activity, records, and reports at a glance.",
       },
     ],
   },
@@ -153,21 +153,21 @@ export const FEATURE_SECTIONS: FeatureSection[] = [
     id: "transportation",
     layout: "transportation",
     label: "TRANSPORTATION MANAGEMENT",
-    title: "Manage School Transportation with Greater Visibility.",
+    title: "Simple Transport Management.",
     description:
-      "Organize transportation operations and keep track of the essential details involved in school journeys.",
+      "Manage buses, routes, stops, and student assignments.",
     features: [
       {
-        icon: "bus",
+        icon: "community",
         title: "Transportation Management",
         description:
-          "Manage buses, drivers, routes, stops, and student transportation assignments.",
+          "Manage buses, drivers, routes, stops, and student assignments.",
       },
       {
         icon: "map",
         title: "Real-Time Bus Tracking",
         description:
-          "View live bus locations and monitor transportation journeys through GPS-based tracking.",
+          "See where buses are and follow each trip in real time.",
       },
     ],
   },
@@ -175,21 +175,21 @@ export const FEATURE_SECTIONS: FeatureSection[] = [
     id: "rfid-devices",
     layout: "connectivity",
     label: "SMART CONNECTIVITY",
-    title: "Connect Identification with Transportation Technology.",
+    title: "Connected Bus Technology.",
     description:
-      "Manage the devices and identification systems used within your school's transportation environment.",
+      "Connect student cards and GPS devices to transport operations.",
     features: [
       {
         icon: "card",
         title: "RFID Card Management",
         description:
-          "Register, assign, and manage RFID cards used for student identification.",
+          "Add and assign RFID cards for student identification.",
       },
       {
         icon: "device",
         title: "Device Management",
         description:
-          "Register GPS devices and map them to the respective buses for transportation tracking.",
+          "Connect GPS devices to buses for live tracking.",
       },
     ],
   },
@@ -197,21 +197,21 @@ export const FEATURE_SECTIONS: FeatureSection[] = [
     id: "academic-management",
     layout: "academics",
     label: "ACADEMIC MANAGEMENT",
-    title: "Support Learning Through Digital Access.",
+    title: "Learning and Progress.",
     description:
-      "Bring learning resources and academic activities into a structured digital environment.",
+      "Keep learning resources and student progress in one place.",
     features: [
       {
-        icon: "learning",
+        icon: "bus",
         title: "LMS Integration",
         description:
-          "Provide access to learning materials, assignments, assessments, and student learning progress.",
+          "Share lessons, assignments, tests, and learning progress.",
       },
       {
         icon: "promotion",
         title: "Student Academic Promotion",
         description:
-          "Manage student promotion from one academic year or class to the next.",
+          "Move students to the next class or academic year.",
       },
     ],
   },
@@ -219,15 +219,15 @@ export const FEATURE_SECTIONS: FeatureSection[] = [
     id: "fee-management",
     layout: "fees",
     label: "DIGITAL FEE MANAGEMENT",
-    title: "Make Fee Administration More Convenient.",
+    title: "Easy Fee Management.",
     description:
-      "Simplify the way schools organize fee information and manage student payments.",
+      "Set fees, collect payments, and track dues in one place.",
     features: [
       {
         icon: "fees",
         title: "Smart Fee Management",
         description:
-          "Manage fee structures, online payments, digital receipts, pending dues, payment reminders, and supported auto-debit facilities.",
+          "Set fees, collect payments, issue receipts, track dues, and schedule reminders or auto-debits.",
       },
     ],
   },
@@ -235,27 +235,27 @@ export const FEATURE_SECTIONS: FeatureSection[] = [
     id: "ai-automation",
     layout: "automation",
     label: "INTELLIGENT AUTOMATION",
-    title: "Bringing Voice-Based Automation into School Operations.",
+    title: "Helpful Voice Automation.",
     description:
-      "Use AI-powered voice communication to support routine interactions and make information collection more convenient.",
+      "Use automated calls for reminders, updates, attendance, and complaints.",
     features: [
       {
         icon: "calling",
         title: "AI-Powered Calling",
         description:
-          "Use AI-powered voice calls to communicate important updates, reminders, and complaint-related information.",
+          "Use automated calls for reminders, updates, and complaint follow-up.",
       },
       {
         icon: "absence",
         title: "AI-Based Absentee Management",
         description:
-          "Automatically call parents when students are marked absent, collect absence reasons, and maintain follow-up records.",
+          "Call parents when a student is absent and record the reason.",
       },
       {
-        icon: "voice",
+        icon: "learning",
         title: "Automated Complaint Handling",
         description:
-          "Receive complaints through AI voice calls, understand reported concerns, and create complaint records for further handling.",
+          "Use AI calls to understand complaints and create follow-up records.",
       },
     ],
   },
@@ -264,43 +264,43 @@ export const FEATURE_SECTIONS: FeatureSection[] = [
 const FEATURE_GROUP_CONFIG: Omit<FeatureGroup, "features">[] = [
   {
     id: "school-operations",
-    title: "School Operations",
+    title: "School Management",
     description:
-      "Administration, access controls, and a clear view of school activity.",
+      "Set up schools, control access, and see key activity.",
     icon: "building",
     sectionIds: ["school-administration", "dashboard-reports"],
   },
   {
-    id: "people-communication",
-    title: "People & Communication",
+    id: "student-management",
+    title: "Student Management",
     description:
-      "Organize student, staff, and family information with school communication.",
+      "Manage students, staff, parents, learning, and promotion.",
     icon: "community",
-    sectionIds: ["people-management", "communication"],
+    sectionIds: ["people-management", "academic-management"],
   },
   {
-    id: "transport-connectivity",
-    title: "Transport & Connectivity",
+    id: "communication",
+    title: "Communication",
     description:
-      "Manage routes, live tracking, identification cards, and connected devices.",
+      "Send updates and handle parent concerns.",
+    icon: "community",
+    sectionIds: ["communication"],
+  },
+  {
+    id: "transportation",
+    title: "Transportation",
+    description:
+      "Manage buses, live trips, RFID cards, and GPS devices.",
     icon: "bus",
     sectionIds: ["transportation", "rfid-devices"],
   },
   {
-    id: "academics-finance",
-    title: "Academics & Finance",
+    id: "smart-technology",
+    title: "Smart Technology",
     description:
-      "Support digital learning, student progression, and fee administration.",
-    icon: "learning",
-    sectionIds: ["academic-management", "fee-management"],
-  },
-  {
-    id: "intelligent-automation",
-    title: "AI & Automation",
-    description:
-      "Use voice-based tools for routine communication and attendance follow-up.",
+      "Manage fees and use AI calls for attendance and complaints.",
     icon: "voice",
-    sectionIds: ["ai-automation"],
+    sectionIds: ["fee-management", "ai-automation"],
   },
 ];
 

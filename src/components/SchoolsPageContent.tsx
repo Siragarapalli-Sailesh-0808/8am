@@ -127,7 +127,7 @@ export default function SchoolsPageContent() {
             </p>
             <h1
               className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Empower Your School with Smarter Digital Management.
             </h1>
@@ -178,7 +178,7 @@ export default function SchoolsPageContent() {
             </p>
             <h2
               className="mb-5 max-w-xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Every School Has Unique Needs. We Understand Them.
             </h2>
@@ -199,7 +199,7 @@ export default function SchoolsPageContent() {
             <div className="mb-2 flex items-center justify-between border-b border-[#E8E2D3] pb-4">
               <h3
                 className="font-serif text-xl font-bold text-[#222222] sm:text-2xl"
-                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+                style={{ fontFamily: "var(--font-serif)" }}
               >
                 Common Challenges Schools Face
               </h3>
@@ -246,7 +246,7 @@ export default function SchoolsPageContent() {
               </p>
               <h2
                 className="max-w-2xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+                style={{ fontFamily: "var(--font-serif)" }}
               >
                 Bring Your School&apos;s Everyday Activities into One Organized
                 Space.
@@ -262,7 +262,7 @@ export default function SchoolsPageContent() {
 
           <h3
             className="mb-5 mt-7 font-serif text-lg font-bold text-[#222222] sm:mt-9 sm:text-xl"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            style={{ fontFamily: "var(--font-serif)" }}
           >
             Key Advantages
           </h3>
@@ -300,7 +300,7 @@ export default function SchoolsPageContent() {
             </p>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Designed to Support Everyone Behind a Successful School.
             </h2>
@@ -313,7 +313,7 @@ export default function SchoolsPageContent() {
 
           <h3
             className="mb-5 text-center font-serif text-xl font-bold text-[#222222] sm:text-2xl md:mb-7"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            style={{ fontFamily: "var(--font-serif)" }}
           >
             Who Can Benefit?
           </h3>
@@ -349,7 +349,7 @@ export default function SchoolsPageContent() {
             </p>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Moving Your School Towards a More Connected Future.
             </h2>
@@ -363,7 +363,7 @@ export default function SchoolsPageContent() {
 
           <h3
             className="mb-8 text-center font-serif text-xl font-bold text-[#222222] sm:text-2xl"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            style={{ fontFamily: "var(--font-serif)" }}
           >
             Our Approach
           </h3>
@@ -414,7 +414,7 @@ export default function SchoolsPageContent() {
             </p>
             <h2
               className="mb-5 font-serif text-3xl font-bold leading-tight sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Let&apos;s Make Your School Ready for a Smarter Tomorrow.
             </h2>

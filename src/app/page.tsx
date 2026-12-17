@@ -1,6 +1,7 @@
 import StickyHeader from "@/components/StickyHeader";
 import HeroSection from "@/components/HeroSection";
 import Footer from "@/components/Footer";
+import FeatureGroupsSection from "@/components/FeatureGroupsSection";
 import IntroductionSection, {
   ExperienceSection,
   GetStartedSection,
@@ -15,6 +16,7 @@ export default function Home() {
       <HeroSection />
       <IntroductionSection />
       <ExperienceSection />
+      <FeatureGroupsSection />
       <Why8amSection />
       <VisionSection />
       <GetStartedSection />

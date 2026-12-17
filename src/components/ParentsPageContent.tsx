@@ -222,7 +222,7 @@ export default function ParentsPageContent() {
             </p>
             <h1
               className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Stay Connected to Your Child&apos;s School Life.
             </h1>
@@ -272,7 +272,7 @@ export default function ParentsPageContent() {
             </p>
             <h2
               className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Be a Part of Every Important Moment.
             </h2>
@@ -326,7 +326,7 @@ export default function ParentsPageContent() {
             </p>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Important Information, Whenever You Need It.
             </h2>
@@ -338,7 +338,7 @@ export default function ParentsPageContent() {
 
           <h3
             className="mb-5 text-center font-serif text-xl font-bold text-[#222222] sm:text-2xl md:mb-7"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            style={{ fontFamily: "var(--font-serif)" }}
           >
             Key Areas
           </h3>
@@ -378,7 +378,7 @@ export default function ParentsPageContent() {
             <div>
               <h2
                 className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+                style={{ fontFamily: "var(--font-serif)" }}
               >
                 Every Update Helps You Stay Involved.
               </h2>
@@ -421,7 +421,7 @@ export default function ParentsPageContent() {
             </p>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Stay in Touch Without Missing Important Updates.
             </h2>
@@ -465,7 +465,7 @@ export default function ParentsPageContent() {
             </p>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Less Searching. More Knowing.
             </h2>
@@ -515,7 +515,7 @@ export default function ParentsPageContent() {
             </p>
             <h2
               className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Be Closer to Every Step of Your Child&apos;s School Journey.
             </h2>

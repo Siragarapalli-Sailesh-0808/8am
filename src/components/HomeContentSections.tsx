@@ -11,59 +11,59 @@ import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 const INTRODUCTION_HIGHLIGHTS = [
   {
     Icon: Network,
-    title: "One Connected Environment",
-    description: "Connected school community.",
+    title: "One Connected Platform",
+    description: "Everything works together.",
   },
   {
     Icon: GraduationCap,
-    title: "Designed for Education",
-    description: "Built for modern education.",
+    title: "Made for Schools",
+    description: "Simple for daily work.",
   },
   {
     Icon: Sparkles,
-    title: "Technology with Purpose",
-    description: "Simpler, accessible learning.",
+    title: "Easy to Use",
+    description: "Clear for every team.",
   },
 ];
 
 const EXPERIENCE_HIGHLIGHTS = [
   {
-    title: "Organized Information",
+    title: "Keep Information Organized",
     description:
-      "Keep important school information structured and accessible in one digital environment.",
+      "Find student, staff, payment, and transport information in one place.",
   },
   {
-    title: "Simplified Processes",
+    title: "Finish Daily Tasks Faster",
     description:
-      "Make everyday school-related activities easier to coordinate through a streamlined platform.",
+      "Handle routine work with clear steps and fewer manual follow-ups.",
   },
   {
-    title: "Better Accessibility",
+    title: "Stay Connected",
     description:
-      "Access the platform through a convenient digital experience whenever information is needed.",
+      "Keep staff and parents updated with the information they need.",
   },
 ];
 
 const WHY_8AM_HIGHLIGHTS = [
   {
-    title: "Education-Focused Approach",
+    title: "Built for School Work",
     description:
-      "Designed with the everyday needs of educational institutions in mind.",
+      "Created around the tasks schools handle every day.",
   },
   {
-    title: "Simple User Experience",
+    title: "Simple to Understand",
     description:
-      "An intuitive experience that makes technology easier for different users.",
+      "Clear screens help staff complete work without extra training.",
   },
   {
-    title: "Future-Ready Thinking",
+    title: "Ready to Grow",
     description:
-      "A platform built around the growing role of technology in education.",
+      "Add more school functions as your needs grow.",
   },
   {
-    title: "Continuous Improvement",
+    title: "Always Improving",
     description:
-      "A commitment to evolving with the changing expectations of schools and families.",
+      "New improvements keep the platform useful and current.",
   },
 ];
 
@@ -76,25 +76,20 @@ export default function IntroductionSection() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-            INTRODUCING 8AM
+            ONE PLATFORM
           </p>
           <h2
             className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            style={{ fontFamily: "var(--font-serif)" }}
           >
-            Bringing Every School Community Closer Together.
+            One place for every school task.
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-            8am is designed to create a more connected educational environment
-            by bringing schools and families together through technology. It
-            offers a unified digital experience that helps educational
-            institutions move beyond traditional ways of managing everyday
-            activities.
+            8am brings school administration, people, communication,
+            transport, learning, fees, and reports together.
           </p>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-            With a focus on simplicity, accessibility, and connectivity, 8am
-            aims to make the school experience more organized for everyone
-            involved.
+            Your team gets one clear system. Parents get timely information.
           </p>
         </div>
         <div className="mt-10 grid grid-cols-2 gap-4 md:mt-14 md:grid-cols-3 md:gap-4">
@@ -114,7 +109,7 @@ export default function IntroductionSection() {
               </div>
               <h3
                 className="mb-2 font-serif text-sm font-bold text-[#222222] md:text-lg"
-                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+                style={{ fontFamily: "var(--font-serif)" }}
               >
                 {highlight.title}
               </h3>
@@ -133,30 +128,27 @@ export function Why8amSection() {
   return (
     <section
       id="why-8am"
-      className="scroll-mt-14 bg-[#F3F0E8] py-14 md:py-20"
+      className="scroll-mt-14 border-y border-[#E8E2D3] bg-[#222222] py-14 text-white md:py-20"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
             WHY 8AM
           </p>
           <h2
-            className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            className="mb-4 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl"
+            style={{ fontFamily: "var(--font-serif)" }}
           >
-            Designed Around the Needs of Modern Education.
+            Made for daily school work.
           </h2>
-          <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-            Every school has its own challenges. 8am brings a thoughtful,
-            technology-driven approach to help educational institutions adapt
-            to changing needs and create a better experience for their
-            communities.
+          <p className="text-sm leading-relaxed text-white/75 sm:text-base">
+            8am keeps common school tasks in one easy-to-use platform.
           </p>
           <h3
-            className="mt-8 font-serif text-xl font-bold text-[#222222] sm:text-2xl"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            className="mt-8 font-serif text-xl font-bold text-white sm:text-2xl"
+            style={{ fontFamily: "var(--font-serif)" }}
           >
-            What Makes 8am Different?
+            What makes 8am simple?
           </h3>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -165,14 +157,22 @@ export function Why8amSection() {
               key={highlight.title}
               className={`rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6 ${
                 index === 1
-                  ? "border-[#D6C16D] bg-[#F3C844]"
-                  : "border-[#E8E2D3] bg-white"
+                  ? "border-[#F3C844] bg-[#F3C844]"
+                  : "border-white/15 bg-white/10"
               }`}
             >
-              <h4 className="font-serif text-base font-bold leading-snug text-[#222222] sm:text-lg">
+              <h4
+                className={`font-serif text-base font-bold leading-snug sm:text-lg ${
+                  index === 1 ? "text-[#222222]" : "text-white"
+                }`}
+              >
                 {highlight.title}
               </h4>
-              <p className="pt-4 text-sm leading-relaxed text-[#57534E]">
+              <p
+                className={`pt-4 text-sm leading-relaxed ${
+                  index === 1 ? "text-[#57534E]" : "text-white/75"
+                }`}
+              >
                 {highlight.description}
               </p>
             </article>
@@ -197,26 +197,25 @@ export function ExperienceSection() {
         <div className="grid gap-8 border-b border-[#E5DDCE] pb-9 md:grid-cols-[1.05fr_0.95fr] md:items-end md:gap-16 md:pb-12">
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              THE 8AM EXPERIENCE
+              WHAT 8AM HELPS YOU DO
             </p>
             <h2
               className="max-w-2xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
-              One Platform. A More Organized School Environment.
+              Less switching. More clarity.
             </h2>
           </div>
           <div>
             <p className="max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              From the beginning of the school day to its closing hours, 8am
-              provides a digital space to keep school activities organized and
-              information accessible.
+              Use one platform to organize daily work, keep people informed,
+              and see what needs attention.
             </p>
             <Link
-              href="#platform-highlights"
+              href="#platform-features"
               className="mt-6 inline-flex w-fit items-center gap-2 rounded-lg bg-[#222222] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#4A4538] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000]"
             >
-              Explore the 8am Platform
+              See all features
               <ArrowRight aria-hidden="true" className="h-4 w-4 text-[#F3C844]" />
             </Link>
           </div>
@@ -316,27 +315,22 @@ export function VisionSection() {
           </p>
           <h2
             className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            style={{ fontFamily: "var(--font-serif)" }}
           >
-            Shaping the Future of Digital Education.
+            A simpler school experience.
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-            We envision an educational environment where technology makes
-            everyday school experiences simpler, more accessible, and more
-            connected.
+            We want school technology to feel clear, useful, and easy to use.
           </p>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-            At 8am, our goal is to support the digital transformation of
-            education by creating meaningful connections between institutions,
-            families, and the people who make learning possible.
+            8am connects your school team, students, parents, and daily work.
           </p>
           <div className="mt-6 border-l-4 border-[#F3C844] bg-[#FBF8F1] px-5 py-4">
             <p className="mb-2 text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs">
               VISION STATEMENT
             </p>
             <p className="font-serif text-base italic leading-relaxed text-[#222222] sm:text-lg">
-              Making technology a meaningful part of every school&apos;s journey
-              towards a smarter future.
+              A clear platform for a more connected school.
             </p>
           </div>
         </div>
@@ -362,17 +356,16 @@ export function GetStartedSection() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 md:grid-cols-[1.05fr_0.95fr] md:gap-14">
         <div>
           <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
-            GET STARTED WITH 8AM
+            GET STARTED
           </p>
           <h2
             className="mb-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            style={{ fontFamily: "var(--font-serif)" }}
           >
-            Let&apos;s Build a Smarter Future for Your School.
+            Ready to simplify your school?
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-            Take the next step towards a more connected digital school
-            environment. Discover what 8am can bring to your institution.
+            See how 8am can bring your school&apos;s daily work into one place.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link

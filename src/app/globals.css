@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
-/* Make Tailwind's `font-serif` use Playfair so every italic accent matches */
 @theme inline {
-  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
-  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --font-serif: "ITC Avant Garde Gothic", "Century Gothic", "Poppins", sans-serif;
   --font-weight-medium: 400;
   --font-weight-semibold: 500;
   --font-weight-bold: 600;
@@ -56,14 +55,14 @@ body::-webkit-scrollbar {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter, "Inter", sans-serif);
+  font-family: var(--font-poppins, "Poppins"), system-ui, sans-serif;
   overflow-x: clip;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-inter, "Inter", sans-serif);
+  font-family: var(--font-josefin, "Josefin Sans"), system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.02;
@@ -73,7 +72,7 @@ h1, h2, h3, h4, h5, h6 {
 .headline-italic,
 h1 .font-serif,
 h2 .font-serif {
-  font-family: var(--font-playfair, "Playfair Display", Georgia, serif);
+  font-family: "ITC Avant Garde Gothic", "Century Gothic", "Poppins", sans-serif;
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.02em;

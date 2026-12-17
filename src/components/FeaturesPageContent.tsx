@@ -567,15 +567,14 @@ export default function FeaturesPageContent() {
         <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-8 px-5 py-10 md:grid-cols-[0.9fr_1.1fr] md:gap-10 md:px-8 md:py-14">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              EXPLORE 8AM FEATURES
+              8AM FEATURES
             </p>
             <h1 className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl">
-              Everything Your School Needs. All in One Platform.
+              One platform. Six simple areas.
             </h1>
             <p className="mb-6 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Discover the capabilities that make school administration,
-              academic activities, communication, transportation, and everyday
-              operations easier to manage.
+              See how 8am helps with school setup, people, communication,
+              transport, learning, fees, and automated calls.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
@@ -593,7 +592,7 @@ export default function FeaturesPageContent() {
               </Link>
             </div>
             <p className="mt-5 text-xs leading-relaxed text-[#746A55] sm:text-sm">
-              One connected platform for everyday school operations.
+              Clear tools for everyday school work.
             </p>
           </div>
 
@@ -784,11 +783,10 @@ export default function FeaturesPageContent() {
             EXPERIENCE 8AM
           </p>
           <h2 className="mb-5 font-serif text-3xl font-bold leading-tight sm:text-4xl">
-            Discover What 8am Can Do for Your School.
+            See how 8am can help your school.
           </h2>
           <p className="mx-auto mb-7 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Explore a connected collection of school management capabilities
-            designed to support your institution&apos;s everyday requirements.
+            Explore the tools that keep daily school work organized in one place.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Link
@@ -805,7 +803,7 @@ export default function FeaturesPageContent() {
             </Link>
           </div>
           <p className="mt-5 text-xs leading-relaxed text-white/75 sm:text-sm">
-            Take the next step towards a smarter digital school environment.
+            Start with a simple walkthrough of the platform.
           </p>
         </div>
       </section>

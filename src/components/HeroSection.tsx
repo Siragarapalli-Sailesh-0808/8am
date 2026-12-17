@@ -39,21 +39,20 @@ export default function HeroSection() {
 
         <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-5 pb-28 pt-8 text-center sm:px-8 sm:pb-32 sm:pt-10 lg:py-16">
           <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#74652F] sm:text-xs">
-            THE SMARTER WAY TO MANAGE EDUCATION
+            ONE PLATFORM FOR YOUR SCHOOL
           </p>
           <h1
             className="mb-5 max-w-3xl font-serif text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            style={{ fontFamily: "var(--font-serif)" }}
           >
-            Smarter School Management Starts with{" "}
+            Run your school from{" "}
             <span className="decoration-[#F3C844] decoration-4 underline underline-offset-2">
-              8am.
+              one simple place.
             </span>
           </h1>
           <p className="mb-6 max-w-2xl text-xs leading-relaxed text-[#57534E] sm:text-sm md:text-base">
-            Simplify everyday school operations with a connected digital
-            platform designed to bring schools, parents, and essential activities
-            together.
+            Manage students, staff, fees, transport, communication, and daily
+            tasks without switching tools.
           </p>
           <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
             <Link
@@ -70,7 +69,7 @@ export default function HeroSection() {
             </Link>
           </div>
           <p className="mt-5 text-[10px] font-medium tracking-wide text-[#746A55] sm:text-xs">
-            One Platform. A Better Connected School Experience.
+            One clear view for your whole school.
           </p>
         </div>
         <Link
