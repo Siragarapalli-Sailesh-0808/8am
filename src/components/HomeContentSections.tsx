@@ -128,24 +128,24 @@ export function Why8amSection() {
   return (
     <section
       id="why-8am"
-      className="scroll-mt-14 border-y border-[#E8E2D3] bg-[#222222] py-14 text-white md:py-20"
+      className="scroll-mt-14 bg-[#F3F0E8] py-14 md:py-20"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
+          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             WHY 8AM
           </p>
           <h2
-            className="mb-4 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl"
+            className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             Made for daily school work.
           </h2>
-          <p className="text-sm leading-relaxed text-white/75 sm:text-base">
+          <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
             8am keeps common school tasks in one easy-to-use platform.
           </p>
           <h3
-            className="mt-8 font-serif text-xl font-bold text-white sm:text-2xl"
+            className="mt-8 font-serif text-xl font-bold text-[#222222] sm:text-2xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             What makes 8am simple?
@@ -157,22 +157,14 @@ export function Why8amSection() {
               key={highlight.title}
               className={`rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6 ${
                 index === 1
-                  ? "border-[#F3C844] bg-[#F3C844]"
-                  : "border-white/15 bg-white/10"
+                  ? "border-[#D6C16D] bg-[#F3C844]"
+                  : "border-[#E8E2D3] bg-white"
               }`}
             >
-              <h4
-                className={`font-serif text-base font-bold leading-snug sm:text-lg ${
-                  index === 1 ? "text-[#222222]" : "text-white"
-                }`}
-              >
+              <h4 className="font-serif text-base font-bold leading-snug text-[#222222] sm:text-lg">
                 {highlight.title}
               </h4>
-              <p
-                className={`pt-4 text-sm leading-relaxed ${
-                  index === 1 ? "text-[#57534E]" : "text-white/75"
-                }`}
-              >
+              <p className="pt-4 text-sm leading-relaxed text-[#57534E]">
                 {highlight.description}
               </p>
             </article>
