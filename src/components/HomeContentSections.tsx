@@ -7,6 +7,12 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
+import {
+  ScrollReveal,
+  SlideLabel,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/MotionPrimitives";
 import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 const INTRODUCTION_HIGHLIGHTS = [
@@ -75,7 +81,7 @@ export default function IntroductionSection() {
       className="page-section-spacing scroll-mt-14 bg-white"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="mx-auto max-w-3xl text-center">
+        <ScrollReveal className="mx-auto max-w-3xl text-center">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             ONE PLATFORM
           </p>
@@ -91,34 +97,36 @@ export default function IntroductionSection() {
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
             Your team gets one clear system. Parents get timely information.
           </p>
-        </div>
-        <div className="mt-10 grid grid-cols-2 gap-4 md:mt-14 md:grid-cols-3 md:gap-4">
+        </ScrollReveal>
+        <StaggerGrid className="mt-10 grid grid-cols-2 gap-4 md:mt-14 md:grid-cols-3 md:gap-4">
           {INTRODUCTION_HIGHLIGHTS.map(({ Icon, ...highlight }, index) => (
-            <article
+            <StaggerItem
               key={highlight.title}
               className={`mx-auto w-full px-0 text-center sm:px-2 ${
                 index === 2 ? "col-span-full md:col-span-1" : ""
               }`}
             >
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#D8D1C4] text-[#222222] sm:h-20 sm:w-20">
-                <Icon
-                  aria-hidden="true"
-                  className="h-7 w-7 sm:h-8 sm:w-8"
-                  strokeWidth={1.4}
-                />
-              </div>
-              <h3
-                className="mb-2 font-serif text-sm font-bold text-[#222222] md:text-lg"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                {highlight.title}
-              </h3>
-              <p className="text-center text-[11px] leading-relaxed text-[#706A60] sm:text-xs">
-                {highlight.description}
-              </p>
-            </article>
+              <article>
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#D8D1C4] text-[#222222] sm:h-20 sm:w-20">
+                  <Icon
+                    aria-hidden="true"
+                    className="h-7 w-7 sm:h-8 sm:w-8"
+                    strokeWidth={1.4}
+                  />
+                </div>
+                <h3
+                  className="mb-2 font-serif text-sm font-bold text-[#222222] md:text-lg"
+                  style={{ fontFamily: "var(--font-serif)" }}
+                >
+                  {highlight.title}
+                </h3>
+                <p className="text-center text-[11px] leading-relaxed text-[#706A60] sm:text-xs">
+                  {highlight.description}
+                </p>
+              </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );
@@ -139,7 +147,7 @@ export function Why8amSection() {
         className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
       <div className="relative z-10 mx-auto grid max-w-6xl gap-6 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-        <div>
+        <ScrollReveal>
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             WHY 8AM
           </p>
@@ -158,26 +166,27 @@ export function Why8amSection() {
           >
             What makes 8am simple?
           </h3>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        </ScrollReveal>
+        <StaggerGrid className="grid gap-4 sm:grid-cols-2">
           {WHY_8AM_HIGHLIGHTS.map((highlight, index) => (
-            <article
-              key={highlight.title}
-              className={`rounded-xl border p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-5 ${
-                index === 1
-                  ? "border-[#D6C16D] bg-[#F3C844]"
-                  : "border-[#E8E2D3] bg-white"
-              }`}
-            >
-              <h4 className="font-serif text-base font-bold leading-snug text-[#222222] sm:text-lg">
-                {highlight.title}
-              </h4>
-              <p className="pt-4 text-sm leading-relaxed text-[#57534E]">
-                {highlight.description}
-              </p>
-            </article>
+            <StaggerItem key={highlight.title}>
+              <article
+                className={`h-full rounded-xl border p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-5 ${
+                  index === 1
+                    ? "border-[#D6C16D] bg-[#F3C844]"
+                    : "border-[#E8E2D3] bg-white"
+                }`}
+              >
+                <h4 className="font-serif text-base font-bold leading-snug text-[#222222] sm:text-lg">
+                  {highlight.title}
+                </h4>
+                <p className="pt-4 text-sm leading-relaxed text-[#57534E]">
+                  {highlight.description}
+                </p>
+              </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );
@@ -198,7 +207,7 @@ export function ExperienceSection() {
         className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
       <div className="relative z-10 mx-auto max-w-6xl px-5 md:px-8">
-        <div className="grid gap-6 border-b border-[#E5DDCE] pb-7 md:grid-cols-[1.05fr_0.95fr] md:items-start md:gap-12 md:pb-9">
+        <ScrollReveal className="grid gap-6 border-b border-[#E5DDCE] pb-7 md:grid-cols-[1.05fr_0.95fr] md:items-start md:gap-12 md:pb-9">
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               WHAT 8AM HELPS YOU DO
@@ -217,20 +226,20 @@ export function ExperienceSection() {
             </p>
             <Link
               href="#platform-features"
-              className="mt-6 inline-flex w-fit items-center gap-2 rounded-lg bg-[#222222] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#4A4538] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000]"
+              className="group mt-6 inline-flex w-fit items-center gap-2 rounded-lg bg-[#222222] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#4A4538] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000]"
             >
-              See all features
+              <SlideLabel text="See all features" />
               <ArrowRight aria-hidden="true" className="h-4 w-4 text-[#F3C844]" />
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <div
+        <StaggerGrid
           id="platform-highlights"
           className="scroll-mt-20 grid gap-8 pt-8 md:grid-cols-3 md:gap-0 md:pt-10"
         >
           {EXPERIENCE_HIGHLIGHTS.map((highlight, index) => (
-            <article
+            <StaggerItem
               key={highlight.title}
               className={`${
                 index === 0
@@ -240,29 +249,31 @@ export function ExperienceSection() {
                     : "md:border-l md:border-[#E5DDCE] md:pl-8"
               }`}
             >
-              <div className="mb-5 flex items-center justify-between">
-                <span className="font-serif text-5xl font-bold leading-none text-[#E5D7AE] sm:text-6xl">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E5DDCE] bg-white text-[#927000]">
-                  {index === 0 ? (
-                    <Network aria-hidden="true" className="h-5 w-5" />
-                  ) : index === 1 ? (
-                    <Sparkles aria-hidden="true" className="h-5 w-5" />
-                  ) : (
-                    <GraduationCap aria-hidden="true" className="h-5 w-5" />
-                  )}
-                </span>
-              </div>
-              <h3 className="font-serif text-lg font-bold text-[#222222] sm:text-xl">
-                {highlight.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
-                {highlight.description}
-              </p>
-            </article>
+              <article>
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="font-serif text-5xl font-bold leading-none text-[#E5D7AE] sm:text-6xl">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E5DDCE] bg-white text-[#927000]">
+                    {index === 0 ? (
+                      <Network aria-hidden="true" className="h-5 w-5" />
+                    ) : index === 1 ? (
+                      <Sparkles aria-hidden="true" className="h-5 w-5" />
+                    ) : (
+                      <GraduationCap aria-hidden="true" className="h-5 w-5" />
+                    )}
+                  </span>
+                </div>
+                <h3 className="font-serif text-lg font-bold text-[#222222] sm:text-xl">
+                  {highlight.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+                  {highlight.description}
+                </p>
+              </article>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );
@@ -313,7 +324,7 @@ export function VisionSection() {
           </figure>
         </div>
 
-        <div className="max-w-xl">
+        <ScrollReveal delay={0.08} className="max-w-xl">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             OUR VISION
           </p>
@@ -338,7 +349,7 @@ export function VisionSection() {
               A clear platform for a more connected school.
             </p>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
@@ -359,7 +370,7 @@ export function GetStartedSection() {
         className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
       <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 sm:px-8 md:grid-cols-[1.05fr_0.95fr] md:gap-10">
-        <div>
+        <ScrollReveal>
           <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
             GET STARTED
           </p>
@@ -375,21 +386,21 @@ export function GetStartedSection() {
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/demo"
-              className="inline-flex items-center justify-center rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-all hover:-translate-y-0.5 hover:bg-[#F7D66B]"
+              className="group inline-flex items-center justify-center rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-all hover:-translate-y-0.5 hover:bg-[#F7D66B]"
             >
-              Book a Demo
+              <SlideLabel text="Book a Demo" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-lg border border-white/50 px-6 py-3 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-white/10"
+              className="group inline-flex items-center justify-center rounded-lg border border-white/50 px-6 py-3 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-white/10"
             >
-              Contact Us
+              <SlideLabel text="Contact Us" />
             </Link>
           </div>
           <p className="mt-5 text-xs font-medium tracking-wide text-white/70 sm:text-sm">
             Your school&apos;s digital journey starts here.
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="group relative mx-auto w-full max-w-[34rem] overflow-hidden rounded-3xl border border-white/20 bg-white p-3 shadow-[0_24px_70px_rgba(0,0,0,0.25)] sm:p-5">
           <div className="overflow-hidden rounded-2xl">

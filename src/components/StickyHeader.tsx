@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { m, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -25,7 +25,18 @@ const featureMenuColumns = [
 export default function StickyHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isFeaturesMenuOpen, setIsFeaturesMenuOpen] = useState(false);
+  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const pathname = usePathname();
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    if (isMenuOpen || isFeaturesMenuOpen || latest <= 80) {
+      setIsHeaderHidden(false);
+      return;
+    }
+    setIsHeaderHidden(latest > previous);
+  });
 
   useEffect(() => {
     const navigation = performance.getEntriesByType("navigation")[0] as
@@ -60,7 +71,12 @@ export default function StickyHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-[100] w-full bg-[#FBF8F1]/95 backdrop-blur-md">
+      <m.header
+        initial={false}
+        animate={{ y: isHeaderHidden ? -64 : 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="sticky top-0 z-[100] w-full bg-[#FBF8F1]/95 backdrop-blur-md"
+      >
         <div
           className="relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 md:px-8"
           onMouseLeave={() => setIsFeaturesMenuOpen(false)}
@@ -125,13 +141,19 @@ export default function StickyHeader() {
                     onClick={() => {
                       if (isFeatureLink) setIsFeaturesMenuOpen(false);
                     }}
-                    className={`px-2 py-1 text-xs font-medium transition-colors ${
+                    className={`group relative px-2 py-1 text-xs font-medium transition-colors ${
                       isActive
                         ? "text-[#927000]"
                         : "text-[#3F3A31]/80 hover:text-[#927000]"
                     }`}
                   >
-                    {item.name}
+                    <span>{item.name}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-2 -bottom-0.5 h-[2px] origin-left rounded-full bg-[#E0B100] transition-transform duration-300 ease-out ${
+                        isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                      }`}
+                    />
                   </Link>
                   {isFeatureLink && (
                     <AnimatePresence>
@@ -228,7 +250,7 @@ export default function StickyHeader() {
             />
           </button>
         </div>
-      </header>
+      </m.header>
 
       <AnimatePresence>
         {isMenuOpen && (

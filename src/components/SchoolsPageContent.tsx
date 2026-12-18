@@ -6,6 +6,13 @@ import {
   Users,
 } from "lucide-react";
 import Link from "next/link";
+import {
+  HeroEntrance,
+  ScrollReveal,
+  SlideLabel,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/MotionPrimitives";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 
 const SCHOOL_ROLES = [
@@ -40,45 +47,53 @@ export default function SchoolsPageContent() {
       >
         <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-6 px-5 py-10 sm:min-h-[35rem] md:grid-cols-2 md:px-8 md:py-12">
           <div className="relative z-10">
-            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              FOR SCHOOLS
-            </p>
-            <h1
-              className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
-              style={{ fontFamily: "var(--font-serif)" }}
-            >
-              A simpler way to manage your school.
-            </h1>
-            <p className="mb-6 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Bring school administration, staff, academic planning, and daily
-              operations together through one organized platform.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <HeroEntrance delay={0.04}>
+              <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+                FOR SCHOOLS
+              </p>
+            </HeroEntrance>
+            <HeroEntrance delay={0.1}>
+              <h1
+                className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
+                style={{ fontFamily: "var(--font-serif)" }}
+              >
+                A simpler way to manage your school.
+              </h1>
+            </HeroEntrance>
+            <HeroEntrance delay={0.16}>
+              <p className="mb-6 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+                Bring school administration, staff, academic planning, and daily
+                operations together through one organized platform.
+              </p>
+            </HeroEntrance>
+            <HeroEntrance delay={0.22} className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="#school-roles"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333]"
+                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333]"
               >
-                Explore School Teams
+                <SlideLabel text="Explore School Teams" />
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
                 href="/demo"
-                className="inline-flex items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/70 px-6 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000]"
+                className="group inline-flex items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/70 px-6 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000]"
               >
-                Book a Demo
+                <SlideLabel text="Book a Demo" />
               </Link>
-            </div>
-            <p className="mt-5 text-xs font-medium tracking-wide text-[#746A55]">
-              Less admin. More clarity.
-            </p>
+            </HeroEntrance>
+            <HeroEntrance delay={0.28}>
+              <p className="mt-5 text-xs font-medium tracking-wide text-[#746A55]">
+                Less admin. More clarity.
+              </p>
+            </HeroEntrance>
           </div>
 
-          <div className="group relative z-10 mx-auto w-full max-w-[32rem] overflow-hidden rounded-3xl border border-white/80 bg-white shadow-[0_24px_70px_rgba(34,34,34,0.12)]">
+          <HeroEntrance delay={0.16} className="group relative z-10 mx-auto w-full max-w-[32rem] overflow-hidden rounded-3xl border border-white/80 bg-white shadow-[0_24px_70px_rgba(34,34,34,0.12)]">
             <SchoolTechIllustration
               variant="school-dashboard"
               className="aspect-[3/2] transition-transform duration-700 group-hover:scale-[1.03]"
             />
-          </div>
+          </HeroEntrance>
         </div>
       </section>
 
@@ -87,7 +102,7 @@ export default function SchoolsPageContent() {
         className="page-section-spacing scroll-mt-14 bg-white"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
+          <ScrollReveal className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               SCHOOL TEAM ACCESS
             </p>
@@ -101,36 +116,35 @@ export default function SchoolsPageContent() {
               Give owners, principals, administrators, teachers, and staff
               access to the tools they need.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="relative grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerGrid className="relative grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
             <div
               aria-hidden="true"
               className="absolute left-[12.5%] right-[12.5%] top-[57px] hidden h-px bg-[#D8C78D] lg:block"
             />
             {SCHOOL_ROLES.map(({ Icon, ...role }) => (
-              <article
-                key={role.title}
-                className="relative flex flex-col items-center text-center"
-              >
-                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#E8E2D3] bg-[#FBF8F1] text-[#927000]">
-                  <Icon aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="relative z-10 mt-3 hidden h-3 w-3 rounded-full border-2 border-white bg-[#F3C844] lg:block"
-                />
-                <div className="mt-4">
-                  <h4 className="mb-2 font-serif text-base font-bold leading-snug text-[#222222]">
-                    {role.title}
-                  </h4>
-                  <p className="text-sm leading-relaxed text-[#57534E]">
-                    {role.description}
-                  </p>
-                </div>
-              </article>
+              <StaggerItem key={role.title}>
+                <article className="relative flex flex-col items-center text-center">
+                  <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#E8E2D3] bg-[#FBF8F1] text-[#927000]">
+                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 mt-3 hidden h-3 w-3 rounded-full border-2 border-white bg-[#F3C844] lg:block"
+                  />
+                  <div className="mt-4">
+                    <h4 className="mb-2 font-serif text-base font-bold leading-snug text-[#222222]">
+                      {role.title}
+                    </h4>
+                    <p className="text-sm leading-relaxed text-[#57534E]">
+                      {role.description}
+                    </p>
+                  </div>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -147,7 +161,7 @@ export default function SchoolsPageContent() {
           className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-[1.05fr_0.95fr] md:px-8">
-          <div>
+          <ScrollReveal>
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
               GET STARTED
             </p>
@@ -164,21 +178,21 @@ export default function SchoolsPageContent() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/demo"
-                className="inline-flex items-center justify-center rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-all hover:-translate-y-0.5 hover:bg-[#F7D66B]"
+                className="group inline-flex items-center justify-center rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-all hover:-translate-y-0.5 hover:bg-[#F7D66B]"
               >
-                Book a Demo
+                <SlideLabel text="Book a Demo" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center rounded-lg border border-white/50 px-6 py-3 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-white/10"
+                className="group inline-flex items-center justify-center rounded-lg border border-white/50 px-6 py-3 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-white/10"
               >
-                Contact Us
+                <SlideLabel text="Contact Us" />
               </Link>
             </div>
             <p className="mt-5 text-xs leading-relaxed text-white/75 sm:text-sm">
               A clearer way to manage everyday school work.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="group mx-auto w-full max-w-[34rem] overflow-hidden rounded-3xl bg-[#FBF8F1] p-3 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:p-5">
             <SchoolTechIllustration

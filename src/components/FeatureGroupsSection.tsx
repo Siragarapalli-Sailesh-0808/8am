@@ -1,5 +1,9 @@
+"use client";
+
+import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ScrollReveal, SlideLabel } from "@/components/MotionPrimitives";
 import {
   FEATURE_ICON_COMPONENTS,
   FEATURE_MODULES,
@@ -90,7 +94,7 @@ export default function FeatureGroupsSection({
       className="page-section-spacing scroll-mt-14 border-t border-[#E8E2D3] bg-white"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:px-8">
-        <div>
+        <ScrollReveal>
           <p className="mb-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             {eyebrow}
           </p>
@@ -123,14 +127,14 @@ export default function FeatureGroupsSection({
             <div className="mt-6">
               <Link
                 href="/features"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#222222] px-5 py-2.5 text-xs font-semibold text-[#F3C844] transition-colors hover:bg-[#333333] sm:text-sm"
+                className="group inline-flex items-center gap-2 rounded-lg bg-[#222222] px-5 py-2.5 text-xs font-semibold text-[#F3C844] transition-colors hover:bg-[#333333] sm:text-sm"
               >
-                Explore All Modules
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                <SlideLabel text="Explore All Modules" />
+                <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
           )}
-        </div>
+        </ScrollReveal>
 
         {/* Responsive Vector Radial Infographic Wheel (Same on All Screens) */}
         <div className="relative mx-auto aspect-square w-full max-w-[23rem] sm:max-w-[26rem] lg:max-w-[28rem]">
@@ -171,7 +175,18 @@ export default function FeatureGroupsSection({
               const numY = labelPos.y - (lines.length === 1 ? 14 : 20);
 
               return (
-                <g key={module.id}>
+                <m.g
+                  key={module.id}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: index * 0.045,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{ transformOrigin: "380px 380px" }}
+                >
                   <g filter="url(#wheel-shadow)">
                     <path
                       d={sectorPath(380, 380, 102, 358, startDeg, endDeg)}
@@ -241,7 +256,7 @@ export default function FeatureGroupsSection({
                       {line}
                     </text>
                   ))}
-                </g>
+                </m.g>
               );
             })}
 

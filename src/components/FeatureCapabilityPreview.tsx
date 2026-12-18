@@ -1,4 +1,8 @@
+"use client";
+
+import { m } from "framer-motion";
 import { Bell, BookOpen, Check, FileText, Link2, PhoneCall, Send, UserRound, Users } from "lucide-react";
+import { ScrollReveal } from "@/components/MotionPrimitives";
 import type { FeaturePreviewScene } from "@/lib/featurePageDesigns";
 
 function BusGlyph() {
@@ -38,7 +42,7 @@ function WaveformBars({
   return (
     <svg viewBox={`0 0 ${width} ${height}`} className={className} aria-hidden="true">
       {heights.map((barHeight, index) => (
-        <rect
+        <m.rect
           key={index}
           x={4 + index * 19.5}
           y={(height - barHeight) / 2}
@@ -50,6 +54,15 @@ function WaveformBars({
               ? "#E0B100"
               : "#E5D7AA"
           }
+          style={{ transformOrigin: "50% 50%", transformBox: "fill-box" }}
+          animate={{ scaleY: [0.82, 1.08, 0.88] }}
+          transition={{
+            duration: 1.8 + (index % 3) * 0.25,
+            repeat: Infinity,
+            repeatType: "mirror",
+            delay: index * 0.08,
+            ease: "easeInOut",
+          }}
         />
       ))}
     </svg>
@@ -613,13 +626,22 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                     rx="10"
                     fill="#F8F6F0"
                   />
-                  <rect
+                  <m.rect
                     x={x}
                     y={y}
                     width="44"
                     height={month.height}
                     rx="10"
                     fill={month.current ? "#E0B100" : "#E8D79E"}
+                    style={{ transformOrigin: "50% 100%", transformBox: "fill-box" }}
+                    initial={{ scaleY: 0 }}
+                    whileInView={{ scaleY: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{
+                      duration: 0.55,
+                      delay: 0.1 + index * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   />
                   <text
                     x={x + 22}
@@ -1908,7 +1930,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
             <div className="my-3 flex items-center gap-3.5">
               <svg viewBox="0 0 64 64" className="h-16 w-16 shrink-0" aria-hidden="true">
                 <circle cx="32" cy="32" r="25" fill="none" stroke="#EEE8DC" strokeWidth="7" />
-                <circle
+                <m.circle
                   cx="32"
                   cy="32"
                   r="25"
@@ -1918,6 +1940,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   strokeDasharray="122 157"
                   strokeLinecap="round"
                   transform="rotate(-90 32 32)"
+                  initial={{ strokeDashoffset: 122 }}
+                  whileInView={{ strokeDashoffset: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 />
                 <text x="32" y="35" textAnchor="middle" fill="#222222" fontSize="12" fontWeight="700">
                   78%
@@ -2117,7 +2143,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
             <div className="flex flex-col items-center rounded-xl bg-[#FFFBF0] p-3.5 text-center">
               <svg viewBox="0 0 88 88" className="h-20 w-20" aria-hidden="true">
                 <circle cx="44" cy="44" r="35" fill="none" stroke="#EFE6CA" strokeWidth="7" />
-                <circle
+                <m.circle
                   cx="44"
                   cy="44"
                   r="35"
@@ -2127,6 +2153,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   strokeDasharray="196 220"
                   strokeLinecap="round"
                   transform="rotate(-90 44 44)"
+                  initial={{ strokeDashoffset: 196 }}
+                  whileInView={{ strokeDashoffset: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 />
                 <text x="44" y="42" textAnchor="middle" fill="#222222" fontSize="14" fontWeight="700">
                   89.2%
@@ -2497,9 +2527,9 @@ export default function FeatureCapabilityPreview({
         aria-hidden="true"
         className="absolute -right-3 top-[8%] h-24 w-24 rounded-full bg-[#F3C844]/25 blur-2xl sm:h-32 sm:w-32"
       />
-      <div className="relative px-1 py-3 sm:px-3 sm:py-5">
+      <ScrollReveal y={20} className="relative px-1 py-3 sm:px-3 sm:py-5">
         <SceneContent scene={scene} />
-      </div>
+      </ScrollReveal>
     </div>
   );
 }

@@ -1,6 +1,11 @@
 import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import FeatureCapabilityPreview from "@/components/FeatureCapabilityPreview";
+import {
+  HeroEntrance,
+  ScrollReveal,
+  SlideLabel,
+} from "@/components/MotionPrimitives";
 import WalkthroughCtaSection from "@/components/WalkthroughCtaSection";
 import {
   FEATURE_ICON_COMPONENTS,
@@ -134,41 +139,49 @@ export default function FeatureModulePage({
         />
         <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-8 px-5 py-10 sm:min-h-[35rem] md:grid-cols-[1.08fr_0.92fr] md:gap-10 md:px-8 md:py-12">
           <div className="relative z-10">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E8DEC0] bg-white/80 px-3 py-1.5">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
-                <ModuleIcon aria-hidden="true" className="h-3 w-3" />
-              </span>
-              <span className="text-[10px] font-semibold tracking-[0.18em] text-[#927000] sm:text-xs">
-                {displayTitle.toUpperCase()}
-              </span>
-            </div>
-            <h1 className="max-w-xl font-serif text-3xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-4xl">
-              {module.heroTitle}
-            </h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              {module.heroDescription}
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <HeroEntrance delay={0.04}>
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E8DEC0] bg-white/80 px-3 py-1.5">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
+                  <ModuleIcon aria-hidden="true" className="h-3 w-3" />
+                </span>
+                <span className="text-[10px] font-semibold tracking-[0.18em] text-[#927000] sm:text-xs">
+                  {displayTitle.toUpperCase()}
+                </span>
+              </div>
+            </HeroEntrance>
+            <HeroEntrance delay={0.1}>
+              <h1 className="max-w-xl font-serif text-3xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-4xl">
+                {module.heroTitle}
+              </h1>
+            </HeroEntrance>
+            <HeroEntrance delay={0.16}>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+                {module.heroDescription}
+              </p>
+            </HeroEntrance>
+            <HeroEntrance delay={0.22} className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="#module-intro"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#222222] px-6 py-3 text-sm font-semibold text-[#F3C844] transition-colors hover:bg-[#333333]"
+                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#222222] px-6 py-3 text-sm font-semibold text-[#F3C844] transition-colors hover:bg-[#333333]"
               >
-                Explore {module.title}
+                <SlideLabel text={`Explore ${module.title}`} />
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
                 href="/demo"
-                className="inline-flex items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/80 px-6 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000]"
+                className="group inline-flex items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/80 px-6 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000]"
               >
-                Book a Demo
+                <SlideLabel text="Book a Demo" />
               </Link>
-            </div>
-            <p className="mt-5 text-xs font-medium tracking-wide text-[#746A55] sm:text-sm">
-              {module.supportingText}
-            </p>
+            </HeroEntrance>
+            <HeroEntrance delay={0.28}>
+              <p className="mt-5 text-xs font-medium tracking-wide text-[#746A55] sm:text-sm">
+                {module.supportingText}
+              </p>
+            </HeroEntrance>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[32rem]">
+          <HeroEntrance delay={0.16} className="relative mx-auto w-full max-w-[32rem]">
             <div
               aria-hidden="true"
               className="absolute -inset-2.5 rotate-1 rounded-3xl bg-[#F3C844]/25"
@@ -215,7 +228,7 @@ export default function FeatureModulePage({
                 ))}
               </ul>
             </div>
-          </div>
+          </HeroEntrance>
         </div>
       </section>
 
@@ -223,7 +236,7 @@ export default function FeatureModulePage({
         id="module-intro"
         className="page-section-spacing scroll-mt-20 bg-white"
       >
-        <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
+        <ScrollReveal className="mx-auto max-w-4xl px-5 text-center md:px-8">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             {module.introLabel}
           </p>
@@ -233,7 +246,7 @@ export default function FeatureModulePage({
           <p className="mx-auto mt-3.5 max-w-3xl text-sm leading-relaxed text-[#57534E] sm:text-base">
             {module.introDescription}
           </p>
-        </div>
+        </ScrollReveal>
       </section>
 
       <div id="module-details">
@@ -244,10 +257,10 @@ export default function FeatureModulePage({
             <FeaturePoints points={feature.points} style={design.pointsStyle} />
           );
           const details = (
-            <div className="space-y-6">
+            <ScrollReveal className="space-y-6">
               <FeatureDetails module={module} feature={feature} />
               {points}
-            </div>
+            </ScrollReveal>
           );
           const preview = (
             <FeatureCapabilityPreview

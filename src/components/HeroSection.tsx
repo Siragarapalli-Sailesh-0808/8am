@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { HeroEntrance, SlideLabel } from "@/components/MotionPrimitives";
 import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 export default function HeroSection() {
@@ -39,38 +40,49 @@ export default function HeroSection() {
         </figure>
 
         <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-5 pb-36 pt-8 text-center sm:px-8 sm:pb-40 sm:pt-10 lg:py-16">
-          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#74652F] sm:text-xs">
-            ONE PLATFORM FOR YOUR SCHOOL
-          </p>
-          <h1
-            className="mb-5 max-w-3xl font-serif text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl"
-            style={{ fontFamily: "var(--font-serif)" }}
+          <HeroEntrance delay={0.04}>
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#74652F] sm:text-xs">
+              ONE PLATFORM FOR YOUR SCHOOL
+            </p>
+          </HeroEntrance>
+          <HeroEntrance delay={0.1}>
+            <h1
+              className="mb-5 max-w-3xl font-serif text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl"
+              style={{ fontFamily: "var(--font-serif)" }}
+            >
+              Run your school from{" "}
+              <span className="decoration-[#F3C844] decoration-4 underline underline-offset-2">
+                one simple place.
+              </span>
+            </h1>
+          </HeroEntrance>
+          <HeroEntrance delay={0.16}>
+            <p className="mb-6 max-w-2xl text-xs leading-relaxed text-[#57534E] sm:text-sm md:text-base">
+              {FEATURE_MODULES_LIST} in one connected platform for your school.
+            </p>
+          </HeroEntrance>
+          <HeroEntrance
+            delay={0.22}
+            className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
           >
-            Run your school from{" "}
-            <span className="decoration-[#F3C844] decoration-4 underline underline-offset-2">
-              one simple place.
-            </span>
-          </h1>
-          <p className="mb-6 max-w-2xl text-xs leading-relaxed text-[#57534E] sm:text-sm md:text-base">
-            {FEATURE_MODULES_LIST} in one connected platform for your school.
-          </p>
-          <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
             <Link
               href="#what-is-8am"
-              className="inline-flex w-full items-center justify-center rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333] sm:w-auto"
             >
-              Explore 8am
+              <SlideLabel text="Explore 8am" />
             </Link>
             <Link
               href="/demo"
-              className="inline-flex w-full items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/70 px-6 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/70 px-6 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000] sm:w-auto"
             >
-              Book a Demo
+              <SlideLabel text="Book a Demo" />
             </Link>
-          </div>
-          <p className="mt-5 text-[10px] font-medium tracking-wide text-[#746A55] sm:text-xs">
-            One clear view for your whole school.
-          </p>
+          </HeroEntrance>
+          <HeroEntrance delay={0.28}>
+            <p className="mt-5 text-[10px] font-medium tracking-wide text-[#746A55] sm:text-xs">
+              One clear view for your whole school.
+            </p>
+          </HeroEntrance>
         </div>
         <Link
           href="#what-is-8am"

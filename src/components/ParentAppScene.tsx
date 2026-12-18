@@ -1,3 +1,6 @@
+"use client";
+
+import { m } from "framer-motion";
 import { Bell, Bus, CircleCheck } from "lucide-react";
 
 export default function ParentAppScene() {
@@ -46,7 +49,18 @@ export default function ParentAppScene() {
       <rect y="280" width="640" height="140" fill="#EAE0C7" />
 
       {/* Left floating update card */}
-      <g filter="url(#parent-card-shadow)">
+      <m.g
+        filter="url(#parent-card-shadow)"
+        initial={{ opacity: 0, x: -12 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        animate={{ y: [0, -6, 0] }}
+        transition={{
+          opacity: { duration: 0.5, delay: 0.15 },
+          x: { duration: 0.5, delay: 0.15 },
+          y: { duration: 4.2, repeat: Infinity, ease: "easeInOut" },
+        }}
+      >
         <rect
           x="32"
           y="58"
@@ -80,10 +94,16 @@ export default function ParentAppScene() {
         <text x="50" y="166" fill="#746A55" fontSize="10.5">
           this morning.
         </text>
-      </g>
+      </m.g>
 
       {/* Center phone */}
-      <g filter="url(#parent-phone-shadow)">
+      <m.g
+        filter="url(#parent-phone-shadow)"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      >
         <rect
           x="224"
           y="18"
@@ -201,10 +221,21 @@ export default function ParentAppScene() {
 
         {/* Bottom home indicator */}
         <rect x="296" y="372" width="48" height="4" rx="2" fill="#D8D1C4" />
-      </g>
+      </m.g>
 
       {/* Right floating card */}
-      <g filter="url(#parent-card-shadow)">
+      <m.g
+        filter="url(#parent-card-shadow)"
+        initial={{ opacity: 0, x: 12 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        animate={{ y: [0, 6, 0] }}
+        transition={{
+          opacity: { duration: 0.5, delay: 0.25 },
+          x: { duration: 0.5, delay: 0.25 },
+          y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
+        }}
+      >
         <rect
           x="434"
           y="272"
@@ -226,7 +257,7 @@ export default function ParentAppScene() {
         <text x="450" y="320" fill="#746A55" fontSize="10">
           Updates when they matter
         </text>
-      </g>
+      </m.g>
     </svg>
   );
 }

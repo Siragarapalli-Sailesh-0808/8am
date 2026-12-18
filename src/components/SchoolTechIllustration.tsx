@@ -1,3 +1,6 @@
+"use client";
+
+import { m } from "framer-motion";
 import {
   Bus,
   CalendarDays,
@@ -45,7 +48,14 @@ function CampusScene() {
         </linearGradient>
       </defs>
       <rect width="640" height="420" fill="url(#campus-sky)" />
-      <circle cx="510" cy="78" r="42" fill="#F3C844" opacity=".48" />
+      <m.circle
+        cx="510"
+        cy="78"
+        r="42"
+        fill="#F3C844"
+        animate={{ opacity: [0.42, 0.62, 0.42], scale: [1, 1.06, 1] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+      />
       <path d="M0 290c126-48 247-53 365-8 91 35 184 35 275-7v145H0z" fill="#E5D6A9" />
       <path d="M43 348c126-71 252-66 366 0 74 42 150 45 231 17v55H0z" fill="#D6C385" opacity=".7" />
       <path d="M157 175h314v146H157z" fill="url(#campus-wall)" />
@@ -58,13 +68,18 @@ function CampusScene() {
       <path d="M290 235h45v86h-45z" fill="#927000" />
       <circle cx="324" cy="279" r="3" fill="#F3C844" />
       <path d="M0 345h640" stroke="#FFF8E7" strokeWidth="5" strokeDasharray="17 15" opacity=".8" />
-      <g>
+      <m.g
+        initial={{ x: 24, opacity: 0 }}
+        whileInView={{ x: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      >
         <rect x="484" y="277" width="112" height="49" rx="10" fill="#F3C844" />
         <rect x="498" y="288" width="50" height="18" rx="4" fill="#FFFDF8" />
         <rect x="555" y="288" width="27" height="18" rx="4" fill="#FFFDF8" />
         <circle cx="508" cy="327" r="9" fill="#34312B" />
         <circle cx="571" cy="327" r="9" fill="#34312B" />
-      </g>
+      </m.g>
       <g fill="#927000">
         <circle cx="95" cy="218" r="34" />
         <circle cx="552" cy="207" r="26" />
@@ -214,14 +229,27 @@ function SchoolDashboardScene() {
         Connected school operations
       </text>
       <rect x="498" y="44" width="90" height="24" rx="12" fill="#F3C844" fillOpacity="0.18" />
-      <circle cx="514" cy="56" r="4" fill="#F3C844" />
+      <m.circle
+        cx="514"
+        cy="56"
+        r="4"
+        fill="#F3C844"
+        animate={{ opacity: [1, 0.35, 1] }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+      />
       <text x="524" y="60" fill="#F3C844" fontSize="10" fontWeight="700">
         Live sync
       </text>
 
       {/* 2x2 Department cards */}
-      {departments.map(({ title, subtitle, status, pillFill, pillText, iconBg, iconColor, Icon, x, y }) => (
-        <g key={title}>
+      {departments.map(({ title, subtitle, status, pillFill, pillText, iconBg, iconColor, Icon, x, y }, idx) => (
+        <m.g
+          key={title}
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.42, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+        >
           <rect
             x={x}
             y={y}
@@ -265,7 +293,7 @@ function SchoolDashboardScene() {
           <text x={x + 16} y={y + 93} fill="#746A55" fontSize="11">
             {subtitle}
           </text>
-        </g>
+        </m.g>
       ))}
 
       {/* Bottom status strip */}
@@ -459,7 +487,11 @@ function DemoBookingScene() {
       </text>
 
       {/* Top-right floating pill */}
-      <g filter="url(#demo-pill-shadow)">
+      <m.g
+        filter="url(#demo-pill-shadow)"
+        animate={{ y: [0, -5, 0] }}
+        transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+      >
         <rect
           x="442"
           y="28"
@@ -480,10 +512,14 @@ function DemoBookingScene() {
         <text x="482" y="49" fill="#57534E" fontSize="11.5" fontWeight="700">
           1:1 walkthrough
         </text>
-      </g>
+      </m.g>
 
       {/* Bottom-left floating pill */}
-      <g filter="url(#demo-pill-shadow)">
+      <m.g
+        filter="url(#demo-pill-shadow)"
+        animate={{ y: [0, 5, 0] }}
+        transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+      >
         <rect
           x="22"
           y="344"
@@ -505,7 +541,7 @@ function DemoBookingScene() {
         <text x="68" y="370" fill="#57534E" fontSize="11.5" fontWeight="700">
           Made for your school
         </text>
-      </g>
+      </m.g>
     </svg>
   );
 }
