@@ -44,7 +44,7 @@ export interface FeatureSection {
   features: PlatformFeature[];
 }
 
-export type FeatureGroupIcon =
+type FeatureGroupIcon =
   | "building"
   | "community"
   | "bus"
@@ -57,6 +57,7 @@ export interface FeatureGroup {
   description: string;
   icon: FeatureGroupIcon;
   sectionIds: string[];
+  featureTitles?: string[];
   features: PlatformFeature[];
 }
 
@@ -266,23 +267,39 @@ const FEATURE_GROUP_CONFIG: Omit<FeatureGroup, "features">[] = [
     id: "school-operations",
     title: "School Management",
     description:
-      "Set up schools, control access, and see key activity.",
+      "Manage school administration, staff, and role-based access in one place.",
     icon: "building",
-    sectionIds: ["school-administration", "dashboard-reports"],
+    sectionIds: ["school-administration", "people-management"],
+    featureTitles: [
+      "Centralized School Administration",
+      "Staff Management",
+      "Role-Based Access Control",
+    ],
   },
   {
     id: "student-management",
     title: "Student Management",
     description:
-      "Manage students, staff, parents, learning, and promotion.",
+      "Manage students, parents, learning, academic progression, and fees.",
     icon: "community",
-    sectionIds: ["people-management", "academic-management"],
+    sectionIds: [
+      "people-management",
+      "academic-management",
+      "fee-management",
+    ],
+    featureTitles: [
+      "Student Management",
+      "Parent Management",
+      "LMS Integration",
+      "Student Academic Promotion",
+      "Smart Fee Management",
+    ],
   },
   {
     id: "communication",
     title: "Communication",
     description:
-      "Send updates and handle parent concerns.",
+      "Share school updates and manage parent concerns through one connected platform.",
     icon: "community",
     sectionIds: ["communication"],
   },
@@ -290,7 +307,7 @@ const FEATURE_GROUP_CONFIG: Omit<FeatureGroup, "features">[] = [
     id: "transportation",
     title: "Transportation",
     description:
-      "Manage buses, live trips, RFID cards, and GPS devices.",
+      "Organize transport operations, live bus tracking, RFID cards, and GPS devices in one connected platform.",
     icon: "bus",
     sectionIds: ["transportation", "rfid-devices"],
   },
@@ -298,16 +315,20 @@ const FEATURE_GROUP_CONFIG: Omit<FeatureGroup, "features">[] = [
     id: "smart-technology",
     title: "Smart Technology",
     description:
-      "Manage fees and use AI calls for attendance and complaints.",
+      "Use automated calls for school reminders, absence follow-up, and complaint handling.",
     icon: "voice",
     sectionIds: ["fee-management", "ai-automation"],
+    featureTitles: [
+      "AI-Powered Calling",
+      "AI-Based Absentee Management",
+      "Automated Complaint Handling",
+    ],
   },
 ];
 
 export const FEATURE_GROUPS: FeatureGroup[] = FEATURE_GROUP_CONFIG.map(
-  (group) => ({
-    ...group,
-    features: group.sectionIds.flatMap((sectionId) => {
+  (group) => {
+    const sectionFeatures = group.sectionIds.flatMap((sectionId) => {
       const section = FEATURE_SECTIONS.find(
         (candidate) => candidate.id === sectionId,
       );
@@ -315,6 +336,18 @@ export const FEATURE_GROUPS: FeatureGroup[] = FEATURE_GROUP_CONFIG.map(
         throw new Error(`Unknown feature section: ${sectionId}`);
       }
       return section.features;
-    }),
-  }),
+    });
+    const features = group.featureTitles
+      ? group.featureTitles.map((title) => {
+          const feature = sectionFeatures.find(
+            (candidate) => candidate.title === title,
+          );
+          if (!feature) {
+            throw new Error(`Unknown feature in group ${group.id}: ${title}`);
+          }
+          return feature;
+        })
+      : sectionFeatures;
+    return { ...group, features };
+  },
 );

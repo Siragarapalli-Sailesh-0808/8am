@@ -5,7 +5,7 @@ export const SITE_URL =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "https://www.the8am.in");
 
-export const WHATSAPP_NUMBER = "918374054499";
+const WHATSAPP_NUMBER = "918374054499";
 export const WHATSAPP_DISPLAY = "+91 83740 54499";
 export const PHONE_NUMBER = "+918143528142";
 export const PHONE_DISPLAY = "+91 81435 28142";

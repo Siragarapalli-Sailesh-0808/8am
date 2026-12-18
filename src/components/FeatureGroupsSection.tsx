@@ -215,7 +215,7 @@ export default function FeatureGroupsSection({
                 ))}
               </defs>
 
-              {PETALS.map((petal, index) => (
+              {PETALS.map((_, index) => (
                 <g
                   key={index}
                   transform={`rotate(${index * 72} 400 400)`}
