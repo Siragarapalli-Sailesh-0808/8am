@@ -64,14 +64,14 @@ export const FEATURE_MODULES: FeatureModule[] = [
     description:
       "Bring school setup, academics, student records, attendance, and daily administration together.",
     icon: "building",
-    heroTitle: "Your School Operations, Connected.",
+    heroTitle: "A Connected ERP for Your School.",
     heroDescription:
-      "Keep school profiles, academic structures, student information, attendance, timetables, and complaints organized in one place.",
+      "Keep school profiles, academic structures, student information, attendance, and timetables organized in one place.",
     supportingText: "One school record. A clearer view of every day.",
     introLabel: "SCHOOL ERP",
-    introTitle: "A Shared Foundation for School Administration.",
+    introTitle: "One Connected Foundation for School Administration.",
     introDescription:
-      "Keep the information behind everyday school operations connected, from branches and academic calendars to students, attendance, and timetables.",
+      "Organize branches, academic calendars, student profiles, attendance, and timetables within one ERP workspace.",
     features: [
       {
         title: "School Profile and Branches",
@@ -124,13 +124,13 @@ export const FEATURE_MODULES: FeatureModule[] = [
         ],
       },
       {
-        title: "Timetables and Complaints",
+        title: "Timetables and Daily Schedules",
         description:
-          "Keep school schedules and reported concerns visible to the people managing them.",
+          "Keep class timetables organized and make daily schedules easier to access.",
         points: [
           "Organize school timetables.",
-          "Maintain complaint records.",
-          "Keep reported concerns available for follow-up.",
+          "Connect schedules with classes, subjects, and teachers.",
+          "Make timetable details accessible to school teams.",
         ],
       },
     ],
@@ -639,3 +639,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     ],
   },
 ];
+
+const featureModuleNames = FEATURE_MODULES.map(({ title }) => title);
+
+export const FEATURE_MODULES_LIST = `${featureModuleNames.slice(0, -1).join(", ")}, and ${featureModuleNames[featureModuleNames.length - 1]}`;

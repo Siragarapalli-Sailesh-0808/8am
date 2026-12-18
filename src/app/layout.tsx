@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Josefin_Sans, Poppins } from "next/font/google";
 import MotionProvider from "@/components/MotionProvider";
+import { FEATURE_MODULES_LIST } from "@/lib/features";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -18,20 +19,19 @@ const josefinSans = Josefin_Sans({
   display: "swap",
 });
 
-const description =
-  "8am connects school ERP, finance, HR, transport, communication, admissions CRM, LMS, grade book, AI paper correction, and custom forms in one school platform.";
+const description = `8am connects ${FEATURE_MODULES_LIST} in one school platform.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "8AM | All-in-One School Operating System & Smart Transport",
+    default: "8AM | Connected School Platform",
     template: "%s | 8AM",
   },
   description,
   openGraph: {
     type: "website",
     siteName: "8AM",
-    title: "8AM | All-in-One School Operating System & Smart Transport",
+    title: "8AM | Connected School Platform",
     description,
     images: [{ url: "/media/hero-poster.jpg", width: 1280, height: 720 }],
   },

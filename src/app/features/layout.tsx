@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "Explore 8am ERP, finance, HR, transport, communication, admissions CRM, LMS, grade book, AI paper correction, and custom forms.",
+    `Explore 8am ${FEATURE_MODULES_LIST} and see how the modules work together.`,
   alternates: { canonical: "/features" },
 };
 

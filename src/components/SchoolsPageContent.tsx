@@ -6,9 +6,7 @@ import {
   Users,
 } from "lucide-react";
 import Link from "next/link";
-import FeatureGroupsSection from "@/components/FeatureGroupsSection";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
-import { FEATURE_MODULES } from "@/lib/features";
 
 const SCHOOL_ROLES = [
   {
@@ -52,15 +50,15 @@ export default function SchoolsPageContent() {
               A simpler way to manage your school.
             </h1>
             <p className="mb-6 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Connect school administration, finance, staff, learning, and
-              family communication through one organized platform.
+              Bring school administration, staff, academic planning, and daily
+              operations together through one organized platform.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
-                href="#understanding-schools"
+                href="#school-roles"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333]"
               >
-                Explore School Features
+                Explore School Teams
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
@@ -84,22 +82,9 @@ export default function SchoolsPageContent() {
         </div>
       </section>
 
-      <FeatureGroupsSection
-        sectionId="understanding-schools"
-        eyebrow="SCHOOL MANAGEMENT"
-        heading="Ten connected modules for your school."
-        descriptions={[
-          "Manage school information and everyday work through focused modules.",
-          "Explore ERP, finance, HR, transport, communication, CRM, LMS, grade book, AI paper correction, and custom forms.",
-        ]}
-        items={FEATURE_MODULES}
-        tags={["Simple", "Connected", "AI-assisted"]}
-        linkModules={false}
-      />
-
       <section
         id="school-roles"
-        className="scroll-mt-14 bg-[#FBF8F1] py-12 md:py-16 home-warm-background"
+        className="page-section-spacing scroll-mt-14 bg-[#FBF8F1] home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
@@ -151,7 +136,7 @@ export default function SchoolsPageContent() {
 
       <section
         id="school-final-cta"
-        className="relative isolate overflow-hidden bg-[#222222] py-10 text-white md:py-14"
+        className="page-section-spacing relative isolate overflow-hidden bg-[#222222] text-white"
       >
         <div
           aria-hidden="true"
@@ -173,8 +158,8 @@ export default function SchoolsPageContent() {
               See how 8am can help your school.
             </h2>
             <p className="mb-6 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-              Book a demo to explore the ERP, finance, HR, transport, learning,
-              communication, and assessment tools.
+              See how 8am helps school leaders and staff keep essential
+              information and everyday work connected.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "For Schools",
   description:
-    "Manage school ERP, finance, HR, transport, communication, admissions CRM, LMS, grade book, AI paper correction, and custom forms in one platform.",
+    "Explore how 8am helps school teams organize administration, academics, staff, and everyday operations in one connected platform.",
   alternates: { canonical: "/schools" },
 };
 

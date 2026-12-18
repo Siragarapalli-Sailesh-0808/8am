@@ -28,7 +28,7 @@ const PARENT_HIGHLIGHTS = [
   {
     Icon: MessageCircle,
     title: "Stay in Touch",
-    description: "Share concerns and hear back from school.",
+    description: "Get school notices, reminders, and calendar updates.",
   },
 ];
 
@@ -165,9 +165,9 @@ const PARENT_COMMUNICATION = [
     description: "Receive calls about important updates and reminders.",
   },
   {
-    Icon: MessageCircle,
-    title: "Questions and Concerns",
-    description: "Send a concern to school and follow its status.",
+    Icon: CalendarCheck,
+    title: "School Calendar",
+    description: "Check holidays, examination dates, and important school events.",
   },
   {
     Icon: Bus,
@@ -214,8 +214,8 @@ export default function ParentsPageContent() {
               Stay connected to your child&apos;s school.
             </h1>
             <p className="mb-6 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Get school updates, attendance alerts, fee details, and bus
-              information in one app.
+              Get notices, attendance, fee details, learning progress, grades,
+              and transport updates in one app.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
@@ -245,7 +245,7 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-experience"
-        className="scroll-mt-14 bg-white py-10 md:py-14"
+        className="page-section-spacing scroll-mt-14 bg-white"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto max-w-3xl text-center">
@@ -296,7 +296,7 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-information"
-        className="scroll-mt-14 bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
+        className="page-section-spacing scroll-mt-14 bg-[#FBF8F1] home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
@@ -345,7 +345,7 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-journey"
-        className="scroll-mt-14 bg-white py-10 md:py-14"
+        className="page-section-spacing scroll-mt-14 bg-white"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-2 md:gap-10 md:px-8">
           <SchoolDayVisual />
@@ -384,7 +384,7 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-communication"
-        className="scroll-mt-14 bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
+        className="page-section-spacing scroll-mt-14 bg-[#FBF8F1] home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
@@ -398,8 +398,8 @@ export default function ParentsPageContent() {
               Get updates and contact your school.
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Read school notices, get reminders, and share a concern when you
-              need to.
+              Read school notices, receive reminders, and check important
+              school dates.
             </p>
           </div>
           <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
@@ -427,7 +427,7 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-benefits"
-        className="scroll-mt-14 bg-white py-10 md:py-14"
+        className="page-section-spacing scroll-mt-14 bg-white"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
@@ -470,7 +470,7 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-cta"
-        className="relative isolate scroll-mt-14 overflow-hidden bg-[#222222] py-10 text-white md:py-14"
+        className="page-section-spacing relative isolate scroll-mt-14 overflow-hidden bg-[#222222] text-white"
       >
         <div
           aria-hidden="true"

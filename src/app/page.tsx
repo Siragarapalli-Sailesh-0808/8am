@@ -16,7 +16,7 @@ export default function Home() {
       <HeroSection />
       <IntroductionSection />
       <ExperienceSection />
-      <FeatureGroupsSection />
+      <FeatureGroupsSection desktopColumns={5} squareCards />
       <Why8amSection />
       <VisionSection />
       <GetStartedSection />

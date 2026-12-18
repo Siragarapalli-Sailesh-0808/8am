@@ -19,7 +19,7 @@ type IllustrationVariant =
   | "parent-app";
 
 const labels: Record<IllustrationVariant, string> = {
-  about: "School administrator using a school transportation management system",
+  about: "School administrator working with the 8am school platform",
   campus: "Illustration of a modern school campus and bus",
   "demo-booking": "Illustration of booking a personalized 8am school demo",
   "school-dashboard": "Illustration of a school administration dashboard",

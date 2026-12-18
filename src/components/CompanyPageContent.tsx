@@ -12,16 +12,9 @@ import {
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
-
-const principles = [
-  "Simplicity",
-  "Accessibility",
-  "Innovation",
-  "Useful technology",
-];
+import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 const values: { title: string; description: string; Icon: LucideIcon }[] = [
   {
@@ -74,48 +67,6 @@ const approach = [
   },
 ];
 
-function MissionIllustration() {
-  const frameShape = {
-    clipPath:
-      "polygon(0 50%, 34% 0, 100% 0, 64% 50%, 100% 100%, 34% 100%)",
-  };
-
-  return (
-    <div className="relative mx-auto aspect-[1.1/1] w-full max-w-[34rem]">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[#F3C844]"
-        style={frameShape}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-[14px] bg-white"
-        style={frameShape}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-[26px] bg-[#F3C844]"
-        style={frameShape}
-      />
-      <figure
-        className="absolute left-[3%] top-[20%] h-[60%] w-[68%] overflow-hidden"
-        style={{
-          clipPath:
-            "polygon(0 50%, 25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%)",
-        }}
-      >
-        <Image
-          src="/media/institutional-campus.webp"
-          alt="A school campus and its buses"
-          fill
-          sizes="(max-width: 1024px) 90vw, 40vw"
-          className="object-cover object-center"
-        />
-      </figure>
-    </div>
-  );
-}
-
 export default function CompanyPageContent() {
   return (
     <>
@@ -132,7 +83,7 @@ export default function CompanyPageContent() {
               Technology for better school experiences.
             </h1>
             <p className="mb-7 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              8am brings useful digital tools to schools, families, and
+              8am connects {FEATURE_MODULES_LIST} for schools, families, and
               education teams.
             </p>
             <Link
@@ -161,7 +112,7 @@ export default function CompanyPageContent() {
 
       <section
         id="our-story"
-        className="scroll-mt-16 bg-white py-12 md:py-16"
+        className="page-section-spacing scroll-mt-16 bg-white"
       >
         <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.78fr_1.22fr] md:gap-12 md:px-8">
           <div>
@@ -175,11 +126,13 @@ export default function CompanyPageContent() {
           </div>
           <div className="space-y-5 text-sm leading-[1.9] text-[#57534E] sm:text-base">
             <p>
-              Schools need clear, connected tools for their everyday work.
+              Schools need clear tools for administration, finance, people,
+              transport, communication, learning, and assessment.
             </p>
             <p>
-              8am brings useful technology and education together, with tools
-              designed around the people who use them.
+              8am brings those capabilities together through ERP, Finance, HR,
+              Transport, Communication, CRM, LMS, Grade Book, AI Paper
+              Correction, and Custom Forms.
             </p>
             <div className="mt-8 border-l-2 border-[#E0B100] bg-[#FBF8F1] px-5 py-4 text-[#222222] sm:px-7">
               <p className="font-serif text-xl leading-snug sm:text-2xl">
@@ -195,104 +148,62 @@ export default function CompanyPageContent() {
       </section>
 
       <section
-        id="our-mission"
-        className="relative isolate overflow-hidden bg-[#222222] py-12 text-white md:py-16"
+        id="our-mission-vision"
+        className="page-section-spacing overflow-hidden bg-[#F3F0E8] home-warm-background"
       >
-        <div
-          aria-hidden="true"
-          className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-10 sm:h-72 sm:w-72"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
-        />
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-6 px-5 lg:grid-cols-2 lg:gap-12 lg:px-8">
-          <MissionIllustration />
-          <div className="max-w-xl">
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
-              OUR MISSION
-            </p>
-            <h2 className="max-w-xl font-serif text-3xl font-bold leading-tight sm:text-4xl">
-              Make school technology easier to use.
-            </h2>
-            <p className="mt-5 text-sm leading-relaxed text-white/80 sm:text-base">
-              We build practical tools that help schools, families, and
-              education teams work together.
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
-              Our goal is to make useful technology simple to access and use
-              every day.
-            </p>
-            <div className="mt-8">
-              <p className="mb-4 text-[10px] font-semibold tracking-[0.18em] text-white/55">
-                KEY PRINCIPLES
-              </p>
-              <ul className="flex flex-wrap gap-2.5">
-                {principles.map((principle) => (
-                  <li
-                    key={principle}
-                    className="rounded-full border border-white/20 px-4 py-2 text-xs text-white/90 transition-colors hover:border-[#F3C844] hover:bg-white/10 sm:text-sm"
-                  >
-                    {principle}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="our-vision"
-        className="overflow-hidden bg-[#F3F0E8] py-12 md:py-16 home-warm-background"
-      >
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-12 md:px-8">
-          <div>
+        <div className="mx-auto max-w-4xl px-5 md:px-8">
+          <div className="mx-auto mb-5 max-w-2xl text-center md:mb-6">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              OUR VISION
+              OUR MISSION &amp; VISION
             </p>
-            <h2 className="mb-5 max-w-lg font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-              A more connected future for schools.
+            <h2 className="font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
+              A clear purpose for better school experiences.
             </h2>
-            <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              We want every school to use technology with confidence and keep
-              its community connected.
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Good digital tools can improve school experiences and support
-              growth.
-            </p>
           </div>
-          <div className="relative grid gap-3 sm:grid-cols-3">
-            <div
-              aria-hidden="true"
-              className="absolute left-[16%] right-[16%] top-8 hidden h-px bg-[#D9BF6E] sm:block"
-            />
-            {[
-              { title: "Confident", text: "Use technology with ease", Icon: Compass },
-              { title: "Connected", text: "Bring people together", Icon: UsersRound },
-              { title: "Growing", text: "Keep improving", Icon: Sprout },
-            ].map(({ title, text, Icon }) => (
-              <div
-                key={title}
-                className="group relative rounded-2xl border border-[#E8D99F] bg-white/75 p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg sm:px-4 sm:py-5 sm:text-center"
-              >
-                <span className="relative mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000] transition-colors group-hover:bg-[#E0B100] group-hover:text-[#222222] sm:mx-auto">
-                  <Icon aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <h3 className="mb-1 text-base font-semibold text-[#222222]">
-                  {title}
-                </h3>
-                <p className="text-xs text-[#746A55]">{text}</p>
-              </div>
-            ))}
+          <div className="grid gap-3 md:grid-cols-2 md:gap-4">
+            <article
+              id="our-mission"
+              className="group rounded-xl border border-[#E8D99F] bg-white/75 p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg sm:p-5"
+            >
+              <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000] transition-colors group-hover:bg-[#E0B100] group-hover:text-[#222222]">
+                <Target aria-hidden="true" className="h-4 w-4" />
+              </span>
+              <p className="mb-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+                OUR MISSION
+              </p>
+              <h3 className="mb-2 font-serif text-xl font-bold leading-tight text-[#222222]">
+                Make school technology easier to use.
+              </h3>
+              <p className="text-sm leading-relaxed text-[#57534E]">
+                We build simple tools that help schools and families work
+                better together.
+              </p>
+            </article>
+            <article
+              id="our-vision"
+              className="group rounded-xl border border-[#E8D99F] bg-white/75 p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg sm:p-5"
+            >
+              <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000] transition-colors group-hover:bg-[#E0B100] group-hover:text-[#222222]">
+                <Compass aria-hidden="true" className="h-4 w-4" />
+              </span>
+              <p className="mb-1.5 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+                OUR VISION
+              </p>
+              <h3 className="mb-2 font-serif text-xl font-bold leading-tight text-[#222222]">
+                A more connected future for schools.
+              </h3>
+              <p className="text-sm leading-relaxed text-[#57534E]">
+                We want connected tools to make learning and everyday school
+                work easier.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
       <section
         id="core-values"
-        className="bg-white py-12 md:py-16"
+        className="page-section-spacing bg-white"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
@@ -333,7 +244,7 @@ export default function CompanyPageContent() {
 
       <section
         id="our-approach"
-        className="overflow-hidden bg-[#F3F0E8] py-12 md:py-16 home-warm-background"
+        className="page-section-spacing overflow-hidden bg-[#F3F0E8] home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
@@ -371,7 +282,7 @@ export default function CompanyPageContent() {
 
       <section
         id="about-cta"
-        className="relative isolate overflow-hidden bg-[#222222] py-12 text-white md:py-16"
+        className="page-section-spacing relative isolate overflow-hidden bg-[#222222] text-white"
       >
         <div
           aria-hidden="true"
@@ -389,7 +300,7 @@ export default function CompanyPageContent() {
             Let&apos;s make school work more connected.
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            See how 8am helps schools and families stay connected.
+            Explore how {FEATURE_MODULES_LIST} support schools and families.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Link

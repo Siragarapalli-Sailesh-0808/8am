@@ -10,13 +10,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import ContactEnquiryForm from "@/components/ContactEnquiryForm";
+import { FEATURE_MODULES_LIST } from "@/lib/features";
 import { EMAIL, PHONE_DISPLAY, PHONE_NUMBER } from "@/lib/site";
 
 const faqs = [
   {
     question: "What is 8am?",
     answer:
-      "8am is a digital school management platform designed to support educational institutions and their communities.",
+      `8am connects ${FEATURE_MODULES_LIST} for schools and their communities.`,
   },
   {
     question: "Who can use 8am?",
@@ -76,8 +77,8 @@ export default function ContactPageContent() {
               We&apos;d Love to Hear From You.
             </h1>
             <p className="mb-7 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Have questions about 8am or want to explore how it can support
-              your institution? Our team is here to help you.
+              Have questions about {FEATURE_MODULES_LIST}? Our team can help
+              you find the right information or arrange a focused walkthrough.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
@@ -146,25 +147,25 @@ export default function ContactPageContent() {
 
       <section
         id="contact-intro"
-        className="scroll-mt-16 bg-white py-10 md:py-14"
+        className="page-section-spacing scroll-mt-16 bg-white"
       >
         <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             LET&apos;S CONNECT
           </p>
           <h2 className="mx-auto mb-4 max-w-3xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-            Every Great Connection Starts with a Conversation.
+            Let&apos;s Talk About the Modules Your School Needs.
           </h2>
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-            Whether you have a question, need more information, or want to
-            discuss your requirements, we&apos;re happy to connect with you.
+            Ask us about any 8am module, from ERP and Finance to Transport,
+            LMS, and assessment. We&apos;ll help you find the right information.
           </p>
         </div>
       </section>
 
       <section
         id="contact-info"
-        className="scroll-mt-16 bg-[#F3F0E8] py-10 md:py-14 home-warm-background"
+        className="page-section-spacing scroll-mt-16 bg-[#F3F0E8] home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
@@ -213,7 +214,7 @@ export default function ContactPageContent() {
 
       <section
         id="contact-form"
-        className="scroll-mt-16 bg-white py-6 md:py-10"
+        className="page-section-spacing scroll-mt-16 bg-white"
       >
         <div className="mx-auto grid max-w-6xl gap-3 px-5 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10 md:px-8">
           <div>
@@ -248,7 +249,7 @@ export default function ContactPageContent() {
 
       <section
         id="contact-faq"
-        className="scroll-mt-16 bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
+        className="page-section-spacing scroll-mt-16 bg-[#FBF8F1] home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mb-9 max-w-2xl">
@@ -279,7 +280,7 @@ export default function ContactPageContent() {
 
       <section
         id="contact-cta"
-        className="relative isolate overflow-hidden bg-[#222222] py-10 text-white md:py-14"
+        className="page-section-spacing relative isolate overflow-hidden bg-[#222222] text-white"
       >
         <div
           aria-hidden="true"
@@ -294,11 +295,11 @@ export default function ContactPageContent() {
             HERE WHEN YOU&apos;RE READY
           </p>
           <h2 className="mb-4 font-serif text-3xl font-bold leading-tight sm:text-4xl">
-            Have Something in Mind? Let&apos;s Talk.
+            Need Help Choosing the Right Modules?
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            We&apos;re ready to understand your requirements and help you
-            explore the right digital experience with 8am.
+            Tell us about your school, and we&apos;ll help you explore the
+            relevant 8am features.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Link

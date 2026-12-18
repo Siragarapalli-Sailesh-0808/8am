@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import DemoRequestForm from "@/components/DemoRequestForm";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
+import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 const demoBenefits: {
   title: string;
@@ -25,7 +26,7 @@ const demoBenefits: {
   },
   {
     title: "Understand the Capabilities",
-    description: "Learn how different modules work together for your school.",
+    description: `See how ${FEATURE_MODULES_LIST} work together for your school.`,
     Icon: ClipboardCheck,
   },
   {
@@ -77,7 +78,7 @@ const demoFaqs = [
   {
     question: "Can multiple representatives from our school attend?",
     answer:
-      "Yes. School management and relevant team members can participate.",
+      "Yes. School leaders, administrators, teachers, and other relevant team members can participate.",
   },
   {
     question: "What happens after the demonstration?",
@@ -102,8 +103,8 @@ export default function DemoPageContent() {
               See How 8am Works for Your School.
             </h1>
             <p className="mb-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Get a closer look at the 8am platform and discover how it can fit
-              your institution&apos;s requirements.
+              Get a personalized walkthrough of {FEATURE_MODULES_LIST}, focused
+              on your institution&apos;s priorities.
             </p>
             <p className="mb-7 text-xs font-medium tracking-wide text-[#746A55] sm:text-sm">
               A personalized demonstration to help you explore the platform.
@@ -134,7 +135,7 @@ export default function DemoPageContent() {
 
       <section
         id="demo-intro"
-        className="scroll-mt-16 bg-white py-10 md:py-14"
+        className="page-section-spacing scroll-mt-16 bg-white"
       >
         <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.8fr_1.2fr] md:items-start md:gap-12 md:px-8">
           <div>
@@ -147,10 +148,9 @@ export default function DemoPageContent() {
           </div>
           <div className="border-l-2 border-[#E0B100] pl-5 text-sm leading-[1.9] text-[#57534E] sm:pl-7 sm:text-base">
             <p>
-              Every institution has different requirements. Request a
-              personalized demonstration to understand the platform, explore
-              its capabilities, and discuss your school&apos;s needs with our
-              team.
+              Every institution has different priorities. We&apos;ll focus your
+              walkthrough on the 8am modules most relevant to your school and
+              show how they work together.
             </p>
           </div>
         </div>
@@ -158,7 +158,7 @@ export default function DemoPageContent() {
 
       <section
         id="demo-benefits"
-        className="scroll-mt-16 bg-[#222222] py-10 text-white md:py-14"
+        className="page-section-spacing scroll-mt-16 bg-[#222222] text-white"
       >
         <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10 md:px-8">
           <div className="max-w-2xl">
@@ -204,7 +204,7 @@ export default function DemoPageContent() {
 
       <section
         id="demo-form"
-        className="scroll-mt-16 bg-[#FBF8F1] py-7 md:py-9 home-warm-background"
+        className="page-section-spacing scroll-mt-16 bg-[#FBF8F1] home-warm-background"
       >
         <div className="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-[0.72fr_1.28fr] md:items-center md:gap-12 md:px-8">
           <div>
@@ -236,7 +236,7 @@ export default function DemoPageContent() {
 
       <section
         id="demo-next"
-        className="scroll-mt-16 bg-white py-10 md:py-14"
+        className="page-section-spacing scroll-mt-16 bg-white"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
@@ -271,7 +271,7 @@ export default function DemoPageContent() {
 
       <section
         id="demo-faq"
-        className="scroll-mt-16 bg-[#F3F0E8] py-10 md:py-14 home-warm-background"
+        className="page-section-spacing scroll-mt-16 bg-[#F3F0E8] home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mb-9 max-w-2xl">
@@ -302,7 +302,7 @@ export default function DemoPageContent() {
 
       <section
         id="demo-cta"
-        className="relative isolate overflow-hidden bg-[#222222] py-10 text-white md:py-14"
+        className="page-section-spacing relative isolate overflow-hidden bg-[#222222] text-white"
       >
         <div
           aria-hidden="true"
@@ -320,8 +320,8 @@ export default function DemoPageContent() {
             Your School&apos;s Next Step Starts Here.
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Let&apos;s explore how 8am can become part of your institution&apos;s
-            digital journey.
+            Let&apos;s explore how {FEATURE_MODULES_LIST} fit your
+            institution&apos;s needs.
           </p>
           <Link
             href="#demo-form"

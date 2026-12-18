@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 export default function HeroSection() {
   return (
@@ -51,8 +52,7 @@ export default function HeroSection() {
             </span>
           </h1>
           <p className="mb-6 max-w-2xl text-xs leading-relaxed text-[#57534E] sm:text-sm md:text-base">
-            Connect administration, finance, staff, transport, communication,
-            learning, and assessment without switching tools.
+            {FEATURE_MODULES_LIST} in one connected platform for your school.
           </p>
           <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
             <Link

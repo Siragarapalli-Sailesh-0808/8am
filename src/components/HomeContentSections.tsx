@@ -7,6 +7,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
+import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 const INTRODUCTION_HIGHLIGHTS = [
   {
@@ -30,17 +31,17 @@ const EXPERIENCE_HIGHLIGHTS = [
   {
     title: "Keep Information Organized",
     description:
-      "Find student, staff, payment, and transport information in one place.",
+      "Keep ERP, Finance, HR, and Transport information together.",
   },
   {
     title: "Finish Daily Tasks Faster",
     description:
-      "Handle routine work with clear steps and fewer manual follow-ups.",
+      "Use Communication, CRM, and Custom Forms to keep work moving.",
   },
   {
     title: "Stay Connected",
     description:
-      "Keep staff and parents updated with the information they need.",
+      "Connect LMS, Grade Book, and AI Paper Correction with school updates.",
   },
 ];
 
@@ -48,22 +49,22 @@ const WHY_8AM_HIGHLIGHTS = [
   {
     title: "Built for School Work",
     description:
-      "Created around the tasks schools handle every day.",
+      "ERP, Finance, and HR support everyday school administration.",
   },
   {
     title: "Simple to Understand",
     description:
-      "Clear screens help staff complete work without extra training.",
+      "Focused workspaces organize Transport, Communication, CRM, and forms.",
   },
   {
     title: "Ready to Grow",
     description:
-      "Add more school functions as your needs grow.",
+      "Connect LMS and Grade Book as teaching and assessment needs grow.",
   },
   {
     title: "Always Improving",
     description:
-      "New improvements keep the platform useful and current.",
+      "AI Paper Correction adds assistance to assessment workflows.",
   },
 ];
 
@@ -71,7 +72,7 @@ export default function IntroductionSection() {
   return (
     <section
       id="what-is-8am"
-      className="scroll-mt-14 bg-white pt-12 pb-6 md:pt-20 md:pb-10"
+      className="page-section-spacing scroll-mt-14 bg-white"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="mx-auto max-w-3xl text-center">
@@ -85,8 +86,7 @@ export default function IntroductionSection() {
             One place for every school task.
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-            8am brings ERP, finance, HR, transport, communication, CRM, LMS,
-            grade book, AI paper correction, and custom forms together.
+            8am brings {FEATURE_MODULES_LIST} together in one school platform.
           </p>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
             Your team gets one clear system. Parents get timely information.
@@ -128,7 +128,7 @@ export function Why8amSection() {
   return (
     <section
       id="why-8am"
-      className="relative isolate scroll-mt-14 overflow-hidden bg-[#F3F0E8] py-10 md:py-14"
+      className="page-section-spacing relative isolate scroll-mt-14 overflow-hidden bg-[#F3F0E8]"
     >
       <div
         aria-hidden="true"
@@ -187,7 +187,7 @@ export function ExperienceSection() {
   return (
     <section
       id="8am-experience"
-      className="relative isolate scroll-mt-14 overflow-hidden bg-[#FBF8F1] py-10 text-[#222222] md:py-14"
+      className="page-section-spacing relative isolate scroll-mt-14 overflow-hidden bg-[#FBF8F1] text-[#222222]"
     >
       <div
         aria-hidden="true"
@@ -277,7 +277,7 @@ export function VisionSection() {
   return (
     <section
       id="our-vision"
-      className="relative isolate scroll-mt-14 overflow-hidden bg-white py-10 md:py-14"
+      className="page-section-spacing relative isolate scroll-mt-14 overflow-hidden bg-white"
     >
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-6 px-5 lg:grid-cols-2 lg:gap-12 lg:px-8">
         <div className="relative mx-auto aspect-[1.1/1] w-full max-w-[34rem]">
@@ -324,7 +324,8 @@ export function VisionSection() {
             A simpler school experience.
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-            We want school technology to feel clear, useful, and easy to use.
+            From ERP and Finance to Transport, LMS, and assessment, 8am brings
+            useful tools into one connected school experience.
           </p>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
             8am connects your school team, students, parents, and daily work.
@@ -347,7 +348,7 @@ export function GetStartedSection() {
   return (
     <section
       id="get-started"
-      className="relative isolate scroll-mt-14 overflow-hidden bg-[#222222] py-10 text-white md:py-14"
+      className="page-section-spacing relative isolate scroll-mt-14 overflow-hidden bg-[#222222] text-white"
     >
       <div
         aria-hidden="true"
@@ -369,7 +370,7 @@ export function GetStartedSection() {
             Ready to simplify your school?
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-            See how 8am can bring your school&apos;s daily work into one place.
+            Explore how {FEATURE_MODULES_LIST} work together for your school.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link

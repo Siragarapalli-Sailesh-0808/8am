@@ -62,6 +62,10 @@ body {
   -ms-overflow-style: none;
 }
 
+.page-section-spacing {
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+}
+
 .home-warm-background {
   background-image:
     radial-gradient(circle 7rem at calc(100% - 2rem) 2rem, rgba(243, 200, 68, 0.1) 99%, transparent 100%),

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 export const metadata: Metadata = {
   title: "About 8am | Our Story, Mission & Vision",
   description:
-    "Learn how 8am helps schools and families stay connected with simple digital tools for everyday school work.",
+    `Learn how 8am connects ${FEATURE_MODULES_LIST} for schools and families.`,
   alternates: { canonical: "/company" },
 };
 

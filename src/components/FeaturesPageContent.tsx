@@ -5,7 +5,7 @@ import FeatureGroupsSection from "@/components/FeatureGroupsSection";
 export default function FeaturesPageContent() {
   return (
     <>
-      <section className="relative overflow-hidden bg-[#FBF8F1] py-16 home-warm-background md:py-24">
+      <section className="page-section-spacing relative overflow-hidden bg-[#FBF8F1] home-warm-background">
         <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
           <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             THE 8AM SCHOOL PLATFORM
@@ -14,8 +14,8 @@ export default function FeaturesPageContent() {
             School work, organized in one place.
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-            Explore the modules that bring school administration, finance,
-            people, learning, communication, and assessment into one connected
+            Explore ERP, finance, HR, transport, communication, CRM, LMS, grade
+            book, AI paper correction, and custom forms in one connected
             platform.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
@@ -47,12 +47,16 @@ export default function FeaturesPageContent() {
           "Choose a module to explore its capabilities in detail.",
           "Each module brings related tasks and information into a focused workspace.",
         ]}
-        tags={["School operations", "Teaching and learning", "Connected families"]}
+        tags={[
+          "ERP, Finance, and HR",
+          "Transport, Communication, and CRM",
+          "LMS, Grade Book, AI Paper Correction, and Custom Forms",
+        ]}
       />
 
       <section
         id="features-cta"
-        className="relative isolate overflow-hidden bg-[#222222] py-14 text-white md:py-20"
+        className="page-section-spacing relative isolate overflow-hidden bg-[#222222] text-white"
       >
         <div
           aria-hidden="true"
@@ -66,8 +70,9 @@ export default function FeaturesPageContent() {
             See how 8am can support your school.
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Get a closer look at the modules that keep school work connected
-            and organized.
+            See how ERP, Finance, HR, Transport, Communication, CRM, LMS, Grade
+            Book, AI Paper Correction, and Custom Forms work together for your
+            school.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
