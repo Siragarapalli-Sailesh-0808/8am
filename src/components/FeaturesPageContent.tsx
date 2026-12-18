@@ -6,7 +6,7 @@ import WalkthroughCtaSection from "@/components/WalkthroughCtaSection";
 export default function FeaturesPageContent() {
   return (
     <>
-      <section className="page-section-spacing relative overflow-hidden bg-[#FBF8F1] home-warm-background">
+      <section className="relative flex min-h-[33rem] items-center overflow-hidden bg-[#FBF8F1] py-10 home-warm-background sm:min-h-[35rem] md:py-12">
         <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
           <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             THE 8AM SCHOOL PLATFORM

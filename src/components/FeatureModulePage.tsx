@@ -132,7 +132,7 @@ export default function FeatureModulePage({
           aria-hidden="true"
           className="absolute -left-24 top-10 h-56 w-56 rounded-full bg-[#F3C844]/15 blur-2xl sm:h-72 sm:w-72"
         />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 md:grid-cols-[1.08fr_0.92fr] md:gap-10 md:px-8 md:py-12">
+        <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-8 px-5 py-10 sm:min-h-[35rem] md:grid-cols-[1.08fr_0.92fr] md:gap-10 md:px-8 md:py-12">
           <div className="relative z-10">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E8DEC0] bg-white/80 px-3 py-1.5">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">

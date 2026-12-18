@@ -120,7 +120,7 @@ export default function ParentAppScene() {
           x="250"
           y="108"
           fill="#222222"
-          fontSize="13.5"
+          fontSize="12.5"
           fontWeight="700"
         >
           Your school updates
@@ -129,23 +129,23 @@ export default function ParentAppScene() {
         {/* Attendance card */}
         <rect x="248" y="124" width="144" height="76" rx="13" fill="#F3C844" />
         <text
-          x="260"
+          x="258"
           y="146"
           fill="#222222"
-          fontSize="11"
+          fontSize="9.5"
           fontWeight="700"
         >
           Today&apos;s attendance
         </text>
         <CircleCheck
-          x={366}
+          x={369}
           y={135}
-          width={16}
-          height={16}
+          width={14}
+          height={14}
           className="text-[#222222]"
           aria-hidden="true"
         />
-        <text x="260" y="178" fill="#3F3A31" fontSize="10" fontWeight="600">
+        <text x="258" y="178" fill="#3F3A31" fontSize="9" fontWeight="600">
           Present · Checked in 8:12
         </text>
 
@@ -161,10 +161,10 @@ export default function ParentAppScene() {
           strokeWidth="1.2"
         />
         <text
-          x="260"
+          x="258"
           y="232"
           fill="#222222"
-          fontSize="11"
+          fontSize="9.5"
           fontWeight="700"
         >
           Latest announcement

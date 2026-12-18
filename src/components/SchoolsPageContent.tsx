@@ -38,7 +38,7 @@ export default function SchoolsPageContent() {
         id="school-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 py-10 md:grid-cols-2 md:px-8 md:py-12">
+        <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-6 px-5 py-10 sm:min-h-[35rem] md:grid-cols-2 md:px-8 md:py-12">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               FOR SCHOOLS
@@ -84,7 +84,7 @@ export default function SchoolsPageContent() {
 
       <section
         id="school-roles"
-        className="page-section-spacing scroll-mt-14 bg-[#FBF8F1] home-warm-background"
+        className="page-section-spacing scroll-mt-14 bg-white"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
@@ -113,12 +113,12 @@ export default function SchoolsPageContent() {
                 key={role.title}
                 className="relative flex flex-col items-center text-center"
               >
-                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#E8E2D3] bg-white text-[#927000]">
+                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#E8E2D3] bg-[#FBF8F1] text-[#927000]">
                   <Icon aria-hidden="true" className="h-5 w-5" />
                 </span>
                 <span
                   aria-hidden="true"
-                  className="relative z-10 mt-3 hidden h-3 w-3 rounded-full border-2 border-[#FBF8F1] bg-[#F3C844] lg:block"
+                  className="relative z-10 mt-3 hidden h-3 w-3 rounded-full border-2 border-white bg-[#F3C844] lg:block"
                 />
                 <div className="mt-4">
                   <h4 className="mb-2 font-serif text-base font-bold leading-snug text-[#222222]">

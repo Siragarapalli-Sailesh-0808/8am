@@ -102,7 +102,7 @@ export default function CompanyPageContent() {
           aria-hidden="true"
           className="absolute -right-20 bottom-10 h-56 w-56 rounded-full bg-[#F3C844]/15 blur-2xl sm:h-72 sm:w-72"
         />
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-center px-5 py-10 md:px-8 md:py-12">
+        <div className="relative mx-auto flex min-h-[33rem] max-w-6xl flex-col items-center justify-center px-5 py-10 sm:min-h-[35rem] md:px-8 md:py-12">
           <div className="mx-auto max-w-3xl text-center">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               ABOUT 8AM
