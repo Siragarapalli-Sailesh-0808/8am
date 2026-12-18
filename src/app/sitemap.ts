@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { FEATURE_MODULES } from "@/lib/features";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/demo",
     "/privacy",
     "/terms",
+    ...FEATURE_MODULES.map(({ id }) => `/features/${id}`),
   ];
   return routes.map((r) => ({
     url: `${SITE_URL}${r}`,

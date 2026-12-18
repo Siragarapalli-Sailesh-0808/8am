@@ -8,29 +8,7 @@ import {
 import Link from "next/link";
 import FeatureGroupsSection from "@/components/FeatureGroupsSection";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
-
-const SCHOOL_FEATURES = [
-  {
-    title: "School Setup",
-    description: "Manage schools, branches, teams, and access.",
-  },
-  {
-    title: "Student Records",
-    description: "Keep admissions and student records together.",
-  },
-  {
-    title: "Parent Updates",
-    description: "Share school news and bus updates with parents.",
-  },
-  {
-    title: "Fees & Transport",
-    description: "Manage payments, buses, and routes.",
-  },
-  {
-    title: "AI-Powered Calling",
-    description: "Call parents about absences, reminders, and complaints.",
-  },
-];
+import { FEATURE_MODULES } from "@/lib/features";
 
 const SCHOOL_ROLES = [
   {
@@ -74,8 +52,8 @@ export default function SchoolsPageContent() {
               A simpler way to manage your school.
             </h1>
             <p className="mb-6 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Manage students, staff, fees, transport, and parent updates in
-              one place.
+              Connect school administration, finance, staff, learning, and
+              family communication through one organized platform.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
@@ -109,21 +87,14 @@ export default function SchoolsPageContent() {
       <FeatureGroupsSection
         sectionId="understanding-schools"
         eyebrow="SCHOOL MANAGEMENT"
-        heading="Your key school tasks, all in one place."
+        heading="Ten connected modules for your school."
         descriptions={[
-          "Manage the people, information, and daily work of your school.",
-          "School setup, student records, parent updates, fees, transport, and AI calls work together in one platform.",
+          "Manage school information and everyday work through focused modules.",
+          "Explore ERP, finance, HR, transport, communication, CRM, LMS, grade book, AI paper correction, and custom forms.",
         ]}
-        items={SCHOOL_FEATURES.map((feature, index) => ({
-          id: `school-feature-${index + 1}`,
-          ...feature,
-        }))}
-        anchorGroups={[]}
-        centerTitle="5 FEATURES"
-        centerSubtitle="FOR SCHOOLS"
-        tags={["Simple", "Connected", "AI-powered"]}
-        diagramOnLeft
-        linkGroups={false}
+        items={FEATURE_MODULES}
+        tags={["Simple", "Connected", "AI-assisted"]}
+        linkModules={false}
       />
 
       <section
@@ -202,8 +173,8 @@ export default function SchoolsPageContent() {
               See how 8am can help your school.
             </h2>
             <p className="mb-6 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-              Book a demo to explore student records, parent updates, fees, and
-              transport tools.
+              Book a demo to explore the ERP, finance, HR, transport, learning,
+              communication, and assessment tools.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link

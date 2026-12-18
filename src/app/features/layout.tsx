@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "Explore 8AM school administration, academics, transportation, communication, fee management, and AI-powered automation.",
+    "Explore 8am ERP, finance, HR, transport, communication, admissions CRM, LMS, grade book, AI paper correction, and custom forms.",
   alternates: { canonical: "/features" },
 };
 

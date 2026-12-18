@@ -85,8 +85,8 @@ export default function IntroductionSection() {
             One place for every school task.
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-            8am brings school administration, people, communication,
-            transport, learning, fees, and reports together.
+            8am brings ERP, finance, HR, transport, communication, CRM, LMS,
+            grade book, AI paper correction, and custom forms together.
           </p>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
             Your team gets one clear system. Parents get timely information.

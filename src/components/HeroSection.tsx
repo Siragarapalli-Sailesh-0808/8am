@@ -51,8 +51,8 @@ export default function HeroSection() {
             </span>
           </h1>
           <p className="mb-6 max-w-2xl text-xs leading-relaxed text-[#57534E] sm:text-sm md:text-base">
-            Manage students, staff, fees, transport, communication, and daily
-            tasks without switching tools.
+            Connect administration, finance, staff, transport, communication,
+            learning, and assessment without switching tools.
           </p>
           <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
             <Link

@@ -19,7 +19,7 @@ const josefinSans = Josefin_Sans({
 });
 
 const description =
-  "8AM is the all-in-one operating system for Indian schools: centralized multi-branch administration, smart fees & auto-debits, LMS, AI voice calling for absentees & complaints, RFID attendance, and real-time GPS bus tracking.";
+  "8am connects school ERP, finance, HR, transport, communication, admissions CRM, LMS, grade book, AI paper correction, and custom forms in one school platform.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

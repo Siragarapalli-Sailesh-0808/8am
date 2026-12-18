@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { EMAIL, PHONE_DISPLAY, PHONE_NUMBER, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
-import { FEATURE_GROUPS } from "@/lib/features";
+import { FEATURE_MODULES } from "@/lib/features";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -16,7 +16,11 @@ const navLinks = [
   { name: "About Us", href: "/company" },
 ];
 const contactLink = { name: "Contact Us", href: "/contact" };
-const featureMenuItems = FEATURE_GROUPS;
+const featureMenuItems = FEATURE_MODULES;
+const featureMenuColumns = [
+  featureMenuItems.slice(0, 5),
+  featureMenuItems.slice(5),
+];
 
 export default function StickyHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -135,36 +139,39 @@ export default function StickyHeader() {
                         <m.div
                           id="features-mega-menu"
                           role="region"
-                          aria-label="Feature groups menu"
+                          aria-label="Feature modules menu"
                           data-features-menu-panel=""
                           initial={{ opacity: 0, y: -8 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -8 }}
                           transition={{ duration: 0.18 }}
-                          className="absolute left-1/2 top-full z-[110] w-[calc(100vw-2rem)] max-w-[16rem] max-h-[calc(100vh-5rem)] -translate-x-1/2 overflow-y-auto rounded-xl border border-[#E8E2D3] bg-white shadow-[0_16px_40px_rgba(34,34,34,0.14)] overscroll-contain"
+                          className="absolute left-1/2 top-full z-[110] w-[calc(100vw-2rem)] max-w-[22rem] max-h-[calc(100vh-5rem)] -translate-x-1/2 overflow-y-auto rounded-xl border border-[#E8E2D3] bg-white shadow-[0_16px_40px_rgba(34,34,34,0.14)] overscroll-contain"
                         >
-                          <div className="grid grid-cols-1 gap-0 p-0.5">
-                            {featureMenuItems.map((feature) => (
-                              <Link
-                                key={feature.id}
-                                href={`/features/${feature.id}`}
-                                onClick={() => setIsFeaturesMenuOpen(false)}
-                                className="group flex min-w-0 items-center justify-between gap-1.5 rounded-md px-2 py-0.5 transition-colors hover:bg-[#FBF8F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#927000]"
+                          <div className="grid grid-cols-2 gap-0 p-0.5">
+                            {featureMenuColumns.map((column) => (
+                              <div
+                                key={column[0].id}
+                                className="flex min-w-0 flex-col"
                               >
-                                <span className="min-w-0">
-                                  <span className="block text-[10px] font-semibold leading-snug text-[#222222] group-hover:text-[#927000]">
-                                    {feature.title}
-                                  </span>
-                                  <span className="mt-0.5 block text-[9px] leading-snug text-[#746A55]">
-                                    {feature.features.length} related
-                                    capabilities
-                                  </span>
-                                </span>
-                                <ArrowUpRight
-                                  aria-hidden="true"
-                                  className="h-3 w-3 shrink-0 text-[#927000] opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                />
-                              </Link>
+                                {column.map((feature) => (
+                                  <Link
+                                    key={feature.id}
+                                    href={`/features/${feature.id}`}
+                                    onClick={() =>
+                                      setIsFeaturesMenuOpen(false)
+                                    }
+                                    className="group flex min-w-0 items-center justify-between gap-1 rounded-md px-1.5 py-1 transition-colors hover:bg-[#FBF8F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#927000]"
+                                  >
+                                    <span className="min-w-0 text-[10px] font-semibold leading-snug text-[#222222] group-hover:text-[#927000]">
+                                      {feature.title}
+                                    </span>
+                                    <ArrowUpRight
+                                      aria-hidden="true"
+                                      className="h-3 w-3 shrink-0 text-[#927000] opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                                    />
+                                  </Link>
+                                ))}
+                              </div>
                             ))}
                           </div>
                         </m.div>
