@@ -2,70 +2,231 @@ import { Bell, Bus, CircleCheck } from "lucide-react";
 
 export default function ParentAppScene() {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#F5F1E8]">
-      <div className="absolute -left-10 -top-16 h-48 w-48 rounded-full bg-[#F3C844]/30 blur-2xl" />
-      <div className="absolute bottom-0 h-1/3 w-full bg-[#EAE0C7]" />
-      <div className="absolute left-[8%] top-[14%] z-0 hidden w-[34%] rounded-2xl border border-white bg-white/80 p-4 text-left shadow-lg transition-[transform,box-shadow] duration-300 hover:z-30 hover:scale-[1.03] hover:shadow-2xl sm:block">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F3C844]/35 text-[#927000]">
-          <Bell aria-hidden="true" className="h-4 w-4" />
-        </span>
-        <span className="mt-3 block text-[10px] font-semibold text-[#222222]">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 640 420"
+      className="absolute inset-0 h-full w-full select-none"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <defs>
+        <filter
+          id="parent-card-shadow"
+          x="-12%"
+          y="-12%"
+          width="124%"
+          height="128%"
+        >
+          <feDropShadow
+            dx="0"
+            dy="8"
+            stdDeviation="10"
+            floodColor="#222222"
+            floodOpacity="0.1"
+          />
+        </filter>
+        <filter
+          id="parent-phone-shadow"
+          x="-15%"
+          y="-10%"
+          width="130%"
+          height="124%"
+        >
+          <feDropShadow
+            dx="0"
+            dy="14"
+            stdDeviation="14"
+            floodColor="#222222"
+            floodOpacity="0.18"
+          />
+        </filter>
+      </defs>
+
+      <rect width="640" height="420" fill="#F5F1E8" />
+      <circle cx="72" cy="54" r="110" fill="#F3C844" fillOpacity="0.22" />
+      <rect y="280" width="640" height="140" fill="#EAE0C7" />
+
+      {/* Left floating update card */}
+      <g filter="url(#parent-card-shadow)">
+        <rect
+          x="32"
+          y="58"
+          width="174"
+          height="128"
+          rx="18"
+          fill="#FFFFFF"
+          fillOpacity="0.95"
+        />
+        <circle cx="68" cy="92" r="18" fill="#FFF4D6" />
+        <Bell
+          x={60}
+          y={84}
+          width={16}
+          height={16}
+          className="text-[#927000]"
+          aria-hidden="true"
+        />
+        <text
+          x="50"
+          y="132"
+          fill="#222222"
+          fontSize="12.5"
+          fontWeight="700"
+        >
           School update
-        </span>
-        <span className="mt-1 block text-[9px] leading-relaxed text-[#746A55]">
-          Your child arrived safely this morning.
-        </span>
-      </div>
-      <div className="absolute left-1/2 top-1/2 z-10 h-full w-[42%] min-w-[145px] max-w-[190px] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border-[6px] border-[#302D29] bg-white p-2 shadow-2xl">
-        <div className="h-full overflow-hidden rounded-[1.4rem] bg-[#FBF8F1]">
-          <div className="flex items-center justify-between bg-white px-3 py-3">
-            <span className="text-xs font-bold text-[#222222]">8am</span>
-            <span className="h-2 w-2 rounded-full bg-[#E0B100]" />
-          </div>
-          <div className="p-3">
-            <p className="text-[9px] text-[#746A55]">Good morning</p>
-            <p className="mt-1 text-xs font-bold text-[#222222]">
-              Your school updates
-            </p>
-            <div className="mt-3 rounded-xl bg-[#F3C844] p-3">
-              <div className="flex items-center justify-between">
-                <span className="text-[9px] font-semibold text-[#222222]">
-                  Today&apos;s attendance
-                </span>
-                <CircleCheck
-                  aria-hidden="true"
-                  className="h-4 w-4 text-[#222222]"
-                />
-              </div>
-              <p className="mt-2 text-[9px] text-[#3F3A31]">
-                Present · Checked in at 8:12
-              </p>
-            </div>
-            <div className="mt-2 rounded-xl border border-[#E8E2D3] bg-white p-3">
-              <p className="text-[9px] font-semibold text-[#222222]">
-                Latest announcement
-              </p>
-              <p className="mt-1 text-[8px] leading-relaxed text-[#746A55]">
-                Parent-teacher meeting this Friday.
-              </p>
-            </div>
-            <div className="mt-2 flex items-center gap-2 rounded-xl border border-[#E8E2D3] bg-white p-2">
-              <Bus aria-hidden="true" className="h-4 w-4 text-[#927000]" />
-              <span className="text-[8px] text-[#57534E]">
-                Bus is on its way
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="absolute bottom-[13%] right-[8%] z-20 hidden rounded-xl border border-white/80 bg-white/80 px-3 py-2 shadow-lg sm:block">
-        <p className="text-[9px] font-semibold text-[#222222]">
+        </text>
+        <text x="50" y="151" fill="#746A55" fontSize="10.5">
+          Your child arrived safely
+        </text>
+        <text x="50" y="166" fill="#746A55" fontSize="10.5">
+          this morning.
+        </text>
+      </g>
+
+      {/* Center phone */}
+      <g filter="url(#parent-phone-shadow)">
+        <rect
+          x="224"
+          y="18"
+          width="192"
+          height="384"
+          rx="32"
+          fill="#FFFFFF"
+          stroke="#302D29"
+          strokeWidth="7"
+        />
+        <rect x="234" y="28" width="172" height="364" rx="23" fill="#FBF8F1" />
+
+        {/* Phone top bar */}
+        <path
+          d="M234 51a23 23 0 0 1 23-23h126a23 23 0 0 1 23 23v18H234V51Z"
+          fill="#FFFFFF"
+        />
+        <text
+          x="252"
+          y="53"
+          fill="#222222"
+          fontSize="13.5"
+          fontWeight="800"
+        >
+          8am
+        </text>
+        <circle cx="386" cy="49" r="4.5" fill="#E0B100" />
+
+        {/* Greeting */}
+        <text x="250" y="88" fill="#746A55" fontSize="10.5">
+          Good morning
+        </text>
+        <text
+          x="250"
+          y="108"
+          fill="#222222"
+          fontSize="13.5"
+          fontWeight="700"
+        >
+          Your school updates
+        </text>
+
+        {/* Attendance card */}
+        <rect x="248" y="124" width="144" height="76" rx="13" fill="#F3C844" />
+        <text
+          x="260"
+          y="146"
+          fill="#222222"
+          fontSize="11"
+          fontWeight="700"
+        >
+          Today&apos;s attendance
+        </text>
+        <CircleCheck
+          x={366}
+          y={135}
+          width={16}
+          height={16}
+          className="text-[#222222]"
+          aria-hidden="true"
+        />
+        <text x="260" y="178" fill="#3F3A31" fontSize="10" fontWeight="600">
+          Present · Checked in 8:12
+        </text>
+
+        {/* Announcement card */}
+        <rect
+          x="248"
+          y="210"
+          width="144"
+          height="74"
+          rx="13"
+          fill="#FFFFFF"
+          stroke="#E8E2D3"
+          strokeWidth="1.2"
+        />
+        <text
+          x="260"
+          y="232"
+          fill="#222222"
+          fontSize="11"
+          fontWeight="700"
+        >
+          Latest announcement
+        </text>
+        <text x="260" y="252" fill="#746A55" fontSize="9.5">
+          Parent-teacher meeting
+        </text>
+        <text x="260" y="266" fill="#746A55" fontSize="9.5">
+          this Friday.
+        </text>
+
+        {/* Bus status row */}
+        <rect
+          x="248"
+          y="294"
+          width="144"
+          height="46"
+          rx="13"
+          fill="#FFFFFF"
+          stroke="#E8E2D3"
+          strokeWidth="1.2"
+        />
+        <Bus
+          x={260}
+          y={309}
+          width={16}
+          height={16}
+          className="text-[#927000]"
+          aria-hidden="true"
+        />
+        <text x="284" y="321" fill="#57534E" fontSize="10" fontWeight="600">
+          Bus is on its way
+        </text>
+
+        {/* Bottom home indicator */}
+        <rect x="296" y="372" width="48" height="4" rx="2" fill="#D8D1C4" />
+      </g>
+
+      {/* Right floating card */}
+      <g filter="url(#parent-card-shadow)">
+        <rect
+          x="434"
+          y="272"
+          width="174"
+          height="70"
+          rx="16"
+          fill="#FFFFFF"
+          fillOpacity="0.96"
+        />
+        <text
+          x="450"
+          y="300"
+          fill="#222222"
+          fontSize="12"
+          fontWeight="700"
+        >
           Always in the loop
-        </p>
-        <p className="mt-1 text-[8px] text-[#746A55]">
+        </text>
+        <text x="450" y="320" fill="#746A55" fontSize="10">
           Updates when they matter
-        </p>
-      </div>
-    </div>
+        </text>
+      </g>
+    </svg>
   );
 }

@@ -63,7 +63,7 @@ body {
 }
 
 .page-section-spacing {
-  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  padding-block: clamp(1.75rem, 3.2vw, 2.35rem);
 }
 
 .home-warm-background {

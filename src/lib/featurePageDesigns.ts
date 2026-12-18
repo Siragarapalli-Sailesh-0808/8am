@@ -27,11 +27,25 @@ export type FeatureVisualKind =
   | "workflow"
   | "map"
   | "tracking"
+  | "route-alerts"
   | "timeline"
   | "message"
   | "notification"
   | "sms"
   | "form"
+  | "enquiry-form"
+  | "enrollment"
+  | "ai-calling"
+  | "lesson-plan"
+  | "homework"
+  | "english-progress"
+  | "exam-setup"
+  | "exam-components"
+  | "result-summary"
+  | "report-card"
+  | "paper-review"
+  | "form-responses"
+  | "student-attendance"
   | "pipeline"
   | "course"
   | "quiz"
@@ -83,7 +97,7 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
       "Parent / guardian",
       "Class 8 - Section A",
     ]),
-    design("split", "cards", "chart", "Attendance overview", [
+    design("split", "cards", "student-attendance", "Attendance overview", [
       "Present",
       "Absent",
       "Monthly trend",
@@ -115,14 +129,14 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
       "Pending",
       "Follow-up",
     ]),
-    design("split", "checklist", "approval-board", "Approval activity", [
+    design("reverse", "checklist", "approval-board", "Approval activity", [
       "Request",
       "Review",
       "Approved",
     ]),
   ],
   hr: [
-    design("split", "cards", "profile", "Staff directory", [
+    design("reverse", "cards", "profile", "Staff directory", [
       "Faculty",
       "Administration",
       "Support",
@@ -154,7 +168,7 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
       "On route",
       "Next stop",
     ]),
-    design("showcase", "grid", "timeline", "Arrival alerts", [
+    design("split", "checklist", "route-alerts", "Arrival alerts", [
       "On route",
       "Near stop",
       "Arrived",
@@ -166,7 +180,7 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
     ]),
   ],
   communication: [
-    design("showcase", "cards", "message", "Notice composer", [
+    design("reverse", "cards", "message", "Notice composer", [
       "Whole school",
       "Class",
       "Section",
@@ -188,22 +202,22 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
     ]),
   ],
   crm: [
-    design("split", "cards", "form", "New enquiry", [
+    design("split", "cards", "enquiry-form", "New enquiry", [
       "Family",
       "Student",
       "Interest",
     ]),
-    design("showcase", "timeline", "pipeline", "Enquiry pipeline", [
+    design("reverse", "timeline", "pipeline", "Enquiry pipeline", [
       "New",
       "Contacted",
       "Visit planned",
     ]),
-    design("reverse", "grid", "profile", "Enrollment record", [
+    design("reverse", "grid", "enrollment", "Enrollment record", [
       "Joined",
       "Class",
       "Guardian",
     ]),
-    design("points-first", "checklist", "timeline", "Call activity", [
+    design("points-first", "checklist", "ai-calling", "Call activity", [
       "Call placed",
       "Feedback",
       "Follow-up",
@@ -215,12 +229,12 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
       "Unit 2",
       "Resources",
     ]),
-    design("showcase", "grid", "schedule", "Lesson planner", [
+    design("split", "grid", "lesson-plan", "Lesson planner", [
       "Prepare",
       "Teach",
       "Review",
     ]),
-    design("split", "timeline", "workflow", "Homework review", [
+    design("reverse", "timeline", "homework", "Homework review", [
       "Assigned",
       "Submitted",
       "Reviewed",
@@ -230,29 +244,29 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
       "Response",
       "Score",
     ]),
-    design("reverse", "grid", "chart", "Learning progress", [
+    design("reverse", "grid", "english-progress", "Learning progress", [
       "Chapters",
       "Practice",
       "Completed",
     ]),
   ],
   "grade-book": [
-    design("split", "cards", "table", "Exam entries", [
+    design("split", "cards", "exam-setup", "Exam entries", [
       "Subject",
       "Exam",
       "Marks",
     ]),
-    design("showcase", "checklist", "schedule", "Assessment breakdown", [
+    design("reverse", "checklist", "exam-components", "Assessment breakdown", [
       "Theory",
       "Internal",
       "Practical",
     ]),
-    design("reverse", "grid", "chart", "Grade summary", [
+    design("split", "grid", "result-summary", "Grade summary", [
       "Total",
       "Percent",
       "Grade",
     ]),
-    design("points-first", "timeline", "document", "Report card", [
+    design("reverse", "timeline", "report-card", "Report card", [
       "Grade scale",
       "Remarks",
       "Term",
@@ -264,7 +278,7 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
     ]),
   ],
   "ai-paper-correction": [
-    design("showcase", "cards", "document", "Paper review", [
+    design("split", "cards", "paper-review", "Paper review", [
       "Question",
       "Answer",
       "Review",
@@ -281,7 +295,7 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
       "Required field",
       "Submit",
     ]),
-    design("points-first", "checklist", "table", "Response review", [
+    design("points-first", "checklist", "form-responses", "Response review", [
       "Submitted",
       "Reviewed",
       "Complete",

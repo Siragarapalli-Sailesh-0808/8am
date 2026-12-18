@@ -1,0 +1,88 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+
+interface WalkthroughCtaSectionProps {
+  id?: string;
+  eyebrow: string;
+  heading: string;
+  description: string;
+  linkHref: string;
+  linkLabel: string;
+  cardHeading: string;
+  cardDescription: string;
+}
+
+/** Shared dark CTA band with a white walkthrough action card for feature pages. */
+export default function WalkthroughCtaSection({
+  id,
+  eyebrow,
+  heading,
+  description,
+  linkHref,
+  linkLabel,
+  cardHeading,
+  cardDescription,
+}: WalkthroughCtaSectionProps) {
+  return (
+    <section
+      id={id}
+      className="page-section-spacing relative isolate overflow-hidden bg-[#222222] text-white"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-10 sm:h-72 sm:w-72"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
+      />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:px-8">
+        <div>
+          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
+            {eyebrow}
+          </p>
+          <h2 className="font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
+            {heading}
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+            {description}
+          </p>
+          <Link
+            href={linkHref}
+            className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3C844] transition-colors hover:text-white sm:text-sm"
+          >
+            {linkLabel}
+            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <div className="rounded-2xl border border-[#E8E2D3] bg-white p-6 text-[#222222] shadow-[0_12px_32px_rgba(0,0,0,0.18)] sm:p-7">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#927000]">
+            Personalized Walkthrough
+          </p>
+          <p className="mt-1.5 text-base font-bold text-[#222222]">
+            {cardHeading}
+          </p>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#57534E]">
+            {cardDescription}
+          </p>
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row md:flex-col lg:flex-row">
+            <Link
+              href="/demo"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#222222] px-5 py-3 text-sm font-semibold text-[#F3C844] transition-colors hover:bg-[#333333]"
+            >
+              Book a Demo
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex flex-1 items-center justify-center rounded-lg border border-[#D8D1C4] bg-[#FBF8F1]/60 px-5 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000]"
+            >
+              Contact Us
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

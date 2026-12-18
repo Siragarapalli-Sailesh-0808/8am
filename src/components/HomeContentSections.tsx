@@ -113,7 +113,7 @@ export default function IntroductionSection() {
               >
                 {highlight.title}
               </h3>
-              <p className="whitespace-nowrap text-center text-[9px] leading-relaxed text-[#706A60] sm:text-xs">
+              <p className="text-center text-[11px] leading-relaxed text-[#706A60] sm:text-xs">
                 {highlight.description}
               </p>
             </article>
@@ -280,7 +280,7 @@ export function VisionSection() {
       className="page-section-spacing relative isolate scroll-mt-14 overflow-hidden bg-white"
     >
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-6 px-5 lg:grid-cols-2 lg:gap-12 lg:px-8">
-        <div className="relative mx-auto aspect-[1.1/1] w-full max-w-[34rem]">
+        <div className="relative mx-auto aspect-[1.1/1] w-full max-w-[20rem] sm:max-w-[28rem] lg:max-w-[34rem]">
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-[#F3C844]"
@@ -398,9 +398,11 @@ export function GetStartedSection() {
               className="aspect-[3/2] rounded-2xl transition-transform duration-700 group-hover:scale-105"
             />
           </div>
-          <span className="absolute bottom-7 left-7 rounded-full bg-white/80 px-4 py-2 text-xs font-medium text-[#222222] shadow-lg sm:bottom-9 sm:left-9">
-            One connected school experience
-          </span>
+          <div className="mt-3 flex justify-center">
+            <span className="inline-flex rounded-full border border-[#E8E2D3] bg-[#FBF8F1] px-3.5 py-1.5 text-[11px] font-medium text-[#222222] sm:text-xs">
+              One connected school experience
+            </span>
+          </div>
         </div>
       </div>
     </section>

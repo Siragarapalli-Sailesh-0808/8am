@@ -96,7 +96,7 @@ export default function StickyHeader() {
           </Link>
 
           <nav
-            className="hidden items-center gap-0 min-[480px]:flex"
+            className="hidden items-center gap-1 md:flex"
             aria-label="Main"
           >
             {navLinks.map((item) => {
@@ -125,7 +125,7 @@ export default function StickyHeader() {
                     onClick={() => {
                       if (isFeatureLink) setIsFeaturesMenuOpen(false);
                     }}
-                    className={`px-1 py-1 text-[9px] font-medium transition-colors md:px-2 md:text-xs ${
+                    className={`px-2 py-1 text-xs font-medium transition-colors ${
                       isActive
                         ? "text-[#927000]"
                         : "text-[#3F3A31]/80 hover:text-[#927000]"
@@ -184,13 +184,13 @@ export default function StickyHeader() {
           </nav>
 
           <div
-            className="hidden items-center gap-1 min-[480px]:flex"
+            className="hidden items-center gap-1.5 md:flex"
             onMouseEnter={() => setIsFeaturesMenuOpen(false)}
           >
             <Link
               href={contactLink.href}
               aria-current={pathname === contactLink.href ? "page" : undefined}
-              className={`rounded-md border border-[#D8D1C4] px-2 py-1.5 text-[9px] font-medium transition-colors hover:border-[#927000] hover:text-[#927000] sm:text-[10px] ${
+              className={`rounded-md border border-[#D8D1C4] px-2.5 py-1.5 text-xs font-medium transition-colors hover:border-[#927000] hover:text-[#927000] ${
                 pathname === contactLink.href ? "text-[#927000]" : "text-[#3F3A31]"
               }`}
             >
@@ -212,7 +212,7 @@ export default function StickyHeader() {
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
-            className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 rounded-lg border border-[#D8D1C4] bg-white/60 min-[480px]:hidden"
+            className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 rounded-lg border border-[#D8D1C4] bg-white/60 md:hidden"
           >
             <m.span
               animate={isMenuOpen ? { rotate: 45, y: 5 } : { rotate: 0, y: 0 }}
@@ -241,7 +241,7 @@ export default function StickyHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#FBF8F1] lg:hidden"
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#FBF8F1] md:hidden"
           >
             <nav className="flex flex-col items-center gap-5 text-center px-6">
               {[...navLinks, contactLink].map((link, i) => (

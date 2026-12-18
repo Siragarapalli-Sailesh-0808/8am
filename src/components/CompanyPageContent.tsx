@@ -13,8 +13,28 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
-import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 import { FEATURE_MODULES_LIST } from "@/lib/features";
+
+const heroPillars = [
+  {
+    title: "Built for Schools",
+    detail:
+      "Bring ERP, finance, HR, transport, and daily administration into one shared workspace.",
+    Icon: ShieldCheck,
+  },
+  {
+    title: "Made for Educators",
+    detail:
+      "Keep lesson plans, grade books, and AI-assisted paper review clear and organized.",
+    Icon: Sparkles,
+  },
+  {
+    title: "Connected for Families",
+    detail:
+      "Share timely notices, attendance alerts, and journey updates with parents.",
+    Icon: UsersRound,
+  },
+];
 
 const values: { title: string; description: string; Icon: LucideIcon }[] = [
   {
@@ -74,38 +94,67 @@ export default function CompanyPageContent() {
         id="about-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-6 px-5 py-10 md:grid-cols-[0.92fr_1.08fr] md:px-8 md:py-12">
-          <div className="relative z-10">
+        <div
+          aria-hidden="true"
+          className="absolute -left-24 top-12 h-56 w-56 rounded-full bg-[#F3C844]/15 blur-2xl sm:h-72 sm:w-72"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -right-20 bottom-10 h-56 w-56 rounded-full bg-[#F3C844]/15 blur-2xl sm:h-72 sm:w-72"
+        />
+        <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-center px-5 py-10 md:px-8 md:py-12">
+          <div className="mx-auto max-w-3xl text-center">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               ABOUT 8AM
             </p>
-            <h1 className="mb-5 max-w-xl font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
-              Technology for better school experiences.
+            <h1 className="font-serif text-3xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-4xl md:text-5xl">
+              Technology for{" "}
+              <span className="decoration-[#F3C844] decoration-4 underline underline-offset-4">
+                better school experiences.
+              </span>
             </h1>
-            <p className="mb-7 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#57534E] sm:text-base">
               8am connects {FEATURE_MODULES_LIST} for schools, families, and
               education teams.
             </p>
-            <Link
-              href="#our-story"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#222222] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#927000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000]"
-            >
-              Discover Our Story
-              <ArrowDown
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform group-hover:translate-y-1"
-              />
-            </Link>
+            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link
+                href="#our-story"
+                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#222222] px-6 py-3 text-sm font-semibold text-[#F3C844] transition-colors hover:bg-[#333333]"
+              >
+                Discover Our Story
+                <ArrowDown
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform group-hover:translate-y-0.5"
+                />
+              </Link>
+              <Link
+                href="/features"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#D8D1C4] bg-white/80 px-6 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000]"
+              >
+                Explore Platform
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[36rem]">
-            <div className="absolute -inset-3 rotate-2 rounded-[2rem] bg-[#F3C844]/35" />
-            <div className="group relative overflow-hidden rounded-[1.75rem] border border-white bg-white p-3 shadow-[0_30px_90px_rgba(34,34,34,0.12)]">
-              <SchoolTechIllustration
-                variant="about"
-                className="aspect-[3/2] rounded-[1.25rem] transition-transform duration-700 group-hover:scale-[1.025]"
-              />
-            </div>
+          <div className="mt-8 grid w-full max-w-5xl gap-4 sm:grid-cols-3 md:mt-9">
+            {heroPillars.map(({ title, detail, Icon }) => (
+              <div
+                key={title}
+                className="rounded-2xl border border-[#E8E2D3] bg-white/90 p-5 shadow-[0_6px_18px_rgba(64,59,50,0.04)]"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#927000]">
+                  <Icon aria-hidden="true" className="h-4 w-4" />
+                </span>
+                <h2 className="mt-3.5 text-sm font-bold text-[#222222]">
+                  {title}
+                </h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#57534E]">
+                  {detail}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -203,37 +252,37 @@ export default function CompanyPageContent() {
 
       <section
         id="core-values"
-        className="page-section-spacing bg-white"
+        className="bg-white py-8 sm:py-10"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
+        <div className="mx-auto max-w-5xl px-5 md:px-8">
+          <div className="mb-5 flex flex-col justify-between gap-2 md:mb-6 md:flex-row md:items-end">
             <div>
-              <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+              <p className="mb-2 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
                 WHAT GUIDES US
               </p>
-              <h2 className="max-w-xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+              <h2 className="max-w-xl font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
                 Values that guide our work.
               </h2>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-[#57534E]">
+            <p className="max-w-sm text-xs leading-relaxed text-[#57534E] sm:text-sm">
               These values shape what we build and how we work.
             </p>
           </div>
-          <div className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
             {values.map(({ title, description, Icon }) => (
               <article
                 key={title}
-                className="group border-t border-[#E8E2D3] py-6 transition-colors hover:border-[#E0B100] sm:py-7"
+                className="group border-t border-[#E8E2D3] py-3.5 transition-colors hover:border-[#E0B100] sm:py-4"
               >
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FBF8F1] text-[#927000] transition-colors group-hover:bg-[#FFF4D6]">
-                    <Icon aria-hidden="true" className="h-5 w-5" />
+                <div className="mb-1.5 flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FBF8F1] text-[#927000] transition-colors group-hover:bg-[#FFF4D6]">
+                    <Icon aria-hidden="true" className="h-4 w-4" />
                   </span>
-                  <h3 className="text-base font-semibold text-[#222222]">
+                  <h3 className="text-sm font-semibold text-[#222222]">
                     {title}
                   </h3>
                 </div>
-                <p className="pl-[3.25rem] text-sm leading-relaxed text-[#57534E]">
+                <p className="text-xs leading-relaxed text-[#57534E]">
                   {description}
                 </p>
               </article>

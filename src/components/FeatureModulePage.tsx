@@ -1,7 +1,11 @@
 import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import FeatureCapabilityPreview from "@/components/FeatureCapabilityPreview";
-import { type FeatureModule } from "@/lib/features";
+import WalkthroughCtaSection from "@/components/WalkthroughCtaSection";
+import {
+  FEATURE_ICON_COMPONENTS,
+  type FeatureModule,
+} from "@/lib/features";
 import {
   FEATURE_PAGE_DESIGNS,
   type FeaturePointsStyle,
@@ -21,10 +25,10 @@ function FeatureDetails({
       <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
         {displayTitle.toUpperCase()}
       </p>
-      <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+      <h2 className="font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
         {feature.title}
       </h2>
-      <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+      <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#57534E]">
         {feature.description}
       </p>
     </div>
@@ -115,6 +119,7 @@ export default function FeatureModulePage({
 }) {
   const sectionDesigns = FEATURE_PAGE_DESIGNS[module.id];
   const displayTitle = module.expandedTitle ?? module.title;
+  const ModuleIcon = FEATURE_ICON_COMPONENTS[module.icon];
 
   if (!sectionDesigns || sectionDesigns.length !== module.features.length) {
     throw new Error(`Missing feature page designs for "${module.id}".`);
@@ -123,31 +128,37 @@ export default function FeatureModulePage({
   return (
     <>
       <section className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background">
-        <div className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-6xl flex-col items-center justify-center px-5 py-12 text-center md:px-8 md:py-14">
-          <div className="relative z-10 flex flex-col items-center">
-            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              {displayTitle.toUpperCase()}
-            </p>
-            <h1
-              className="mx-auto max-w-full font-serif text-[clamp(1.125rem,4.5vw,3rem)] font-bold leading-[1.08] tracking-tight text-[#222222]"
-              style={{ whiteSpace: "nowrap" }}
-            >
+        <div
+          aria-hidden="true"
+          className="absolute -left-24 top-10 h-56 w-56 rounded-full bg-[#F3C844]/15 blur-2xl sm:h-72 sm:w-72"
+        />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 md:grid-cols-[1.08fr_0.92fr] md:gap-10 md:px-8 md:py-12">
+          <div className="relative z-10">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E8DEC0] bg-white/80 px-3 py-1.5">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
+                <ModuleIcon aria-hidden="true" className="h-3 w-3" />
+              </span>
+              <span className="text-[10px] font-semibold tracking-[0.18em] text-[#927000] sm:text-xs">
+                {displayTitle.toUpperCase()}
+              </span>
+            </div>
+            <h1 className="max-w-xl font-serif text-3xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-4xl">
               {module.heroTitle}
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
               {module.heroDescription}
             </p>
-            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="#module-intro"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#222222] px-6 py-3 text-sm font-semibold text-[#F3C844] transition-colors hover:bg-[#333333]"
               >
                 Explore {module.title}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
                 href="/demo"
-                className="inline-flex items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/70 px-6 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000]"
+                className="inline-flex items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/80 px-6 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000]"
               >
                 Book a Demo
               </Link>
@@ -155,6 +166,55 @@ export default function FeatureModulePage({
             <p className="mt-5 text-xs font-medium tracking-wide text-[#746A55] sm:text-sm">
               {module.supportingText}
             </p>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[32rem]">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-2.5 rotate-1 rounded-3xl bg-[#F3C844]/25"
+            />
+            <div className="relative rounded-2xl border border-[#E8E2D3] bg-white p-5 shadow-[0_18px_48px_rgba(64,59,50,0.08)] sm:p-6">
+              <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#EEE8DC] pb-3.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#222222] text-[#F3C844]">
+                    <ModuleIcon aria-hidden="true" className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+                      Inside {module.title}
+                    </p>
+                    <p className="text-sm font-bold text-[#222222]">
+                      Module capabilities
+                    </p>
+                  </div>
+                </div>
+                <span className="rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[10px] font-semibold text-[#927000]">
+                  {module.features.length} tools
+                </span>
+              </div>
+
+              <ul className="space-y-2">
+                {module.features.map((feat, idx) => (
+                  <li key={feat.title}>
+                    <Link
+                      href={`#module-capability-${idx + 1}`}
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-[#EEE8DC] bg-[#FBF8F1]/60 px-3.5 py-2.5 text-xs font-semibold text-[#222222] transition-colors hover:border-[#E0B100] hover:bg-[#FFFBF0]"
+                    >
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[9px] font-bold text-[#927000]">
+                          0{idx + 1}
+                        </span>
+                        <span className="truncate">{feat.title}</span>
+                      </span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 shrink-0 text-[#927000] transition-transform group-hover:translate-x-0.5"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -167,10 +227,10 @@ export default function FeatureModulePage({
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             {module.introLabel}
           </p>
-          <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+          <h2 className="font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
             {module.introTitle}
           </h2>
-          <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+          <p className="mx-auto mt-3.5 max-w-3xl text-sm leading-relaxed text-[#57534E] sm:text-base">
             {module.introDescription}
           </p>
         </div>
@@ -199,13 +259,15 @@ export default function FeatureModulePage({
           const sectionBackground =
             design.scene.kind === "fee-plan"
               ? "bg-[#F3F0E8] home-warm-background"
-              : design.layout === "showcase"
-              ? "bg-[#F3F0E8] home-warm-background"
-              : design.layout === "points-first"
+              : design.scene.kind === "pipeline"
                 ? "bg-white"
-                : index % 2 === 0
-                  ? "bg-[#FBF8F1] home-warm-background"
-                  : "bg-white";
+                : design.layout === "showcase"
+                  ? "bg-[#F3F0E8] home-warm-background"
+                  : design.layout === "points-first"
+                    ? "bg-white"
+                    : index % 2 === 0
+                      ? "bg-[#FBF8F1] home-warm-background"
+                      : "bg-white";
 
           return (
             <section
@@ -251,33 +313,15 @@ export default function FeatureModulePage({
         })}
       </div>
 
-      <section className="page-section-spacing bg-[#222222] text-white">
-        <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
-          <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
-            {displayTitle.toUpperCase()}
-          </p>
-          <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">
-            Explore {displayTitle} for your school.
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            {module.description}
-          </p>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/demo"
-              className="inline-flex items-center justify-center rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-colors hover:bg-[#F7D66B]"
-            >
-              Book a Demo
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-lg border border-white/50 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </div>
-      </section>
+      <WalkthroughCtaSection
+        eyebrow={`NEXT STEP · ${module.title.toUpperCase()}`}
+        heading={`Put ${module.title} to work at your school.`}
+        description={module.description}
+        linkHref="/features"
+        linkLabel="Browse all platform modules"
+        cardHeading={`See how ${module.title} fits your campus`}
+        cardDescription={module.supportingText}
+      />
     </>
   );
 }

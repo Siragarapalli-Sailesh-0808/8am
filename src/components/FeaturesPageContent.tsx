@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import FeatureGroupsSection from "@/components/FeatureGroupsSection";
+import WalkthroughCtaSection from "@/components/WalkthroughCtaSection";
 
 export default function FeaturesPageContent() {
   return (
@@ -54,42 +55,16 @@ export default function FeaturesPageContent() {
         ]}
       />
 
-      <section
+      <WalkthroughCtaSection
         id="features-cta"
-        className="page-section-spacing relative isolate overflow-hidden bg-[#222222] text-white"
-      >
-        <div
-          aria-hidden="true"
-          className="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[#F3C844] opacity-10 sm:h-72 sm:w-72"
-        />
-        <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
-          <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
-            EXPERIENCE 8AM
-          </p>
-          <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl">
-            See how 8am can support your school.
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            See how ERP, Finance, HR, Transport, Communication, CRM, LMS, Grade
-            Book, AI Paper Correction, and Custom Forms work together for your
-            school.
-          </p>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/demo"
-              className="inline-flex items-center justify-center rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-colors hover:bg-[#F7D66B]"
-            >
-              Book a Demo
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-lg border border-white/50 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </div>
-      </section>
+        eyebrow="EXPERIENCE 8AM"
+        heading="See how 8am can support your school."
+        description="See how ERP, Finance, HR, Transport, Communication, CRM, LMS, Grade Book, AI Paper Correction, and Custom Forms work together for your school."
+        linkHref="#feature-details"
+        linkLabel="Explore all platform modules"
+        cardHeading="See how 8am fits your campus"
+        cardDescription="Ten modules. One connected school platform."
+      />
     </>
   );
 }

@@ -121,12 +121,12 @@ export default function DemoPageContent() {
             </Link>
           </div>
 
-          <div className="group relative mx-auto w-[88%] max-w-[28rem]">
+          <div className="group relative mx-auto w-full max-w-[32rem]">
             <div className="absolute -inset-3 -rotate-2 rounded-[2rem] bg-[#F3C844]/35" />
             <div className="relative overflow-hidden rounded-[1.75rem] border border-white bg-white p-3 shadow-[0_30px_90px_rgba(34,34,34,0.12)]">
               <SchoolTechIllustration
                 variant="demo-booking"
-                className="aspect-square rounded-[1.25rem] transition-transform duration-700 group-hover:scale-[1.025]"
+                className="aspect-[3/2] rounded-[1.25rem] transition-transform duration-700 group-hover:scale-[1.025]"
               />
             </div>
           </div>

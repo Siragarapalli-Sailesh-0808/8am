@@ -35,7 +35,7 @@ export default function Footer() {
                 className="h-8 w-auto object-contain sm:h-9"
               />
             </Link>
-            <p className="whitespace-nowrap text-xs leading-normal text-[#57534E]">
+            <p className="text-xs leading-normal text-[#57534E]">
               Empowering Education Through Technology.
             </p>
           </div>

@@ -381,11 +381,11 @@ export const FEATURE_MODULES: FeatureModule[] = [
     title: "CRM",
     expandedTitle: "Customer Relationship Management (CRM)",
     description:
-      "Track admission enquiries from first contact through visits, joining, and Artificial Intelligence (AI)-assisted follow-up.",
+      "Track admission enquiries from first contact through visits, joining, and AI-assisted follow-up.",
     icon: "crm",
     heroTitle: "Enquiries, Followed Through.",
     heroDescription:
-      "Keep admission enquiries and family follow-ups organized, including Artificial Intelligence (AI) calls to check on student absences and collect parent feedback.",
+      "Keep admission enquiries and family follow-ups organized, including AI calls to check on student absences and collect parent feedback.",
     supportingText: "From first enquiry to thoughtful follow-up.",
     introLabel: "CUSTOMER RELATIONSHIP MANAGEMENT (CRM)",
     introTitle: "Make Every Family Conversation Easier to Track.",
@@ -423,9 +423,9 @@ export const FEATURE_MODULES: FeatureModule[] = [
         ],
       },
       {
-        title: "Artificial Intelligence (AI) Calling for Absentee Enquiries and Feedback",
+        title: "AI Calling for Absentee Enquiries and Feedback",
         description:
-          "Use Artificial Intelligence (AI)-assisted calls to follow up about student absences and invite parent feedback.",
+          "Use AI-assisted calls to follow up about student absences and invite parent feedback.",
         points: [
           "Enquire with families about student absences.",
           "Collect parent feedback through calls.",
@@ -572,25 +572,24 @@ export const FEATURE_MODULES: FeatureModule[] = [
   {
     id: "ai-paper-correction",
     title: "AI Paper Correction",
-    expandedTitle: "Artificial Intelligence (AI) Paper Correction",
     description:
-      "Support educators with an Artificial Intelligence (AI)-assisted approach to reviewing student papers.",
+      "Support educators with an AI-assisted approach to reviewing student papers.",
     icon: "ai-correction",
     heroTitle: "Paper Correction, Made Easier.",
     heroDescription:
-      "Use Artificial Intelligence (AI)-assisted paper correction to support educators as they review student work and manage assessment activity.",
-    supportingText: "Artificial Intelligence (AI) assistance, with educators at the center.",
-    introLabel: "ARTIFICIAL INTELLIGENCE (AI)-ASSISTED ASSESSMENT",
-    introTitle: "Bring Artificial Intelligence (AI) Support to Paper Review.",
+      "Use AI-assisted paper correction to support educators as they review student work and manage assessment activity.",
+    supportingText: "AI assistance, with educators at the center.",
+    introLabel: "AI-ASSISTED ASSESSMENT",
+    introTitle: "Bring AI Support to Paper Review.",
     introDescription:
       "Make paper correction part of a more organized assessment workflow while keeping educators responsible for reviewing student work.",
     features: [
       {
-        title: "Artificial Intelligence (AI)-Assisted Paper Review",
+        title: "AI-Assisted Paper Review",
         description:
-          "Use Artificial Intelligence (AI) assistance as part of the process for reviewing student answer papers.",
+          "Use AI assistance as part of the process for reviewing student answer papers.",
         points: [
-          "Bring student papers into an Artificial Intelligence (AI)-assisted review workflow.",
+          "Bring student papers into an AI-assisted review workflow.",
           "Support educators during paper correction.",
           "Keep the review process focused on student work.",
         ],

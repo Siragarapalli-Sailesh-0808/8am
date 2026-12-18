@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import {
   FEATURE_ICON_COMPONENTS,
@@ -14,9 +14,60 @@ type FeatureGroupsSectionProps = {
   items?: FeatureModule[];
   tags?: string[];
   linkModules?: boolean;
-  desktopColumns?: 3 | 5;
+  desktopColumns?: 2 | 3 | 5;
   squareCards?: boolean;
 };
+
+const WHEEL_COLORS = [
+  "#2F80B8",
+  "#7B3E9D",
+  "#1B8A7A",
+  "#7D5229",
+  "#E08B1B",
+  "#C7286B",
+  "#55724C",
+  "#3B5998",
+  "#B85D3B",
+  "#222222",
+];
+
+function polar(cx: number, cy: number, r: number, angleDeg: number) {
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    x: cx + r * Math.cos(rad),
+    y: cy + r * Math.sin(rad),
+  };
+}
+
+function sectorPath(
+  cx: number,
+  cy: number,
+  rIn: number,
+  rOut: number,
+  startDeg: number,
+  endDeg: number,
+) {
+  const p1 = polar(cx, cy, rIn, startDeg);
+  const p2 = polar(cx, cy, rOut, startDeg);
+  const p3 = polar(cx, cy, rOut, endDeg);
+  const p4 = polar(cx, cy, rIn, endDeg);
+
+  return [
+    `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`,
+    `L ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`,
+    `A ${rOut} ${rOut} 0 0 1 ${p3.x.toFixed(1)} ${p3.y.toFixed(1)}`,
+    `L ${p4.x.toFixed(1)} ${p4.y.toFixed(1)}`,
+    `A ${rIn} ${rIn} 0 0 0 ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`,
+    "Z",
+  ].join(" ");
+}
+
+function splitModuleLabel(title: string): string[] {
+  if (title === "AI Paper Correction") return ["AI Paper", "Correction"];
+  if (title === "Grade Book") return ["Grade", "Book"];
+  if (title === "Custom Forms") return ["Custom", "Forms"];
+  return [title];
+}
 
 export default function FeatureGroupsSection({
   sectionId = "platform-features",
@@ -24,147 +75,241 @@ export default function FeatureGroupsSection({
   heading = "Ten connected modules. One school platform.",
   descriptions = [
     "Manage ERP, finance, HR, transport, communication, CRM, learning, assessments, AI paper correction, and custom forms in one connected platform.",
-    "Explore each module to see how its tools support your school's daily work.",
+    "Click any module on the wheel to explore how its tools support your school's daily work.",
   ],
   items = FEATURE_MODULES,
   tags = ["Connected", "School-focused", "AI-assisted"],
   linkModules = true,
-  desktopColumns = 3,
-  squareCards = false,
 }: FeatureGroupsSectionProps) {
+  const count = items.length;
+  const stepDeg = 360 / count;
+
   return (
     <section
       id={sectionId}
       className="page-section-spacing scroll-mt-14 border-t border-[#E8E2D3] bg-white"
     >
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <div className="mx-auto mb-8 max-w-3xl text-center md:mb-10">
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:px-8">
+        <div>
+          <p className="mb-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             {eyebrow}
           </p>
-          <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+          <h2 className="font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
             {heading}
           </h2>
           {descriptions.map((description, index) => (
             <p
               key={description}
-              className={`text-sm leading-relaxed text-[#57534E] sm:text-base ${
-                index === 0 ? "mt-4" : "mt-3"
+              className={`max-w-lg text-sm leading-relaxed text-[#57534E] ${
+                index === 0 ? "mt-3.5" : "mt-2.5"
               }`}
             >
               {description}
             </p>
           ))}
-          <div className="mt-5 flex flex-wrap justify-center gap-2">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-[#E8E2D3] bg-[#FBF8F1] px-3 py-1.5 text-xs font-semibold text-[#74652F]"
+          {tags.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-[#E8E2D3] bg-[#FBF8F1] px-3 py-1 text-[11px] font-semibold text-[#74652F]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+          {linkModules && (
+            <div className="mt-6">
+              <Link
+                href="/features"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#222222] px-5 py-2.5 text-xs font-semibold text-[#F3C844] transition-colors hover:bg-[#333333] sm:text-sm"
               >
-                {tag}
-              </span>
-            ))}
-          </div>
+                Explore All Modules
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
+          )}
         </div>
 
-        <div
-          className={`grid gap-4 sm:grid-cols-2 ${
-            desktopColumns === 5 ? "lg:grid-cols-5" : "lg:grid-cols-3"
-          }`}
-        >
-          {items.map((module) => {
-            const Icon = FEATURE_ICON_COMPONENTS[module.icon];
-            const cardContent = (
-              <>
-                <div
-                  className={`flex ${
-                    squareCards
-                      ? "items-center gap-2"
-                      : "items-start justify-between gap-4"
-                  }`}
-                >
-                  <span
-                    className={`flex shrink-0 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#927000] ${
-                      squareCards ? "h-10 w-10" : "h-11 w-11"
-                    }`}
-                  >
-                    <Icon aria-hidden="true" className="h-5 w-5" />
-                  </span>
-                  {squareCards && (
-                    <h3 className="line-clamp-2 min-w-0 flex-1 break-words font-serif text-lg font-bold text-[#222222] group-hover:text-[#927000] sm:text-xl">
-                      {module.title}
-                    </h3>
-                  )}
-                  {linkModules && (
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-[#927000] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
-                  )}
-                </div>
-                {!squareCards && (
-                  <h3 className="mt-4 font-serif text-xl font-bold text-[#222222] group-hover:text-[#927000]">
-                    {module.title}
-                  </h3>
-                )}
-                <p
-                  className={`text-[#57534E] ${
-                    squareCards
-                      ? "mt-3 text-[13px] leading-snug"
-                      : "mt-2 text-sm leading-relaxed"
-                  }`}
-                >
-                  {module.description}
-                </p>
-                {!squareCards && (
-                  <ul className="mt-4 space-y-2 border-t border-[#EEE8DC] pt-4">
-                    {module.features.slice(0, 3).map((feature) => (
-                      <li
-                        key={feature.title}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-[#57534E]"
-                      >
-                        <CheckCircle2
-                          aria-hidden="true"
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#927000]"
-                        />
-                        {feature.title}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {linkModules && !squareCards && (
-                  <span className="mt-5 inline-flex text-xs font-semibold text-[#927000]">
-                    Explore {module.title}
-                  </span>
-                )}
-              </>
-            );
-            const cardClassName = `group flex h-full min-w-0 flex-col rounded-2xl border border-[#E8E2D3] bg-white shadow-[0_8px_24px_rgba(34,34,34,0.04)] transition hover:-translate-y-0.5 hover:border-[#D9BF6E] hover:shadow-[0_16px_34px_rgba(34,34,34,0.08)] ${
-              squareCards
-                ? "aspect-auto p-4 lg:aspect-square"
-                : "p-5"
-            }`;
+        {/* Responsive Vector Radial Infographic Wheel (Same on All Screens) */}
+        <div className="relative mx-auto aspect-square w-full max-w-[23rem] sm:max-w-[26rem] lg:max-w-[28rem]">
+          <svg
+            viewBox="0 0 760 760"
+            className="h-full w-full select-none"
+            role="img"
+            aria-label={`${count} connected platform modules diagram`}
+          >
+            <defs>
+              <filter
+                id="wheel-shadow"
+                x="-12%"
+                y="-12%"
+                width="124%"
+                height="124%"
+              >
+                <feDropShadow
+                  dx="0"
+                  dy="6"
+                  stdDeviation="8"
+                  floodColor="#222222"
+                  floodOpacity="0.1"
+                />
+              </filter>
+            </defs>
 
-            return linkModules ? (
-              <Link
-                key={module.id}
-                id={module.id}
-                href={`/features/${module.id}`}
-                aria-label={`Explore ${module.title}`}
-                className={cardClassName}
-              >
-                {cardContent}
-              </Link>
-            ) : (
-              <article
-                key={module.id}
-                id={module.id}
-                className={cardClassName}
-              >
-                {cardContent}
-              </article>
-            );
-          })}
+            {items.map((module, index) => {
+              const Icon = FEATURE_ICON_COMPONENTS[module.icon];
+              const midDeg = -90 + index * stepDeg;
+              const startDeg = midDeg - stepDeg / 2 + 1.8;
+              const endDeg = midDeg + stepDeg / 2 - 1.8;
+              const color = WHEEL_COLORS[index % WHEEL_COLORS.length];
+              const iconPos = polar(380, 380, 172, midDeg);
+              const labelPos = polar(380, 380, 282, midDeg);
+              const numberLabel = String(index + 1).padStart(2, "0");
+              const lines = splitModuleLabel(module.title);
+              const numY = labelPos.y - (lines.length === 1 ? 14 : 20);
+
+              return (
+                <g key={module.id}>
+                  <g filter="url(#wheel-shadow)">
+                    <path
+                      d={sectorPath(380, 380, 102, 358, startDeg, endDeg)}
+                      fill="#FFFFFF"
+                      stroke="#ECE7DA"
+                      strokeWidth="1.5"
+                    />
+                    <path
+                      d={sectorPath(
+                        380,
+                        380,
+                        102,
+                        198,
+                        startDeg,
+                        startDeg + stepDeg * 0.34,
+                      )}
+                      fill={color}
+                      fillOpacity="0.92"
+                    />
+                  </g>
+
+                  <circle
+                    cx={iconPos.x}
+                    cy={iconPos.y}
+                    r="25"
+                    fill={color}
+                    stroke="#FFFFFF"
+                    strokeWidth="3"
+                  />
+                  <Icon
+                    x={iconPos.x - 12}
+                    y={iconPos.y - 12}
+                    width={24}
+                    height={24}
+                    className="text-white"
+                    strokeWidth={2.2}
+                    aria-hidden="true"
+                  />
+
+                  <text
+                    x={labelPos.x}
+                    y={numY}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fill={color}
+                    fontSize="19"
+                    fontWeight="800"
+                  >
+                    {numberLabel}
+                  </text>
+
+                  {lines.map((line, lineIdx) => (
+                    <text
+                      key={line}
+                      x={labelPos.x}
+                      y={
+                        lines.length === 1
+                          ? labelPos.y + 8
+                          : labelPos.y + (lineIdx === 0 ? 2 : 21)
+                      }
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fill="#222222"
+                      fontSize="15.5"
+                      fontWeight="700"
+                    >
+                      {line}
+                    </text>
+                  ))}
+                </g>
+              );
+            })}
+
+            {/* Center Hub */}
+            <circle
+              cx="380"
+              cy="380"
+              r="90"
+              fill="#FFFFFF"
+              stroke="#E8E2D3"
+              strokeWidth="2"
+              filter="url(#wheel-shadow)"
+            />
+            <text
+              x="380"
+              y="362"
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill="#222222"
+              fontSize="30"
+              fontWeight="800"
+            >
+              8AM
+            </text>
+            <text
+              x="380"
+              y="390"
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill="#927000"
+              fontSize="12"
+              fontWeight="700"
+              letterSpacing="2"
+            >
+              {count} MODULES
+            </text>
+            {items.map((mod, idx) => (
+              <circle
+                key={mod.id}
+                cx={380 + (idx - (count - 1) / 2) * 11}
+                cy="414"
+                r="3.5"
+                fill={WHEEL_COLORS[idx % WHEEL_COLORS.length]}
+              />
+            ))}
+          </svg>
+
+          {/* Accessible Click Targets Matching Every Petal */}
+          {linkModules &&
+            items.map((module, index) => {
+              const midDeg = -90 + index * stepDeg;
+              const midRad = (midDeg * Math.PI) / 180;
+              const hitLeft = 50 + 31.5 * Math.cos(midRad);
+              const hitTop = 50 + 31.5 * Math.sin(midRad);
+              const numberLabel = String(index + 1).padStart(2, "0");
+
+              return (
+                <Link
+                  key={module.id}
+                  id={module.id}
+                  href={`/features/${module.id}`}
+                  aria-label={`${numberLabel} ${module.title}`}
+                  title={module.title}
+                  className="absolute h-[23%] w-[23%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-[#927000]"
+                  style={{ left: `${hitLeft}%`, top: `${hitTop}%` }}
+                />
+              );
+            })}
         </div>
       </div>
     </section>

@@ -38,7 +38,7 @@ export default function SchoolsPageContent() {
         id="school-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-6 px-5 pt-6 pb-10 sm:pt-8 md:grid-cols-2 md:px-8 md:pt-8 md:pb-12">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 py-10 md:grid-cols-2 md:px-8 md:py-12">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               FOR SCHOOLS
@@ -73,10 +73,10 @@ export default function SchoolsPageContent() {
             </p>
           </div>
 
-          <div className="group relative z-10 mx-auto w-[90%] max-w-[26rem] overflow-hidden rounded-3xl border border-white/80 bg-white shadow-[0_24px_70px_rgba(34,34,34,0.12)]">
+          <div className="group relative z-10 mx-auto w-full max-w-[32rem] overflow-hidden rounded-3xl border border-white/80 bg-white shadow-[0_24px_70px_rgba(34,34,34,0.12)]">
             <SchoolTechIllustration
               variant="school-dashboard"
-              className="aspect-square transition-transform duration-700 group-hover:scale-[1.03]"
+              className="aspect-[3/2] transition-transform duration-700 group-hover:scale-[1.03]"
             />
           </div>
         </div>
