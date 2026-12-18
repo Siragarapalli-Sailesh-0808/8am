@@ -62,7 +62,7 @@ export default function SchoolsPageContent() {
         id="school-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-10 px-5 pt-6 pb-12 sm:pt-8 md:grid-cols-2 md:px-8 md:pt-10 md:pb-16">
+        <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-6 px-5 pt-6 pb-10 sm:pt-8 md:grid-cols-2 md:px-8 md:pt-8 md:pb-12">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               FOR SCHOOLS
@@ -180,7 +180,7 @@ export default function SchoolsPageContent() {
 
       <section
         id="school-final-cta"
-        className="relative isolate overflow-hidden bg-[#222222] py-14 text-white md:py-20"
+        className="relative isolate overflow-hidden bg-[#222222] py-10 text-white md:py-14"
       >
         <div
           aria-hidden="true"
@@ -190,7 +190,7 @@ export default function SchoolsPageContent() {
           aria-hidden="true"
           className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1.05fr_0.95fr] md:px-8">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-[1.05fr_0.95fr] md:px-8">
           <div>
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
               GET STARTED

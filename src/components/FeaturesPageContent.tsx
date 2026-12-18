@@ -133,9 +133,9 @@ const FEATURE_LAYOUTS: Record<
   administration: (section) => (
     <section
       id={section.id}
-      className="scroll-mt-16 bg-[#222222] py-14 md:py-20"
+      className="scroll-mt-16 bg-[#222222] py-10 md:py-14"
     >
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-16 md:px-8">
+      <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-12 md:px-8">
         <FeatureIntro section={section} dark />
         <div className="divide-y divide-white/15">
           {section.features.map((feature) => (
@@ -156,7 +156,7 @@ const FEATURE_LAYOUTS: Record<
   people: (section) => (
     <section
       id={section.id}
-      className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20 home-warm-background"
+      className="scroll-mt-16 bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mb-10 md:mb-12">
@@ -177,15 +177,15 @@ const FEATURE_LAYOUTS: Record<
   ),
 
   communication: (section) => (
-    <section id={section.id} className="scroll-mt-16 bg-white py-14 md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-16 md:px-8">
+    <section id={section.id} className="scroll-mt-16 bg-white py-10 md:py-14">
+      <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-12 md:px-8">
         <FeatureIntro section={section} />
         <div className="space-y-5 md:pl-8">
           {section.features.map((feature, index) => (
             <FeatureCard
               key={feature.title}
               feature={feature}
-              className={`max-w-[95%] border border-[#E8E2D3] p-5 sm:p-6 ${
+              className={`max-w-[95%] border border-[#E8E2D3] p-4 sm:p-5 ${
                 index === 0
                   ? "rounded-2xl rounded-bl-sm bg-[#FFF4D6]"
                   : "ml-auto rounded-2xl rounded-br-sm bg-[#FBF8F1]"
@@ -204,7 +204,7 @@ const FEATURE_LAYOUTS: Record<
       className="scroll-mt-16 overflow-hidden bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-2 md:gap-10 md:px-8">
-        <div className="rounded-[2rem] border border-white bg-white p-4 shadow-[0_18px_48px_rgba(34,34,34,0.08)] sm:p-6">
+        <div className="rounded-3xl border border-white bg-white p-3 shadow-[0_14px_38px_rgba(34,34,34,0.08)] sm:p-5">
           <div className="mb-5 flex items-center justify-between gap-4">
             <div>
               <p className="text-xs font-medium text-[#746A55]">
@@ -290,12 +290,12 @@ const FEATURE_LAYOUTS: Record<
   ),
 
   transportation: (section) => (
-    <section id={section.id} className="scroll-mt-16 bg-white py-14 md:py-20">
+    <section id={section.id} className="scroll-mt-16 bg-white py-10 md:py-14">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mb-10 md:mb-12">
           <FeatureIntro section={section} centered />
         </div>
-        <div className="relative grid gap-10 md:grid-cols-2 md:gap-8">
+        <div className="relative grid gap-6 md:grid-cols-2 md:gap-8">
           <svg
             aria-hidden="true"
             viewBox="0 0 600 40"
@@ -342,13 +342,13 @@ const FEATURE_LAYOUTS: Record<
   connectivity: (section) => (
     <section
       id={section.id}
-      className="scroll-mt-16 bg-[#222222] py-14 md:py-20"
+      className="scroll-mt-16 bg-[#222222] py-10 md:py-14"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mb-10 md:mb-12">
           <FeatureIntro section={section} dark centered />
         </div>
-        <div className="relative mx-auto grid max-w-4xl gap-10 sm:grid-cols-2 sm:gap-8">
+        <div className="relative mx-auto grid max-w-4xl gap-6 sm:grid-cols-2 sm:gap-6">
           <div
             aria-hidden="true"
             className="absolute bottom-10 left-1/2 top-10 hidden border-l border-dashed border-[#F3C844]/35 sm:block"
@@ -385,11 +385,11 @@ const FEATURE_LAYOUTS: Record<
   academics: (section) => (
     <section
       id={section.id}
-      className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20 home-warm-background"
+      className="scroll-mt-16 bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
     >
-      <div className="mx-auto grid max-w-6xl gap-9 px-5 md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-14 md:px-8">
+      <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-10 md:px-8">
         <FeatureIntro section={section} />
-        <div className="grid gap-10 sm:grid-cols-2 sm:gap-8">
+        <div className="grid gap-6 sm:grid-cols-2 sm:gap-6">
           {section.features.map((feature, index) => {
             const Icon = FEATURE_ICONS[feature.icon];
             return (
@@ -427,15 +427,15 @@ const FEATURE_LAYOUTS: Record<
   ),
 
   fees: (section) => (
-    <section id={section.id} className="scroll-mt-16 bg-white py-14 md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-2 md:items-center md:gap-16 md:px-8">
+    <section id={section.id} className="scroll-mt-16 bg-white py-10 md:py-14">
+      <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-2 md:items-center md:gap-12 md:px-8">
         <FeatureIntro section={section} />
-        <div className="relative rounded-[2rem] bg-[#F7F1DE] p-4 sm:p-7">
+        <div className="relative rounded-3xl bg-[#F7F1DE] p-3 sm:p-5">
           <div
             aria-hidden="true"
             className="absolute left-8 right-8 top-0 h-3 -translate-y-1/2 rounded-full bg-[#F7F1DE]"
           />
-          <div className="rounded-2xl border border-[#E8E2D3] bg-white p-5 shadow-[0_18px_50px_rgba(34,34,34,0.08)] sm:p-7">
+          <div className="rounded-xl border border-[#E8E2D3] bg-white p-4 shadow-[0_14px_38px_rgba(34,34,34,0.08)] sm:p-5">
             <div className="mb-5 flex items-center justify-between gap-4 border-b border-[#E8E2D3] pb-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#927000]">
@@ -501,7 +501,7 @@ const FEATURE_LAYOUTS: Record<
   automation: (section) => (
     <section
       id={section.id}
-      className="scroll-mt-16 bg-[#F3F0E8] py-14 md:py-20 home-warm-background"
+      className="scroll-mt-16 bg-[#F3F0E8] py-10 md:py-14 home-warm-background"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mb-10 md:mb-12">
@@ -555,7 +555,7 @@ export default function FeaturesPageContent() {
         id="features-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-8 px-5 py-10 md:grid-cols-[0.9fr_1.1fr] md:gap-10 md:px-8 md:py-14">
+        <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-6 px-5 py-8 md:grid-cols-[0.9fr_1.1fr] md:gap-8 md:px-8 md:py-10">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               8AM FEATURES
@@ -761,7 +761,7 @@ export default function FeaturesPageContent() {
 
       <section
         id="features-cta"
-        className="relative isolate overflow-hidden bg-[#222222] py-14 text-white md:py-20"
+        className="relative isolate overflow-hidden bg-[#222222] py-10 text-white md:py-14"
       >
         <div
           aria-hidden="true"

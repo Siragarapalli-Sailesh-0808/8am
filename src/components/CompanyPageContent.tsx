@@ -123,7 +123,7 @@ export default function CompanyPageContent() {
         id="about-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-[0.92fr_1.08fr] md:px-8 md:py-16">
+        <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-6 px-5 py-10 md:grid-cols-[0.92fr_1.08fr] md:px-8 md:py-12">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               ABOUT 8AM
@@ -161,9 +161,9 @@ export default function CompanyPageContent() {
 
       <section
         id="our-story"
-        className="scroll-mt-16 bg-white py-16 md:py-24"
+        className="scroll-mt-16 bg-white py-12 md:py-16"
       >
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.78fr_1.22fr] md:gap-20 md:px-8">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.78fr_1.22fr] md:gap-12 md:px-8">
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               WHO WE ARE
@@ -186,13 +186,17 @@ export default function CompanyPageContent() {
                 Technology should make everyday school work easier.
               </p>
             </div>
+            <p>
+              We keep improving our tools based on what schools need and how
+              people use them, helping school communities stay connected.
+            </p>
           </div>
         </div>
       </section>
 
       <section
         id="our-mission"
-        className="relative isolate overflow-hidden bg-[#222222] py-16 text-white md:py-24"
+        className="relative isolate overflow-hidden bg-[#222222] py-12 text-white md:py-16"
       >
         <div
           aria-hidden="true"
@@ -202,7 +206,7 @@ export default function CompanyPageContent() {
           aria-hidden="true"
           className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-6 px-5 lg:grid-cols-2 lg:gap-12 lg:px-8">
           <MissionIllustration />
           <div className="max-w-xl">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
@@ -240,9 +244,9 @@ export default function CompanyPageContent() {
 
       <section
         id="our-vision"
-        className="overflow-hidden bg-[#F3F0E8] py-16 md:py-24 home-warm-background"
+        className="overflow-hidden bg-[#F3F0E8] py-12 md:py-16 home-warm-background"
       >
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-16 md:px-8">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-12 md:px-8">
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               OUR VISION
@@ -271,7 +275,7 @@ export default function CompanyPageContent() {
             ].map(({ title, text, Icon }) => (
               <div
                 key={title}
-                className="group relative rounded-2xl border border-[#E8D99F] bg-white/75 p-5 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg sm:px-4 sm:py-7 sm:text-center"
+                className="group relative rounded-2xl border border-[#E8D99F] bg-white/75 p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg sm:px-4 sm:py-5 sm:text-center"
               >
                 <span className="relative mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000] transition-colors group-hover:bg-[#E0B100] group-hover:text-[#222222] sm:mx-auto">
                   <Icon aria-hidden="true" className="h-5 w-5" />
@@ -288,10 +292,10 @@ export default function CompanyPageContent() {
 
       <section
         id="core-values"
-        className="bg-white py-16 md:py-24"
+        className="bg-white py-12 md:py-16"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="mb-10 flex flex-col justify-between gap-5 md:mb-14 md:flex-row md:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-4 md:mb-10 md:flex-row md:items-end">
             <div>
               <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
                 WHAT GUIDES US
@@ -329,10 +333,10 @@ export default function CompanyPageContent() {
 
       <section
         id="our-approach"
-        className="overflow-hidden bg-[#F3F0E8] py-16 md:py-24 home-warm-background"
+        className="overflow-hidden bg-[#F3F0E8] py-12 md:py-16 home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
+          <div className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               HOW WE THINK
             </p>
@@ -343,7 +347,7 @@ export default function CompanyPageContent() {
               We listen to people and understand their daily challenges.
             </p>
           </div>
-          <div className="relative grid gap-8 md:grid-cols-3 md:gap-10">
+          <div className="relative grid gap-6 md:grid-cols-3 md:gap-8">
             <div
               aria-hidden="true"
               className="absolute left-[16%] right-[16%] top-8 hidden border-t border-dashed border-[#C8BFA9] md:block"
@@ -366,33 +370,8 @@ export default function CompanyPageContent() {
       </section>
 
       <section
-        id="our-commitment"
-        className="bg-white py-16 text-[#222222] md:py-24"
-      >
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.7fr_1.3fr] md:items-center md:gap-16 md:px-8">
-          <div>
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              OUR COMMITMENT
-            </p>
-            <h2 className="max-w-sm font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-              We keep improving for schools.
-            </h2>
-          </div>
-          <div className="border-l border-[#D8D1C4] pl-6 sm:pl-9">
-            <p className="text-sm leading-[1.9] text-[#57534E] sm:text-base">
-              We improve our tools based on what schools need and how people
-              use them.
-            </p>
-            <p className="mt-6 font-serif text-xl leading-snug text-[#222222] sm:text-2xl">
-              Our goal is to help schools stay connected.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section
         id="about-cta"
-        className="relative isolate overflow-hidden bg-[#222222] py-16 text-white md:py-20"
+        className="relative isolate overflow-hidden bg-[#222222] py-12 text-white md:py-16"
       >
         <div
           aria-hidden="true"

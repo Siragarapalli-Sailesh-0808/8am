@@ -49,7 +49,7 @@ export default async function FeatureGroupPage({
     <main className="w-full">
       <StickyHeader />
       <article>
-        <section className="home-warm-background bg-[#FBF8F1] py-14 md:py-20">
+        <section className="home-warm-background bg-[#FBF8F1] py-10 md:py-14">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
             <Link
               href="/features"
@@ -70,7 +70,7 @@ export default async function FeatureGroupPage({
           </div>
         </section>
 
-        <section className="bg-white py-14 md:py-20">
+        <section className="bg-white py-10 md:py-14">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
             <div className="mb-9 max-w-2xl">
               <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
@@ -84,7 +84,7 @@ export default async function FeatureGroupPage({
               {featureGroup.features.map((feature) => (
                 <article
                   key={feature.title}
-                  className="rounded-2xl border border-[#E8E2D3] bg-white p-5 sm:p-6"
+                  className="rounded-xl border border-[#E8E2D3] bg-white p-4 sm:p-5"
                 >
                   <span
                     aria-hidden="true"
@@ -102,7 +102,7 @@ export default async function FeatureGroupPage({
           </div>
         </section>
 
-        <section className="home-warm-background bg-[#F3F0E8] py-14 md:py-20">
+        <section className="home-warm-background bg-[#F3F0E8] py-10 md:py-14">
           <div className="mx-auto max-w-3xl px-5 text-center md:px-8">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               MORE DETAILS COMING SOON

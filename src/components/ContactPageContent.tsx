@@ -67,7 +67,7 @@ export default function ContactPageContent() {
         id="contact-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid min-h-[calc(88svh-3.5rem)] max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1fr_0.85fr] md:px-8 md:py-20">
+        <div className="relative mx-auto grid min-h-[calc(88svh-3.5rem)] max-w-6xl items-center gap-6 px-5 py-10 md:grid-cols-[1fr_0.85fr] md:px-8 md:py-14">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               GET IN TOUCH
@@ -105,7 +105,7 @@ export default function ContactPageContent() {
             className="relative mx-auto w-full max-w-[28rem] py-6"
           >
             <div className="absolute inset-4 rounded-[2.5rem] bg-[#F3C844]/25 blur-xl" />
-            <div className="relative rounded-[2rem] border border-white bg-white p-5 shadow-[0_30px_90px_rgba(34,34,34,0.12)] sm:p-7">
+            <div className="relative rounded-3xl border border-white bg-white p-4 shadow-[0_18px_48px_rgba(34,34,34,0.1)] sm:p-6">
               <div className="mb-7 flex items-center justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#927000]">
@@ -146,7 +146,7 @@ export default function ContactPageContent() {
 
       <section
         id="contact-intro"
-        className="scroll-mt-16 bg-white py-14 md:py-20"
+        className="scroll-mt-16 bg-white py-10 md:py-14"
       >
         <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
@@ -164,7 +164,7 @@ export default function ContactPageContent() {
 
       <section
         id="contact-info"
-        className="scroll-mt-16 bg-[#F3F0E8] py-14 md:py-20 home-warm-background"
+        className="scroll-mt-16 bg-[#F3F0E8] py-10 md:py-14 home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
@@ -185,7 +185,7 @@ export default function ContactPageContent() {
             {contactItems.map(({ title, description, href, Icon }) => (
               <article
                 key={title}
-                className="group rounded-2xl border border-[#E8E2D3] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9BF6E] hover:shadow-lg sm:p-6"
+                className="group rounded-xl border border-[#E8E2D3] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9BF6E] hover:shadow-lg sm:p-5"
               >
                 <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#927000] transition-colors group-hover:bg-[#E0B100] group-hover:text-[#222222]">
                   <Icon aria-hidden="true" className="h-5 w-5" />
@@ -248,7 +248,7 @@ export default function ContactPageContent() {
 
       <section
         id="contact-faq"
-        className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20 home-warm-background"
+        className="scroll-mt-16 bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mb-9 max-w-2xl">
@@ -263,7 +263,7 @@ export default function ContactPageContent() {
             {faqs.map(({ question, answer }) => (
               <article
                 key={question}
-                className="rounded-2xl border border-[#E8E2D3] bg-white p-5 transition-colors hover:border-[#D9BF6E] sm:p-6"
+                className="rounded-xl border border-[#E8E2D3] bg-white p-4 transition-colors hover:border-[#D9BF6E] sm:p-5"
               >
                 <h3 className="mb-3 text-base font-semibold leading-snug text-[#222222]">
                   {question}
@@ -279,7 +279,7 @@ export default function ContactPageContent() {
 
       <section
         id="contact-cta"
-        className="relative isolate overflow-hidden bg-[#222222] py-14 text-white md:py-20"
+        className="relative isolate overflow-hidden bg-[#222222] py-10 text-white md:py-14"
       >
         <div
           aria-hidden="true"

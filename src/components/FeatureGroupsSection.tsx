@@ -44,7 +44,7 @@ const PETALS: PetalStyle[] = [
     iconColor: "text-[#927000]",
     titleColor: "text-[#927000]",
     left: "47.25%",
-    top: "23.75%",
+    top: "24%",
     icon: Building2,
   },
   {
@@ -54,7 +54,7 @@ const PETALS: PetalStyle[] = [
     iconColor: "text-[#B45309]",
     titleColor: "text-[#B45309]",
     left: "74.1%",
-    top: "39.3%",
+    top: "36.3%",
     icon: GraduationCap,
   },
   {
@@ -63,8 +63,8 @@ const PETALS: PetalStyle[] = [
     iconBg: "bg-[#222222]",
     iconColor: "text-[#F3C844]",
     titleColor: "text-[#222222]",
-    left: "67.7%",
-    top: "69.6%",
+    left: "68.5%",
+    top: "66.5%",
     icon: MessageSquareText,
   },
   {
@@ -73,8 +73,8 @@ const PETALS: PetalStyle[] = [
     iconBg: "bg-[#F8F7F2]",
     iconColor: "text-[#222222]",
     titleColor: "text-[#222222]",
-    left: "36.8%",
-    top: "72.8%",
+    left: "38%",
+    top: "72.5%",
     icon: Bus,
   },
   {
@@ -91,6 +91,14 @@ const PETALS: PetalStyle[] = [
 
 const PETAL_PATH =
   "M 144 200 C 220 105, 405 68, 490 128 C 535 165, 515 248, 442 278 C 385 258, 345 282, 312 308 C 260 240, 200 210, 144 200 Z";
+
+const DIAGRAM_DESCRIPTIONS: Record<string, string> = {
+  "school-operations": "Set up schools and track activity.",
+  "student-management": "Manage students, staff, families, and learning.",
+  communication: "School updates and parent concerns.",
+  transportation: "Manage buses, routes, cards, and tracking.",
+  "smart-technology": "Manage fees, absences, and complaint calls.",
+};
 
 export default function FeatureGroupsSection({
   sectionId = "platform-features",
@@ -111,10 +119,10 @@ export default function FeatureGroupsSection({
   return (
     <section
       id={sectionId}
-      className="relative isolate scroll-mt-14 overflow-hidden border-t border-[#E8E2D3] bg-white pt-0 pb-14 md:pb-20"
+      className="relative isolate scroll-mt-14 overflow-hidden border-t border-[#E8E2D3] bg-white pt-0 pb-10 md:pb-14"
     >
       <div
-        className={`relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 md:gap-12 md:px-8 ${
+        className={`relative z-10 mx-auto grid min-w-0 max-w-6xl items-center gap-6 px-5 md:gap-8 md:px-8 ${
           diagramOnLeft
             ? "md:grid-cols-[1.15fr_0.85fr]"
             : "md:grid-cols-[0.85fr_1.15fr]"
@@ -132,20 +140,20 @@ export default function FeatureGroupsSection({
         )}
 
         <div
-          className={`max-w-xl md:pr-4 ${
+          className={`w-full min-w-0 max-w-xl md:pr-4 ${
             diagramOnLeft ? "md:order-2 md:pl-4 md:pr-0" : ""
           }`}
         >
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             {eyebrow}
           </p>
-          <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl md:text-5xl">
+          <h2 className="break-words font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl md:text-5xl">
             {heading}
           </h2>
           {descriptions.map((description, index) => (
             <p
               key={description}
-              className={`${index === 0 ? "mt-8" : "mt-5"} text-sm leading-relaxed text-[#57534E] sm:text-base md:text-lg`}
+              className={`${index === 0 ? "mt-5" : "mt-3"} min-w-0 break-words text-sm leading-relaxed text-[#57534E] sm:text-base md:text-lg`}
             >
               {description}
             </p>
@@ -162,8 +170,8 @@ export default function FeatureGroupsSection({
           </div>
         </div>
 
-        <div className={`block ${diagramOnLeft ? "md:order-1" : ""}`}>
-          <div className="relative mx-auto aspect-square w-full max-w-[500px] select-none">
+        <div className={`block min-w-0 ${diagramOnLeft ? "md:order-1" : ""}`}>
+          <div className="relative mx-auto aspect-square w-full max-w-[520px] select-none">
             <svg
               viewBox="0 0 800 800"
               className="h-full w-full overflow-visible"
@@ -241,22 +249,26 @@ export default function FeatureGroupsSection({
               const content = (
                 <>
                   <span
-                    className={`mb-1 flex h-7 w-7 items-center justify-center rounded-full shadow-sm md:h-8 md:w-8 ${petal.iconBg} ${petal.iconColor}`}
+                    className={`mb-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full shadow-sm md:h-7 md:w-7 ${petal.iconBg} ${petal.iconColor}`}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className="h-3.5 w-3.5 md:h-4 md:w-4" />
                   </span>
                   <span
-                    className={`mb-1 text-[8px] font-black leading-tight tracking-wide md:text-[9px] ${petal.titleColor}`}
+                    className={`mb-0.5 max-w-full whitespace-nowrap text-[8px] font-black leading-tight tracking-wide md:text-[9px] ${petal.titleColor}`}
                   >
                     {group.title}
                   </span>
-                  <span className="text-[7.5px] font-medium leading-[1.05] text-[#57534E] md:text-[9px] md:leading-snug">
-                    {group.description}
+                  <span className="max-w-full break-words text-[7.5px] font-medium leading-[1] text-[#57534E] md:text-[9px] md:leading-tight">
+                    {DIAGRAM_DESCRIPTIONS[group.id] ?? group.description}
                   </span>
                 </>
               );
+              const isLowerPetal =
+                group.id === "communication" || group.id === "transportation";
               const className =
-                "absolute flex w-[26%] max-w-[90px] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center md:w-[18%] md:max-w-[132px]";
+                `absolute flex h-[20%] w-[26%] max-w-[90px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-0.5 text-center md:w-[18%] md:max-w-[132px] ${
+                  isLowerPetal ? "h-[16%] md:h-[18%]" : ""
+                }`;
               const style = { left: petal.left, top: petal.top };
 
               return linkGroups ? (

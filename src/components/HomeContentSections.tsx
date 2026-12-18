@@ -128,7 +128,7 @@ export function Why8amSection() {
   return (
     <section
       id="why-8am"
-      className="relative isolate scroll-mt-14 overflow-hidden bg-[#F3F0E8] py-14 md:py-20"
+      className="relative isolate scroll-mt-14 overflow-hidden bg-[#F3F0E8] py-10 md:py-14"
     >
       <div
         aria-hidden="true"
@@ -138,7 +138,7 @@ export function Why8amSection() {
         aria-hidden="true"
         className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
-      <div className="relative z-10 mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div className="relative z-10 mx-auto grid max-w-6xl gap-6 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <div>
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             WHY 8AM
@@ -163,7 +163,7 @@ export function Why8amSection() {
           {WHY_8AM_HIGHLIGHTS.map((highlight, index) => (
             <article
               key={highlight.title}
-              className={`rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6 ${
+              className={`rounded-xl border p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-5 ${
                 index === 1
                   ? "border-[#D6C16D] bg-[#F3C844]"
                   : "border-[#E8E2D3] bg-white"
@@ -187,7 +187,7 @@ export function ExperienceSection() {
   return (
     <section
       id="8am-experience"
-      className="relative isolate scroll-mt-14 overflow-hidden bg-[#FBF8F1] py-14 text-[#222222] md:py-20"
+      className="relative isolate scroll-mt-14 overflow-hidden bg-[#FBF8F1] py-10 text-[#222222] md:py-14"
     >
       <div
         aria-hidden="true"
@@ -198,7 +198,7 @@ export function ExperienceSection() {
         className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
       <div className="relative z-10 mx-auto max-w-6xl px-5 md:px-8">
-        <div className="grid gap-8 border-b border-[#E5DDCE] pb-9 md:grid-cols-[1.05fr_0.95fr] md:items-start md:gap-16 md:pb-12">
+        <div className="grid gap-6 border-b border-[#E5DDCE] pb-7 md:grid-cols-[1.05fr_0.95fr] md:items-start md:gap-12 md:pb-9">
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               WHAT 8AM HELPS YOU DO
@@ -277,9 +277,9 @@ export function VisionSection() {
   return (
     <section
       id="our-vision"
-      className="relative isolate scroll-mt-14 overflow-hidden bg-white py-12 md:py-20"
+      className="relative isolate scroll-mt-14 overflow-hidden bg-white py-10 md:py-14"
     >
-      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-2 lg:gap-16 lg:px-8">
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-6 px-5 lg:grid-cols-2 lg:gap-12 lg:px-8">
         <div className="relative mx-auto aspect-[1.1/1] w-full max-w-[34rem]">
           <div
             aria-hidden="true"
@@ -347,7 +347,7 @@ export function GetStartedSection() {
   return (
     <section
       id="get-started"
-      className="relative isolate scroll-mt-14 overflow-hidden bg-[#222222] py-14 text-white md:py-20"
+      className="relative isolate scroll-mt-14 overflow-hidden bg-[#222222] py-10 text-white md:py-14"
     >
       <div
         aria-hidden="true"
@@ -357,7 +357,7 @@ export function GetStartedSection() {
         aria-hidden="true"
         className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 md:grid-cols-[1.05fr_0.95fr] md:gap-14">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 sm:px-8 md:grid-cols-[1.05fr_0.95fr] md:gap-10">
         <div>
           <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
             GET STARTED

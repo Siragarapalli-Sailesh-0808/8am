@@ -93,7 +93,7 @@ export default function DemoPageContent() {
         id="demo-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid min-h-[calc(88svh-3.5rem)] max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[0.92fr_1.08fr] md:px-8 md:py-18">
+        <div className="relative mx-auto grid min-h-[calc(88svh-3.5rem)] max-w-6xl items-center gap-6 px-5 py-10 md:grid-cols-[0.92fr_1.08fr] md:px-8 md:py-14">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               EXPERIENCE 8AM
@@ -134,9 +134,9 @@ export default function DemoPageContent() {
 
       <section
         id="demo-intro"
-        className="scroll-mt-16 bg-white py-14 md:py-20"
+        className="scroll-mt-16 bg-white py-10 md:py-14"
       >
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.8fr_1.2fr] md:items-start md:gap-16 md:px-8">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.8fr_1.2fr] md:items-start md:gap-12 md:px-8">
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               YOUR FIRST STEP
@@ -158,9 +158,9 @@ export default function DemoPageContent() {
 
       <section
         id="demo-benefits"
-        className="scroll-mt-16 bg-[#222222] py-14 text-white md:py-20"
+        className="scroll-mt-16 bg-[#222222] py-10 text-white md:py-14"
       >
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.78fr_1.22fr] md:items-start md:gap-16 md:px-8">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.78fr_1.22fr] md:items-start md:gap-12 md:px-8">
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
               WHAT TO EXPECT
@@ -198,9 +198,9 @@ export default function DemoPageContent() {
 
       <section
         id="demo-form"
-        className="scroll-mt-16 bg-[#FBF8F1] py-14 md:py-20 home-warm-background"
+        className="scroll-mt-16 bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
       >
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[0.72fr_1.28fr] md:gap-14 md:px-8">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.72fr_1.28fr] md:gap-10 md:px-8">
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               REQUEST YOUR DEMO
@@ -222,7 +222,7 @@ export default function DemoPageContent() {
               </p>
             </div>
           </div>
-          <div className="rounded-3xl border border-[#E8E2D3] bg-white p-5 shadow-[0_20px_60px_rgba(34,34,34,0.05)] sm:p-8 md:p-10">
+          <div className="rounded-2xl border border-[#E8E2D3] bg-white p-4 shadow-[0_12px_36px_rgba(34,34,34,0.05)] sm:p-6">
             <DemoRequestForm />
           </div>
         </div>
@@ -230,7 +230,7 @@ export default function DemoPageContent() {
 
       <section
         id="demo-next"
-        className="scroll-mt-16 bg-white py-14 md:py-20"
+        className="scroll-mt-16 bg-white py-10 md:py-14"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
@@ -241,7 +241,7 @@ export default function DemoPageContent() {
               Three Simple Steps to Get Started.
             </h2>
           </div>
-          <div className="relative grid gap-8 md:grid-cols-3 md:gap-10">
+          <div className="relative grid gap-6 md:grid-cols-3 md:gap-8">
             <div
               aria-hidden="true"
               className="absolute left-[16%] right-[16%] top-8 hidden border-t border-dashed border-[#D8D1C4] md:block"
@@ -265,7 +265,7 @@ export default function DemoPageContent() {
 
       <section
         id="demo-faq"
-        className="scroll-mt-16 bg-[#F3F0E8] py-14 md:py-20 home-warm-background"
+        className="scroll-mt-16 bg-[#F3F0E8] py-10 md:py-14 home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mb-9 max-w-2xl">
@@ -280,7 +280,7 @@ export default function DemoPageContent() {
             {demoFaqs.map(({ question, answer }) => (
               <article
                 key={question}
-                className="rounded-2xl border border-[#E8E2D3] bg-white p-5 transition-colors hover:border-[#D9BF6E] sm:p-6"
+                className="rounded-xl border border-[#E8E2D3] bg-white p-4 transition-colors hover:border-[#D9BF6E] sm:p-5"
               >
                 <h3 className="mb-3 text-base font-semibold leading-snug text-[#222222]">
                   {question}
@@ -296,7 +296,7 @@ export default function DemoPageContent() {
 
       <section
         id="demo-cta"
-        className="relative isolate overflow-hidden bg-[#222222] py-14 text-white md:py-20"
+        className="relative isolate overflow-hidden bg-[#222222] py-10 text-white md:py-14"
       >
         <div
           aria-hidden="true"

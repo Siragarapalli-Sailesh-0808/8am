@@ -202,7 +202,7 @@ export default function ParentsPageContent() {
         id="parent-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-start gap-10 px-5 pt-6 pb-12 sm:pt-8 md:grid-cols-2 md:items-center md:px-8 md:py-12">
+        <div className="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-start gap-6 px-5 pt-6 pb-10 sm:pt-8 md:grid-cols-2 md:items-center md:px-8 md:py-10">
           <div className="relative z-10">
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               FOR PARENTS
@@ -245,7 +245,7 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-experience"
-        className="scroll-mt-14 bg-white py-14 md:py-20"
+        className="scroll-mt-14 bg-white py-10 md:py-14"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto max-w-3xl text-center">
@@ -267,11 +267,11 @@ export default function ParentsPageContent() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-8 sm:grid-cols-3 md:mt-14 md:gap-12">
+          <div className="mt-8 grid gap-6 sm:grid-cols-3 md:mt-10 md:gap-8">
             {PARENT_HIGHLIGHTS.map(({ Icon, title, description }) => (
               <article
                 key={title}
-                className="rounded-2xl bg-[#FBF8F1] p-5 text-left sm:p-6"
+                className="rounded-xl bg-[#FBF8F1] p-4 text-left sm:p-5"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F3C844] text-[#222222]">
@@ -296,7 +296,7 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-information"
-        className="scroll-mt-14 bg-[#FBF8F1] py-14 md:py-20 home-warm-background"
+        className="scroll-mt-14 bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
@@ -345,9 +345,9 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-journey"
-        className="scroll-mt-14 bg-white py-14 md:py-20"
+        className="scroll-mt-14 bg-white py-10 md:py-14"
       >
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2 md:gap-14 md:px-8">
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-2 md:gap-10 md:px-8">
           <SchoolDayVisual />
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
@@ -384,7 +384,7 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-communication"
-        className="scroll-mt-14 bg-[#FBF8F1] py-14 md:py-20 home-warm-background"
+        className="scroll-mt-14 bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
@@ -427,7 +427,7 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-benefits"
-        className="scroll-mt-14 bg-white py-14 md:py-20"
+        className="scroll-mt-14 bg-white py-10 md:py-14"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
@@ -449,17 +449,19 @@ export default function ParentsPageContent() {
             {PARENT_BENEFITS.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="border-t border-[#D8D1C4] pt-5"
+                className="min-w-0"
               >
                 <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#927000]">
                   {String(index + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mb-2 font-serif text-base font-bold text-[#222222]">
-                  {benefit.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#57534E]">
-                  {benefit.description}
-                </p>
+                <div className="border-t border-[#D8D1C4] pt-4">
+                  <h3 className="mb-2 font-serif text-base font-bold text-[#222222]">
+                    {benefit.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#57534E]">
+                    {benefit.description}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
@@ -468,7 +470,7 @@ export default function ParentsPageContent() {
 
       <section
         id="parent-cta"
-        className="relative isolate scroll-mt-14 overflow-hidden bg-[#222222] py-14 text-white md:py-20"
+        className="relative isolate scroll-mt-14 overflow-hidden bg-[#222222] py-10 text-white md:py-14"
       >
         <div
           aria-hidden="true"
