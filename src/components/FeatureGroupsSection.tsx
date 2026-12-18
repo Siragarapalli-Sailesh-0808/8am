@@ -22,17 +22,17 @@ type FeatureGroupsSectionProps = {
   squareCards?: boolean;
 };
 
-const WHEEL_COLORS = [
-  "#2F80B8",
-  "#7B3E9D",
-  "#1B8A7A",
-  "#7D5229",
-  "#E08B1B",
-  "#C7286B",
-  "#55724C",
-  "#3B5998",
-  "#B85D3B",
-  "#222222",
+const WHEEL_PALETTE = [
+  { fill: "#E0AB20", iconColor: "#222222", numberColor: "#927000" },
+  { fill: "#222222", iconColor: "#F3C844", numberColor: "#222222" },
+  { fill: "#927000", iconColor: "#FFFFFF", numberColor: "#927000" },
+  { fill: "#F3C844", iconColor: "#222222", numberColor: "#927000" },
+  { fill: "#403B32", iconColor: "#F3C844", numberColor: "#403B32" },
+  { fill: "#B88912", iconColor: "#FFFFFF", numberColor: "#927000" },
+  { fill: "#2E2A24", iconColor: "#F3C844", numberColor: "#2E2A24" },
+  { fill: "#C9981A", iconColor: "#FFFFFF", numberColor: "#927000" },
+  { fill: "#5A5243", iconColor: "#FFFFFF", numberColor: "#5A5243" },
+  { fill: "#D4A11C", iconColor: "#222222", numberColor: "#927000" },
 ];
 
 function polar(cx: number, cy: number, r: number, angleDeg: number) {
@@ -167,7 +167,7 @@ export default function FeatureGroupsSection({
               const midDeg = -90 + index * stepDeg;
               const startDeg = midDeg - stepDeg / 2 + 1.8;
               const endDeg = midDeg + stepDeg / 2 - 1.8;
-              const color = WHEEL_COLORS[index % WHEEL_COLORS.length];
+              const palette = WHEEL_PALETTE[index % WHEEL_PALETTE.length];
               const iconPos = polar(380, 380, 172, midDeg);
               const labelPos = polar(380, 380, 282, midDeg);
               const numberLabel = String(index + 1).padStart(2, "0");
@@ -203,8 +203,8 @@ export default function FeatureGroupsSection({
                         startDeg,
                         startDeg + stepDeg * 0.34,
                       )}
-                      fill={color}
-                      fillOpacity="0.92"
+                      fill={palette.fill}
+                      fillOpacity="0.95"
                     />
                   </g>
 
@@ -212,7 +212,7 @@ export default function FeatureGroupsSection({
                     cx={iconPos.x}
                     cy={iconPos.y}
                     r="25"
-                    fill={color}
+                    fill={palette.fill}
                     stroke="#FFFFFF"
                     strokeWidth="3"
                   />
@@ -221,7 +221,7 @@ export default function FeatureGroupsSection({
                     y={iconPos.y - 12}
                     width={24}
                     height={24}
-                    className="text-white"
+                    style={{ color: palette.iconColor }}
                     strokeWidth={2.2}
                     aria-hidden="true"
                   />
@@ -231,7 +231,7 @@ export default function FeatureGroupsSection({
                     y={numY}
                     textAnchor="middle"
                     dominantBaseline="central"
-                    fill={color}
+                    fill={palette.numberColor}
                     fontSize="19"
                     fontWeight="800"
                   >
@@ -299,7 +299,7 @@ export default function FeatureGroupsSection({
                 cx={380 + (idx - (count - 1) / 2) * 11}
                 cy="414"
                 r="3.5"
-                fill={WHEEL_COLORS[idx % WHEEL_COLORS.length]}
+                fill={WHEEL_PALETTE[idx % WHEEL_PALETTE.length].fill}
               />
             ))}
           </svg>
