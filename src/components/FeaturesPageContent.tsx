@@ -5,7 +5,6 @@ import {
   Bus,
   Building2,
   ChartNoAxesCombined,
-  ChevronDown,
   ContactRound,
   GraduationCap,
   MapPinned,
@@ -54,6 +53,7 @@ interface FeatureCardProps {
   feature: PlatformFeature;
   className: string;
   titleClassName?: string;
+  titleRule?: boolean;
   descriptionClassName?: string;
   iconClassName?: string;
 }
@@ -62,6 +62,7 @@ function FeatureCard({
   feature,
   className,
   titleClassName = "text-[#222222]",
+  titleRule = false,
   descriptionClassName = "text-[#57534E]",
   iconClassName = "bg-[#FFF4D6] text-[#927000]",
 }: FeatureCardProps) {
@@ -76,9 +77,21 @@ function FeatureCard({
           <Icon aria-hidden="true" className="h-5 w-5" />
         </span>
         <h3
-          className={`min-w-0 font-serif text-lg font-bold leading-snug sm:text-xl ${titleClassName}`}
+          className={`min-w-0 font-serif text-lg font-bold leading-snug sm:text-xl ${
+            titleRule ? "flex items-center gap-2" : ""
+          } ${titleClassName}`}
         >
-          {feature.title}
+          {titleRule ? (
+            <>
+              <span className="min-w-0">{feature.title}</span>
+              <span
+                aria-hidden="true"
+                className="h-px min-w-8 flex-1 bg-[#E8E2D3]"
+              />
+            </>
+          ) : (
+            feature.title
+          )}
         </h3>
         <p
           className={`mt-1 text-sm leading-relaxed ${descriptionClassName}`}
@@ -135,18 +148,27 @@ const FEATURE_LAYOUTS: Record<
       id={section.id}
       className="scroll-mt-16 bg-[#222222] py-10 md:py-14"
     >
-      <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-12 md:px-8">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10 md:px-8">
         <FeatureIntro section={section} dark />
-        <div className="divide-y divide-white/15">
-          {section.features.map((feature) => (
-            <FeatureCard
+        <div className="grid gap-3 sm:grid-cols-2 md:gap-4">
+          {section.features.map((feature, index) => (
+            <div
               key={feature.title}
-              feature={feature}
-              className="py-6 first:pt-0 last:pb-0"
-              titleClassName="text-white"
-              descriptionClassName="text-white/70"
-              iconClassName="bg-white/10 text-[#F3C844]"
-            />
+              className="relative min-h-[148px] overflow-hidden rounded-xl"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-3 top-2 z-10 font-serif text-4xl font-bold leading-none text-[#927000]/10"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <FeatureCard
+                feature={feature}
+                className="h-full rounded-xl border border-white bg-white p-4"
+                titleRule
+                iconClassName="bg-[#FFF4D6] text-[#927000]"
+              />
+            </div>
           ))}
         </div>
       </div>
@@ -569,7 +591,7 @@ export default function FeaturesPageContent() {
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
-                href="#feature-details"
+                href="#all-school-administration"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333]"
               >
                 Explore Features
@@ -741,23 +763,14 @@ export default function FeaturesPageContent() {
         </div>
       </section>
 
-      <details id="feature-details" className="group bg-[#FBF8F1]">
-        <summary className="mx-auto flex max-w-6xl cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-sm font-semibold text-[#222222] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#927000] md:px-8">
-          <span>View full feature details</span>
-          <ChevronDown
-            aria-hidden="true"
-            className="h-4 w-4 shrink-0 text-[#927000] transition-transform group-open:rotate-180"
+      <div id="feature-details" className="bg-[#FBF8F1]">
+        {FEATURE_SECTIONS.map((section) => (
+          <FeatureSectionView
+            key={section.id}
+            section={{ ...section, id: `all-${section.id}` }}
           />
-        </summary>
-        <div className="border-t border-[#E8E2D3]">
-          {FEATURE_SECTIONS.map((section) => (
-            <FeatureSectionView
-              key={section.id}
-              section={{ ...section, id: `all-${section.id}` }}
-            />
-          ))}
-        </div>
-      </details>
+        ))}
+      </div>
 
       <section
         id="features-cta"

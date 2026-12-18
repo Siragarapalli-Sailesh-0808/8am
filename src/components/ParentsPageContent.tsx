@@ -219,7 +219,7 @@ export default function ParentsPageContent() {
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
-                href="#parent-experience"
+                href="#parent-information"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333]"
               >
                 Explore Parent Features

@@ -64,110 +64,110 @@ export default function DemoRequestForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="block text-sm font-medium text-[#222222]">
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="block text-xs font-medium text-[#222222]">
             Full Name <span className="text-[#927000]">*</span>
             <input
               autoComplete="name"
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
               name="name"
               placeholder="Your name"
               required
             />
           </label>
-          <label className="block text-sm font-medium text-[#222222]">
+          <label className="block text-xs font-medium text-[#222222]">
             Work Email Address <span className="text-[#927000]">*</span>
             <input
               autoComplete="email"
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
               name="email"
               placeholder="you@school.com"
               required
               type="email"
             />
           </label>
-          <label className="block text-sm font-medium text-[#222222]">
+          <label className="block text-xs font-medium text-[#222222]">
             Phone Number <span className="text-[#927000]">*</span>
             <input
               autoComplete="tel"
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
               name="phone"
               placeholder="+91"
               required
               type="tel"
             />
           </label>
-          <label className="block text-sm font-medium text-[#222222]">
+          <label className="block text-xs font-medium text-[#222222]">
             School / Institution Name{" "}
             <span className="text-[#927000]">*</span>
             <input
               autoComplete="organization"
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
               name="institution"
               placeholder="Your institution"
               required
             />
           </label>
-          <label className="block text-sm font-medium text-[#222222]">
+          <label className="block text-xs font-medium text-[#222222]">
             Your Designation
             <input
               autoComplete="organization-title"
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
               name="designation"
               placeholder="e.g. Principal"
             />
           </label>
-          <label className="block text-sm font-medium text-[#222222]">
+          <label className="block text-xs font-medium text-[#222222]">
             Number of Students
             <input
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
               min="1"
               name="students"
               placeholder="Approximate count"
               type="number"
             />
           </label>
-          <label className="block text-sm font-medium text-[#222222]">
+          <label className="block text-xs font-medium text-[#222222]">
             Number of Branches
             <input
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
               min="1"
               name="branches"
               placeholder="e.g. 1"
               type="number"
             />
           </label>
-          <label className="block text-sm font-medium text-[#222222]">
+          <label className="block text-xs font-medium text-[#222222]">
             Preferred Demo Date
             <input
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+              className="mt-1 w-full rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
               name="date"
               type="date"
             />
           </label>
-          <label className="block text-sm font-medium text-[#222222] sm:col-span-2">
+          <label className="block text-xs font-medium text-[#222222]">
             Preferred Time
             <input
-              className="mt-2 w-full rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20 sm:max-w-[calc(50%-0.625rem)]"
+              className="mt-1 w-full rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
               name="time"
               type="time"
             />
           </label>
         </div>
 
-        <label className="block text-sm font-medium text-[#222222]">
+        <label className="block text-xs font-medium text-[#222222]">
           Additional Requirements
           <textarea
-            className="mt-2 min-h-32 w-full resize-y rounded-xl border border-[#DDD6C8] bg-white px-4 py-3 text-sm leading-relaxed text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
+            className="mt-1 min-h-20 w-full resize-y rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-sm leading-relaxed text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
             name="requirements"
             placeholder="Anything specific you'd like us to cover?"
-            rows={4}
+            rows={2}
           />
         </label>
 
         <button
-          className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#222222] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#927000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000] sm:w-auto"
+          className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#222222] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#927000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000] sm:w-auto"
           type="submit"
         >
           Request a Demo

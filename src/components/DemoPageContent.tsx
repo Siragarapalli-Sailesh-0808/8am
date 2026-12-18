@@ -160,33 +160,39 @@ export default function DemoPageContent() {
         id="demo-benefits"
         className="scroll-mt-16 bg-[#222222] py-10 text-white md:py-14"
       >
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.78fr_1.22fr] md:items-start md:gap-12 md:px-8">
-          <div>
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10 md:px-8">
+          <div className="max-w-2xl">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
               WHAT TO EXPECT
             </p>
-            <h2 className="mb-4 max-w-md font-serif text-3xl font-bold leading-tight sm:text-4xl">
+            <h2 className="mb-4 font-serif text-3xl font-bold leading-tight sm:text-4xl">
               Get a Closer Look Before You Decide.
             </h2>
-            <p className="text-sm leading-relaxed text-white/70 sm:text-base">
+            <p className="max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
               See the platform in context and have a conversation focused on
               what matters to your institution.
             </p>
           </div>
-          <div className="divide-y divide-white/15 border-y border-white/15">
-            {demoBenefits.map(({ title, description, Icon }) => (
+          <div className="grid gap-3 sm:grid-cols-2 md:gap-4">
+            {demoBenefits.map(({ title, description, Icon }, index) => (
               <article
                 key={title}
-                className="group flex gap-4 py-5 sm:gap-6 sm:py-6"
+                className="group relative flex min-h-[108px] gap-3 overflow-hidden rounded-xl border border-white bg-white p-3 transition-transform duration-300 hover:-translate-y-0.5 sm:min-h-[116px] sm:p-4"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#F3C844] transition-colors group-hover:bg-[#F3C844] group-hover:text-[#222222]">
-                  <Icon aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="mb-1 text-base font-semibold text-white">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF4D6] text-[#927000]">
+                  <Icon aria-hidden="true" className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="mb-1.5 flex items-center gap-2">
+                    <span className="text-[9px] font-bold tracking-[0.16em] text-[#927000]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span aria-hidden="true" className="h-px flex-1 bg-[#E8E2D3]" />
+                  </div>
+                  <h3 className="mb-1 text-sm font-semibold text-[#222222]">
                     {title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-white/70">
+                  <p className="text-xs leading-snug text-[#57534E]">
                     {description}
                   </p>
                 </div>
@@ -198,9 +204,9 @@ export default function DemoPageContent() {
 
       <section
         id="demo-form"
-        className="scroll-mt-16 bg-[#FBF8F1] py-10 md:py-14 home-warm-background"
+        className="scroll-mt-16 bg-[#FBF8F1] py-7 md:py-9 home-warm-background"
       >
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.72fr_1.28fr] md:gap-10 md:px-8">
+        <div className="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-[0.72fr_1.28fr] md:items-center md:gap-12 md:px-8">
           <div>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               REQUEST YOUR DEMO
@@ -222,7 +228,7 @@ export default function DemoPageContent() {
               </p>
             </div>
           </div>
-          <div className="rounded-2xl border border-[#E8E2D3] bg-white p-4 shadow-[0_12px_36px_rgba(34,34,34,0.05)] sm:p-6">
+          <div className="rounded-2xl border border-[#E8E2D3] bg-white p-3 shadow-[0_12px_36px_rgba(34,34,34,0.05)] sm:p-4">
             <DemoRequestForm />
           </div>
         </div>
