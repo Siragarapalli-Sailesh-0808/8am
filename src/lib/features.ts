@@ -33,6 +33,7 @@ interface PlatformFeature {
 export interface FeatureModule {
   id: string;
   title: string;
+  expandedTitle?: string;
   description: string;
   icon: FeatureIcon;
   heroTitle: string;
@@ -61,17 +62,18 @@ export const FEATURE_MODULES: FeatureModule[] = [
   {
     id: "erp",
     title: "ERP",
+    expandedTitle: "Enterprise Resource Planning (ERP)",
     description:
       "Bring school setup, academics, student records, attendance, and daily administration together.",
     icon: "building",
-    heroTitle: "A Connected ERP for Your School.",
+    heroTitle: "A Connected School, Every Day.",
     heroDescription:
       "Keep school profiles, academic structures, student information, attendance, and timetables organized in one place.",
     supportingText: "One school record. A clearer view of every day.",
-    introLabel: "SCHOOL ERP",
+    introLabel: "SCHOOL ENTERPRISE RESOURCE PLANNING (ERP)",
     introTitle: "One Connected Foundation for School Administration.",
     introDescription:
-      "Organize branches, academic calendars, student profiles, attendance, and timetables within one ERP workspace.",
+      "Organize branches, academic calendars, student profiles, attendance, and timetables within one Enterprise Resource Planning (ERP) workspace.",
     features: [
       {
         title: "School Profile and Branches",
@@ -141,7 +143,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     description:
       "Set up fee plans, record payments, follow dues, and keep collection information organized.",
     icon: "finance",
-    heroTitle: "School Fees, Clearly Organized.",
+    heroTitle: "School Fees, Made Clear.",
     heroDescription:
       "Manage fee plans, installments, payments, receipts, dues, reminders, and approved concessions through one organized finance workspace.",
     supportingText: "Clear fee plans. Organized payment records.",
@@ -205,14 +207,15 @@ export const FEATURE_MODULES: FeatureModule[] = [
   {
     id: "hr",
     title: "HR",
+    expandedTitle: "Human Resources (HR)",
     description:
       "Organize staff profiles, attendance, check-ins, leave requests, and substitute-teacher information.",
     icon: "hr",
-    heroTitle: "Staff Operations, In Better Order.",
+    heroTitle: "Staff Operations, Simplified.",
     heroDescription:
-      "Keep staff information and everyday HR tasks together, from attendance and leave requests to substitute-teacher planning.",
+      "Keep staff information and everyday Human Resources (HR) tasks together, from attendance and leave requests to substitute-teacher planning.",
     supportingText: "Staff records and daily coordination in one place.",
-    introLabel: "HUMAN RESOURCES",
+    introLabel: "HUMAN RESOURCES (HR)",
     introTitle: "Support the People Who Run Your School.",
     introDescription:
       "Give school teams an organized way to maintain staff profiles and coordinate attendance, leave, and classroom coverage.",
@@ -265,7 +268,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     description:
       "Coordinate buses, routes, live journeys, RFID activity, pickup, and transport safety alerts.",
     icon: "transport",
-    heroTitle: "Connected Journeys for Every School Day.",
+    heroTitle: "Connected School Journeys.",
     heroDescription:
       "Bring buses, drivers, routes, student boarding, live tracking, and journey alerts into one transport workspace.",
     supportingText: "Organized transport. More visible journeys.",
@@ -322,7 +325,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     description:
       "Share notices, app notifications, SMS updates, and school calendar information.",
     icon: "communication",
-    heroTitle: "Keep Your School Community Informed.",
+    heroTitle: "Keep Every Family Informed.",
     heroDescription:
       "Share notices with the right school, class, or section and keep families informed through app notifications and SMS updates.",
     supportingText: "Relevant updates. Clear communication.",
@@ -376,14 +379,15 @@ export const FEATURE_MODULES: FeatureModule[] = [
   {
     id: "crm",
     title: "CRM",
+    expandedTitle: "Customer Relationship Management (CRM)",
     description:
-      "Track admission enquiries from first contact through visits, joining, and AI-assisted follow-up.",
+      "Track admission enquiries from first contact through visits, joining, and Artificial Intelligence (AI)-assisted follow-up.",
     icon: "crm",
-    heroTitle: "Every Enquiry, Followed Through.",
+    heroTitle: "Enquiries, Followed Through.",
     heroDescription:
-      "Keep admission enquiries and family follow-ups organized, including AI calls to check on student absences and collect parent feedback.",
+      "Keep admission enquiries and family follow-ups organized, including Artificial Intelligence (AI) calls to check on student absences and collect parent feedback.",
     supportingText: "From first enquiry to thoughtful follow-up.",
-    introLabel: "ADMISSIONS CRM",
+    introLabel: "CUSTOMER RELATIONSHIP MANAGEMENT (CRM)",
     introTitle: "Make Every Family Conversation Easier to Track.",
     introDescription:
       "Keep prospective-family contact details, admission status, joined-student information, and follow-up activity in one clear view.",
@@ -419,9 +423,9 @@ export const FEATURE_MODULES: FeatureModule[] = [
         ],
       },
       {
-        title: "AI Calling for Absentee Enquiries and Feedback",
+        title: "Artificial Intelligence (AI) Calling for Absentee Enquiries and Feedback",
         description:
-          "Use AI-assisted calls to follow up about student absences and invite parent feedback.",
+          "Use Artificial Intelligence (AI)-assisted calls to follow up about student absences and invite parent feedback.",
         points: [
           "Enquire with families about student absences.",
           "Collect parent feedback through calls.",
@@ -433,14 +437,15 @@ export const FEATURE_MODULES: FeatureModule[] = [
   {
     id: "lms",
     title: "LMS",
+    expandedTitle: "Learning Management System (LMS)",
     description:
       "Share syllabus materials, lesson plans, homework, worksheets, quizzes, and learning progress.",
     icon: "lms",
-    heroTitle: "Make Learning Resources Easy to Reach.",
+    heroTitle: "Learning, Within Reach.",
     heroDescription:
       "Bring syllabus content, lesson plans, homework, practice materials, and progress into a connected digital learning space.",
     supportingText: "Learning materials and progress, together.",
-    introLabel: "LEARNING MANAGEMENT",
+    introLabel: "LEARNING MANAGEMENT SYSTEM (LMS)",
     introTitle: "Support Learning Beyond the Classroom.",
     introDescription:
       "Give teachers and students an organized place for learning resources, assigned work, practice, and syllabus progress.",
@@ -503,7 +508,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     description:
       "Set up exams, record marks, calculate grades, and prepare report cards and class reports.",
     icon: "grade-book",
-    heroTitle: "Academic Results, Clearly Presented.",
+    heroTitle: "Academic Results, Made Clear.",
     heroDescription:
       "Organize exam structures, subject marks, grades, report cards, attendance, and class results in one grade-book workspace.",
     supportingText: "Clear assessment records. Useful class reports.",
@@ -567,24 +572,25 @@ export const FEATURE_MODULES: FeatureModule[] = [
   {
     id: "ai-paper-correction",
     title: "AI Paper Correction",
+    expandedTitle: "Artificial Intelligence (AI) Paper Correction",
     description:
-      "Support educators with an AI-assisted approach to reviewing student papers.",
+      "Support educators with an Artificial Intelligence (AI)-assisted approach to reviewing student papers.",
     icon: "ai-correction",
-    heroTitle: "A Helping Hand for Paper Correction.",
+    heroTitle: "Paper Correction, Made Easier.",
     heroDescription:
-      "Use AI-assisted paper correction to support educators as they review student work and manage assessment activity.",
-    supportingText: "AI assistance, with educators at the center.",
-    introLabel: "AI-ASSISTED ASSESSMENT",
-    introTitle: "Bring AI Support to Paper Review.",
+      "Use Artificial Intelligence (AI)-assisted paper correction to support educators as they review student work and manage assessment activity.",
+    supportingText: "Artificial Intelligence (AI) assistance, with educators at the center.",
+    introLabel: "ARTIFICIAL INTELLIGENCE (AI)-ASSISTED ASSESSMENT",
+    introTitle: "Bring Artificial Intelligence (AI) Support to Paper Review.",
     introDescription:
       "Make paper correction part of a more organized assessment workflow while keeping educators responsible for reviewing student work.",
     features: [
       {
-        title: "AI-Assisted Paper Review",
+        title: "Artificial Intelligence (AI)-Assisted Paper Review",
         description:
-          "Use AI assistance as part of the process for reviewing student answer papers.",
+          "Use Artificial Intelligence (AI) assistance as part of the process for reviewing student answer papers.",
         points: [
-          "Bring student papers into an AI-assisted review workflow.",
+          "Bring student papers into an Artificial Intelligence (AI)-assisted review workflow.",
           "Support educators during paper correction.",
           "Keep the review process focused on student work.",
         ],
@@ -607,7 +613,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     description:
       "Create school-specific forms to collect and organize the information your team needs.",
     icon: "forms",
-    heroTitle: "Forms That Fit Your School's Needs.",
+    heroTitle: "Forms for Your School.",
     heroDescription:
       "Use custom forms to collect school-specific information and keep responses organized for your team.",
     supportingText: "Flexible information collection for school teams.",

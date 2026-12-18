@@ -16,6 +16,10 @@ export type FeatureVisualKind =
   | "calendar"
   | "table"
   | "profile"
+  | "family"
+  | "fee-plan"
+  | "approval-board"
+  | "attendance"
   | "chart"
   | "schedule"
   | "payment"
@@ -45,29 +49,6 @@ export interface FeatureSectionDesign {
   scene: FeaturePreviewScene;
 }
 
-export type FeaturePageHeroLayout = "split" | "reverse" | "centered";
-export type FeaturePageIntroLayout = "centered" | "split" | "rail" | "banner";
-export type FeaturePageDetailStyle =
-  | "operations"
-  | "ledger"
-  | "directory"
-  | "route"
-  | "broadcast"
-  | "pipeline"
-  | "learning"
-  | "scorecard"
-  | "paper"
-  | "builder";
-
-export interface FeaturePageUi {
-  heroLayout: FeaturePageHeroLayout;
-  introLayout: FeaturePageIntroLayout;
-  detailStyle: FeaturePageDetailStyle;
-  heroBackground: string;
-  sectionBackground: string;
-  heroScene: FeaturePreviewScene;
-}
-
 const design = (
   layout: FeatureSectionLayout,
   pointsStyle: FeaturePointsStyle,
@@ -79,129 +60,6 @@ const design = (
   pointsStyle,
   scene: { kind, title, labels },
 });
-
-export const FEATURE_PAGE_UIS: Record<string, FeaturePageUi> = {
-  erp: {
-    heroLayout: "split",
-    introLayout: "centered",
-    detailStyle: "operations",
-    heroBackground: "bg-[#FBF8F1]",
-    sectionBackground: "bg-[#FBF8F1]",
-    heroScene: {
-      kind: "network",
-      title: "Connected campus records",
-      labels: ["Central campus", "North campus", "West campus"],
-    },
-  },
-  finance: {
-    heroLayout: "reverse",
-    introLayout: "split",
-    detailStyle: "ledger",
-    heroBackground: "bg-[#F4F8F2]",
-    sectionBackground: "bg-[#F4F8F2]",
-    heroScene: {
-      kind: "chart",
-      title: "Fee collection at a glance",
-      labels: ["Collected", "Pending", "Follow-up"],
-    },
-  },
-  hr: {
-    heroLayout: "centered",
-    introLayout: "rail",
-    detailStyle: "directory",
-    heroBackground: "bg-[#F8F6FB]",
-    sectionBackground: "bg-[#F8F6FB]",
-    heroScene: {
-      kind: "profile",
-      title: "Staff directory",
-      labels: ["Faculty", "Administration", "Support"],
-    },
-  },
-  transport: {
-    heroLayout: "split",
-    introLayout: "split",
-    detailStyle: "route",
-    heroBackground: "bg-[#F2F8F6]",
-    sectionBackground: "bg-[#F2F8F6]",
-    heroScene: {
-      kind: "map",
-      title: "Today's route network",
-      labels: ["Depot", "Central stop", "School"],
-    },
-  },
-  communication: {
-    heroLayout: "centered",
-    introLayout: "banner",
-    detailStyle: "broadcast",
-    heroBackground: "bg-[#FFF8F2]",
-    sectionBackground: "bg-[#FFF8F2]",
-    heroScene: {
-      kind: "message",
-      title: "School-wide updates",
-      labels: ["Whole school", "Class", "Section"],
-    },
-  },
-  crm: {
-    heroLayout: "reverse",
-    introLayout: "rail",
-    detailStyle: "pipeline",
-    heroBackground: "bg-[#F3F7F9]",
-    sectionBackground: "bg-[#F3F7F9]",
-    heroScene: {
-      kind: "pipeline",
-      title: "Family enquiry journey",
-      labels: ["New", "Contacted", "Visit planned"],
-    },
-  },
-  lms: {
-    heroLayout: "split",
-    introLayout: "centered",
-    detailStyle: "learning",
-    heroBackground: "bg-[#F4F7FC]",
-    sectionBackground: "bg-[#F4F7FC]",
-    heroScene: {
-      kind: "course",
-      title: "Learning library",
-      labels: ["Unit 1", "Unit 2", "Resources"],
-    },
-  },
-  "grade-book": {
-    heroLayout: "centered",
-    introLayout: "banner",
-    detailStyle: "scorecard",
-    heroBackground: "bg-[#F7F4FA]",
-    sectionBackground: "bg-[#F7F4FA]",
-    heroScene: {
-      kind: "ranking",
-      title: "Class results",
-      labels: ["Top results", "Class average", "Position"],
-    },
-  },
-  "ai-paper-correction": {
-    heroLayout: "reverse",
-    introLayout: "split",
-    detailStyle: "paper",
-    heroBackground: "bg-[#FFF8F1]",
-    sectionBackground: "bg-[#FFF8F1]",
-    heroScene: {
-      kind: "document",
-      title: "Paper review desk",
-      labels: ["Question", "Answer", "Review"],
-    },
-  },
-  "custom-forms": {
-    heroLayout: "split",
-    introLayout: "rail",
-    detailStyle: "builder",
-    heroBackground: "bg-[#FCF6F6]",
-    sectionBackground: "bg-[#FCF6F6]",
-    heroScene: {
-      kind: "form",
-      title: "Flexible form builder",
-      labels: ["Student details", "Required field", "Submit"],
-    },
-  },
-};
 
 export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
   erp: [
@@ -215,15 +73,15 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
       "Term 2",
       "Holiday",
     ]),
-    design("showcase", "grid", "table", "Academic structure", [
+    design("split", "checklist", "table", "Academic structure", [
       "Class",
       "Subject",
       "Teacher",
     ]),
-    design("points-first", "timeline", "profile", "Student record", [
+    design("reverse", "checklist", "family", "Family records, connected", [
       "Student",
-      "Guardian",
-      "Section",
+      "Parent / guardian",
+      "Class 8 - Section A",
     ]),
     design("split", "cards", "chart", "Attendance overview", [
       "Present",
@@ -237,7 +95,7 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
     ]),
   ],
   finance: [
-    design("showcase", "grid", "table", "Fee plan setup", [
+    design("points-first", "checklist", "fee-plan", "Fee plan setup", [
       "Tuition",
       "Transport",
       "Activities",
@@ -257,7 +115,7 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
       "Pending",
       "Follow-up",
     ]),
-    design("showcase", "checklist", "workflow", "Concession approval", [
+    design("split", "checklist", "approval-board", "Approval activity", [
       "Request",
       "Review",
       "Approved",
@@ -269,7 +127,7 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
       "Administration",
       "Support",
     ]),
-    design("showcase", "timeline", "chart", "Attendance overview", [
+    design("split", "checklist", "attendance", "Attendance record", [
       "On time",
       "Late",
       "Away",
