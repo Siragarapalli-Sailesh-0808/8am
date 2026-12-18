@@ -1,23 +1,47 @@
+"use client";
+
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { HeroEntrance, SlideLabel } from "@/components/MotionPrimitives";
+import {
+  DrawUnderline,
+  HeroEntrance,
+  SlideLabel,
+} from "@/components/MotionPrimitives";
 import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 export default function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const circleLeftY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const circleRightY = useTransform(scrollYProgress, [0, 1], [0, -36]);
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, -16]);
+
   return (
-    <section className="bg-white">
+    <section ref={sectionRef} className="bg-white">
       <div className="relative isolate flex min-h-[33rem] items-start justify-center overflow-hidden rounded-b-[28px] bg-[#FBF8F1] text-[#222222] sm:min-h-[35rem]">
-        <div
+        <m.div
           aria-hidden="true"
+          style={prefersReducedMotion ? undefined : { y: circleLeftY }}
           className="absolute -left-8 bottom-3 h-24 w-24 rounded-full bg-[#F3C844] sm:-left-12 sm:bottom-4 sm:h-40 sm:w-40 lg:bottom-10 lg:left-[-5rem] lg:h-64 lg:w-64"
         />
-        <div
+        <m.div
           aria-hidden="true"
+          style={prefersReducedMotion ? undefined : { y: circleRightY }}
           className="absolute -right-8 bottom-5 h-24 w-24 rounded-full bg-[#F3C844] sm:-right-12 sm:bottom-8 sm:h-40 sm:w-40 lg:bottom-16 lg:right-[-5rem] lg:h-64 lg:w-64"
         />
 
-        <figure className="absolute bottom-0 left-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]">
+        <m.figure
+          style={prefersReducedMotion ? undefined : { y: photoY }}
+          className="absolute bottom-0 left-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]"
+        >
           <Image
             src="/media/indian-admin.webp"
             alt="School administrator working at a computer"
@@ -26,9 +50,12 @@ export default function HeroSection() {
             sizes="(max-width: 640px) 24vw, (max-width: 1024px) 22vw, 220px"
             className="rounded-t-[999px] object-cover object-[60%_center] grayscale"
           />
-        </figure>
+        </m.figure>
 
-        <figure className="absolute bottom-0 right-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]">
+        <m.figure
+          style={prefersReducedMotion ? undefined : { y: photoY }}
+          className="absolute bottom-0 right-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]"
+        >
           <Image
             src="/media/parent.webp"
             alt="A parent and child sharing a moment"
@@ -37,7 +64,7 @@ export default function HeroSection() {
             sizes="(max-width: 640px) 24vw, (max-width: 1024px) 22vw, 220px"
             className="rounded-t-[999px] object-cover object-center grayscale"
           />
-        </figure>
+        </m.figure>
 
         <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-5 pb-36 pt-8 text-center sm:px-8 sm:pb-40 sm:pt-10 lg:py-16">
           <HeroEntrance delay={0.04}>
@@ -51,9 +78,7 @@ export default function HeroSection() {
               style={{ fontFamily: "var(--font-serif)" }}
             >
               Run your school from{" "}
-              <span className="decoration-[#F3C844] decoration-4 underline underline-offset-2">
-                one simple place.
-              </span>
+              <DrawUnderline delay={0.32}>one simple place.</DrawUnderline>
             </h1>
           </HeroEntrance>
           <HeroEntrance delay={0.16}>
@@ -89,7 +114,14 @@ export default function HeroSection() {
           className="absolute bottom-8 left-0 right-0 z-10 mx-auto inline-flex w-fit items-center gap-1 rounded-full border border-[#D8D1C4] bg-[#FBF8F1]/95 px-3 py-1.5 text-[8.5px] font-semibold tracking-[0.1em] text-[#74652F] shadow-sm transition-colors hover:border-[#927000] hover:text-[#927000] sm:bottom-10 sm:gap-2 sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.16em] lg:bottom-12"
         >
           SWIPE TO EXPLORE
-          <ChevronDown aria-hidden="true" className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+          <m.span
+            aria-hidden="true"
+            animate={prefersReducedMotion ? undefined : { y: [0, 3, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="inline-flex"
+          >
+            <ChevronDown className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+          </m.span>
         </Link>
       </div>
     </section>

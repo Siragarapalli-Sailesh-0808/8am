@@ -10,6 +10,13 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import ContactEnquiryForm from "@/components/ContactEnquiryForm";
+import {
+  HeroEntrance,
+  ScrollReveal,
+  SlideLabel,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/MotionPrimitives";
 import { FEATURE_MODULES_LIST } from "@/lib/features";
 import { EMAIL, PHONE_DISPLAY, PHONE_NUMBER } from "@/lib/site";
 
@@ -70,22 +77,28 @@ export default function ContactPageContent() {
       >
         <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-6 px-5 py-10 sm:min-h-[35rem] md:grid-cols-[1fr_0.85fr] md:px-8 md:py-12">
           <div className="relative z-10">
-            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              GET IN TOUCH
-            </p>
-            <h1 className="mb-5 max-w-xl font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
-              We&apos;d Love to Hear From You.
-            </h1>
-            <p className="mb-7 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Have questions about {FEATURE_MODULES_LIST}? Our team can help
-              you find the right information or arrange a focused walkthrough.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <HeroEntrance delay={0.04}>
+              <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+                GET IN TOUCH
+              </p>
+            </HeroEntrance>
+            <HeroEntrance delay={0.1}>
+              <h1 className="mb-5 max-w-xl font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
+                We&apos;d Love to Hear From You.
+              </h1>
+            </HeroEntrance>
+            <HeroEntrance delay={0.16}>
+              <p className="mb-7 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+                Have questions about {FEATURE_MODULES_LIST}? Our team can help
+                you find the right information or arrange a focused walkthrough.
+              </p>
+            </HeroEntrance>
+            <HeroEntrance delay={0.22} className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="#contact-info"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#222222] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#927000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000]"
               >
-                Contact Our Team
+                <SlideLabel text="Contact Our Team" />
                 <ArrowDown
                   aria-hidden="true"
                   className="h-4 w-4 transition-transform group-hover:translate-y-1"
@@ -93,55 +106,57 @@ export default function ContactPageContent() {
               </Link>
               <Link
                 href="/demo"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D8D1C4] bg-white/70 px-6 py-3.5 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000]"
+                className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#D8D1C4] bg-white/70 px-6 py-3.5 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#927000]"
               >
                 <CalendarDays aria-hidden="true" className="h-4 w-4" />
-                Book a Demo
+                <SlideLabel text="Book a Demo" />
               </Link>
-            </div>
+            </HeroEntrance>
           </div>
 
-          <div
-            aria-hidden="true"
+          <HeroEntrance
+            delay={0.16}
             className="relative mx-auto w-full max-w-[28rem] py-6"
           >
-            <div className="absolute inset-4 rounded-[2.5rem] bg-[#F3C844]/25 blur-xl" />
-            <div className="relative rounded-3xl border border-white bg-white p-4 shadow-[0_18px_48px_rgba(34,34,34,0.1)] sm:p-6">
-              <div className="mb-7 flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#927000]">
-                    8am
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-[#222222]">
-                    Let&apos;s connect
-                  </p>
+            <div aria-hidden="true" className="contents">
+              <div className="absolute inset-4 rounded-[2.5rem] bg-[#F3C844]/25 blur-xl" />
+              <div className="relative rounded-3xl border border-white bg-white p-4 shadow-[0_18px_48px_rgba(34,34,34,0.1)] sm:p-6">
+                <div className="mb-7 flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#927000]">
+                      8am
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-[#222222]">
+                      Let&apos;s connect
+                    </p>
+                  </div>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF4D6] text-[#927000]">
+                    <MessageCircle aria-hidden="true" className="h-6 w-6" />
+                  </span>
                 </div>
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF4D6] text-[#927000]">
-                  <MessageCircle aria-hidden="true" className="h-6 w-6" />
-                </span>
+                <div className="space-y-3">
+                  <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#F3F0E8] px-4 py-3 text-xs leading-relaxed text-[#57534E]">
+                    Looking for a more connected school experience?
+                  </div>
+                  <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#222222] px-4 py-3 text-xs leading-relaxed text-white">
+                    We&apos;re here to hear what your institution needs.
+                  </div>
+                  <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#F3F0E8] px-4 py-3 text-xs leading-relaxed text-[#57534E]">
+                    Great things start with a conversation.
+                  </div>
+                </div>
+                <div className="mt-6 flex items-center gap-2 border-t border-[#EEE8DC] pt-5">
+                  <span className="h-2 w-2 rounded-full bg-[#E0B100]" />
+                  <span className="text-[11px] text-[#746A55]">
+                    Ready to help you get started
+                  </span>
+                </div>
               </div>
-              <div className="space-y-3">
-                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#F3F0E8] px-4 py-3 text-xs leading-relaxed text-[#57534E]">
-                  Looking for a more connected school experience?
-                </div>
-                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#222222] px-4 py-3 text-xs leading-relaxed text-white">
-                  We&apos;re here to hear what your institution needs.
-                </div>
-                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#F3F0E8] px-4 py-3 text-xs leading-relaxed text-[#57534E]">
-                  Great things start with a conversation.
-                </div>
-              </div>
-              <div className="mt-6 flex items-center gap-2 border-t border-[#EEE8DC] pt-5">
-                <span className="h-2 w-2 rounded-full bg-[#E0B100]" />
-                <span className="text-[11px] text-[#746A55]">
-                  Ready to help you get started
-                </span>
-              </div>
+              <span className="absolute -bottom-1 -right-2 flex h-14 w-14 items-center justify-center rounded-full border-4 border-[#FBF8F1] bg-[#E0B100] text-[#222222] shadow-lg">
+                <Mail aria-hidden="true" className="h-6 w-6" />
+              </span>
             </div>
-            <span className="absolute -bottom-1 -right-2 flex h-14 w-14 items-center justify-center rounded-full border-4 border-[#FBF8F1] bg-[#E0B100] text-[#222222] shadow-lg">
-              <Mail aria-hidden="true" className="h-6 w-6" />
-            </span>
-          </div>
+          </HeroEntrance>
         </div>
       </section>
 
@@ -149,7 +164,7 @@ export default function ContactPageContent() {
         id="contact-intro"
         className="page-section-spacing scroll-mt-16 bg-white"
       >
-        <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
+        <ScrollReveal className="mx-auto max-w-4xl px-5 text-center md:px-8">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             LET&apos;S CONNECT
           </p>
@@ -160,7 +175,7 @@ export default function ContactPageContent() {
             Ask us about any 8am module, from ERP and Finance to Transport,
             LMS, and assessment. We&apos;ll help you find the right information.
           </p>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section
@@ -168,7 +183,7 @@ export default function ContactPageContent() {
         className="page-section-spacing scroll-mt-16 bg-[#F3F0E8] home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+          <ScrollReveal className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
                 REACH OUT TO US
@@ -181,34 +196,33 @@ export default function ContactPageContent() {
               Choose the way that works best for you. We&apos;ll be glad to
               connect.
             </p>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          </ScrollReveal>
+          <StaggerGrid className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {contactItems.map(({ title, description, href, Icon }) => (
-              <article
-                key={title}
-                className="group rounded-xl border border-[#E8E2D3] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9BF6E] hover:shadow-lg sm:p-5"
-              >
-                <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#927000] transition-colors group-hover:bg-[#E0B100] group-hover:text-[#222222]">
-                  <Icon aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <h3 className="mb-2 text-sm font-semibold text-[#222222]">
-                  {title}
-                </h3>
-                {href ? (
-                  <a
-                    className="break-words text-sm leading-relaxed text-[#57534E] underline decoration-[#D9BF6E] underline-offset-4 transition-colors hover:text-[#927000]"
-                    href={href}
-                  >
-                    {description}
-                  </a>
-                ) : (
-                  <p className="text-sm leading-relaxed text-[#57534E]">
-                    {description}
-                  </p>
-                )}
-              </article>
+              <StaggerItem key={title}>
+                <article className="group h-full rounded-xl border border-[#E8E2D3] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9BF6E] hover:shadow-lg sm:p-5">
+                  <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#927000] transition-colors group-hover:bg-[#E0B100] group-hover:text-[#222222]">
+                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                  <h3 className="mb-2 text-sm font-semibold text-[#222222]">
+                    {title}
+                  </h3>
+                  {href ? (
+                    <a
+                      className="break-words text-sm leading-relaxed text-[#57534E] underline decoration-[#D9BF6E] underline-offset-4 transition-colors hover:text-[#927000]"
+                      href={href}
+                    >
+                      {description}
+                    </a>
+                  ) : (
+                    <p className="text-sm leading-relaxed text-[#57534E]">
+                      {description}
+                    </p>
+                  )}
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -217,7 +231,7 @@ export default function ContactPageContent() {
         className="page-section-spacing scroll-mt-16 bg-white"
       >
         <div className="mx-auto grid max-w-6xl gap-3 px-5 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10 md:px-8">
-          <div>
+          <ScrollReveal>
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               SEND US AN ENQUIRY
             </p>
@@ -240,10 +254,10 @@ export default function ContactPageContent() {
                 {EMAIL}
               </a>
             </div>
-          </div>
-          <div className="rounded-3xl border border-[#E8E2D3] bg-[#FBF8F1] p-3 sm:p-5 md:p-6">
+          </ScrollReveal>
+          <ScrollReveal delay={0.08} className="rounded-3xl border border-[#E8E2D3] bg-[#FBF8F1] p-3 sm:p-5 md:p-6">
             <ContactEnquiryForm />
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -252,29 +266,28 @@ export default function ContactPageContent() {
         className="page-section-spacing scroll-mt-16 bg-[#FBF8F1] home-warm-background"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="mb-9 max-w-2xl">
+          <ScrollReveal className="mb-9 max-w-2xl">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               NEED HELP?
             </p>
             <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
               Common Questions, Clear Answers.
             </h2>
-          </div>
-          <div className="grid gap-3 md:grid-cols-2">
+          </ScrollReveal>
+          <StaggerGrid className="grid gap-3 md:grid-cols-2">
             {faqs.map(({ question, answer }) => (
-              <article
-                key={question}
-                className="rounded-xl border border-[#E8E2D3] bg-white p-4 transition-colors hover:border-[#D9BF6E] sm:p-5"
-              >
-                <h3 className="mb-3 text-base font-semibold leading-snug text-[#222222]">
-                  {question}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#57534E]">
-                  {answer}
-                </p>
-              </article>
+              <StaggerItem key={question}>
+                <article className="h-full rounded-xl border border-[#E8E2D3] bg-white p-4 transition-colors hover:border-[#D9BF6E] sm:p-5">
+                  <h3 className="mb-3 text-base font-semibold leading-snug text-[#222222]">
+                    {question}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#57534E]">
+                    {answer}
+                  </p>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -290,7 +303,7 @@ export default function ContactPageContent() {
           aria-hidden="true"
           className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
-        <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
+        <ScrollReveal className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
             HERE WHEN YOU&apos;RE READY
           </p>
@@ -306,7 +319,7 @@ export default function ContactPageContent() {
               href="/demo"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#F3C844] px-6 py-3.5 text-sm font-semibold text-[#222222] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Book a Demo
+              <SlideLabel text="Book a Demo" />
               <ArrowRight
                 aria-hidden="true"
                 className="h-4 w-4 transition-transform group-hover:translate-x-1"
@@ -314,12 +327,12 @@ export default function ContactPageContent() {
             </Link>
             <Link
               href="#contact-form"
-              className="inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="group inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Send an Enquiry
+              <SlideLabel text="Send an Enquiry" />
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </>
   );

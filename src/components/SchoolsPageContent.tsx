@@ -8,6 +8,7 @@ import {
 import Link from "next/link";
 import {
   HeroEntrance,
+  LineDraw,
   ScrollReveal,
   SlideLabel,
   StaggerGrid,
@@ -119,8 +120,8 @@ export default function SchoolsPageContent() {
           </ScrollReveal>
 
           <StaggerGrid className="relative grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-            <div
-              aria-hidden="true"
+            <LineDraw
+              delay={0.2}
               className="absolute left-[12.5%] right-[12.5%] top-[57px] hidden h-px bg-[#D8C78D] lg:block"
             />
             {SCHOOL_ROLES.map(({ Icon, ...role }) => (

@@ -2,7 +2,7 @@
 
 import { m } from "framer-motion";
 import { Bell, BookOpen, Check, FileText, Link2, PhoneCall, Send, UserRound, Users } from "lucide-react";
-import { ScrollReveal } from "@/components/MotionPrimitives";
+import { CountUp, ScrollReveal } from "@/components/MotionPrimitives";
 import type { FeaturePreviewScene } from "@/lib/featurePageDesigns";
 
 function BusGlyph() {
@@ -511,19 +511,25 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               <p className="text-[8px] font-semibold text-[#55724C]">
                 {presentLabel}
               </p>
-              <p className="mt-0.5 text-sm font-bold text-[#222222]">38</p>
+              <p className="mt-0.5 text-sm font-bold text-[#222222]">
+                <CountUp to={38} durationMs={850} />
+              </p>
             </div>
             <div className="rounded-xl bg-[#FDF2EC] px-3 py-2.5">
               <p className="text-[8px] font-semibold text-[#B85D3B]">
                 {absentLabel}
               </p>
-              <p className="mt-0.5 text-sm font-bold text-[#B85D3B]">2</p>
+              <p className="mt-0.5 text-sm font-bold text-[#B85D3B]">
+                <CountUp to={2} durationMs={700} />
+              </p>
             </div>
             <div className="rounded-xl bg-[#FFF4D6] px-3 py-2.5">
               <p className="truncate text-[8px] font-semibold text-[#927000]">
                 {trendLabel}
               </p>
-              <p className="mt-0.5 text-sm font-bold text-[#222222]">94.8%</p>
+              <p className="mt-0.5 text-sm font-bold text-[#222222]">
+                <CountUp to={94.8} decimals={1} suffix="%" durationMs={950} />
+              </p>
             </div>
           </div>
 
@@ -538,7 +544,15 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               {days.map((day, index) => (
                 <div key={`${day}-${index}`} className="flex flex-col items-center gap-1">
                   <span className="text-[7.5px] text-[#8C8372]">{day}</span>
-                  <span
+                  <m.span
+                    initial={{ scale: 0, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{
+                      duration: 0.25,
+                      delay: 0.08 + index * 0.04,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     className={`h-2.5 w-2.5 rounded-full ${
                       states[index] === 1 ? "bg-[#D4846A]" : "bg-[#78916B]"
                     }`}
@@ -593,7 +607,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 {scene.title}
               </p>
               <p className="text-xs font-bold text-[#222222]">
-                86% {collectedLabel} · 14% {pendingLabel}
+                <CountUp to={86} suffix="%" durationMs={900} /> {collectedLabel} · 14% {pendingLabel}
               </p>
             </div>
             <div className="flex items-center gap-3 text-[8.5px] text-[#746A55]">
@@ -823,11 +837,15 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   Boarding &amp; Drop Tap
                 </p>
               </div>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-[#927000]">
+              <m.span
+                animate={{ scale: [1, 1.08, 1] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-[#927000]"
+              >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M8.5 16.5a5 5 0 0 1 0-9M12 19a8.5 8.5 0 0 1 0-14M15.5 14a2.5 2.5 0 0 1 0-4" />
                 </svg>
-              </span>
+              </m.span>
             </div>
 
             <div className="my-4 flex items-center gap-3 rounded-xl bg-white/75 p-2.5">
@@ -877,7 +895,11 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 </div>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[8px] font-semibold text-[#55724C]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#55724C]" />
+                <m.span
+                  animate={{ scale: [1, 1.35, 1], opacity: [1, 0.45, 1] }}
+                  transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                  className="h-1.5 w-1.5 rounded-full bg-[#55724C]"
+                />
                 Live
               </span>
             </div>
@@ -888,7 +910,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <span className="font-bold text-[#927000]">4 min</span>
               </div>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#EEE8DC]">
-                <div className="h-full w-2/3 rounded-full bg-[#E0B100]" />
+                <m.div
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ transformOrigin: "0% 50%" }}
+                  className="h-full w-2/3 rounded-full bg-[#E0B100]"
+                />
               </div>
               <div className="mt-1.5 flex justify-between text-[8px] text-[#8C8372]">
                 <span>Departed 07:30</span>
@@ -2170,7 +2199,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   {gradeLabel}: A
                 </span>
                 <span className="rounded-full bg-white px-2 py-0.5 text-[8px] font-semibold text-[#57534E]">
-                  {totalLabel}: 446
+                  {totalLabel}: <CountUp to={446} durationMs={950} useLocale={false} />
                 </span>
               </div>
             </div>

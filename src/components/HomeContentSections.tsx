@@ -8,6 +8,8 @@ import Image from "next/image";
 import Link from "next/link";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 import {
+  CountUp,
+  LayerReveal,
   ScrollReveal,
   SlideLabel,
   StaggerGrid,
@@ -252,7 +254,12 @@ export function ExperienceSection() {
               <article>
                 <div className="mb-5 flex items-center justify-between">
                   <span className="font-serif text-5xl font-bold leading-none text-[#E5D7AE] sm:text-6xl">
-                    {String(index + 1).padStart(2, "0")}
+                    <CountUp
+                      to={index + 1}
+                      prefix="0"
+                      durationMs={650}
+                      useLocale={false}
+                    />
                   </span>
                   <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E5DDCE] bg-white text-[#927000]">
                     {index === 0 ? (
@@ -292,36 +299,38 @@ export function VisionSection() {
     >
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-6 px-5 lg:grid-cols-2 lg:gap-12 lg:px-8">
         <div className="relative mx-auto aspect-[1.1/1] w-full max-w-[20rem] sm:max-w-[28rem] lg:max-w-[34rem]">
-          <div
-            aria-hidden="true"
+          <LayerReveal
+            delay={0.04}
             className="absolute inset-0 bg-[#F3C844]"
             style={frameShape}
           />
-          <div
-            aria-hidden="true"
+          <LayerReveal
+            delay={0.12}
             className="absolute inset-[14px] bg-white"
             style={frameShape}
           />
-          <div
-            aria-hidden="true"
+          <LayerReveal
+            delay={0.2}
             className="absolute inset-[26px] bg-[#F3C844]"
             style={frameShape}
           />
-          <figure
-            className="absolute left-[3%] top-[20%] h-[60%] w-[68%] overflow-hidden"
-            style={{
-              clipPath:
-                "polygon(0 50%, 25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%)",
-            }}
-          >
-            <Image
-              src="/media/institutional-campus.webp"
-              alt="A school campus and its buses"
-              fill
-              sizes="(max-width: 1024px) 90vw, 40vw"
-              className="object-cover object-center"
-            />
-          </figure>
+          <LayerReveal delay={0.28} className="absolute left-[3%] top-[20%] h-[60%] w-[68%]">
+            <figure
+              className="relative h-full w-full overflow-hidden"
+              style={{
+                clipPath:
+                  "polygon(0 50%, 25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%)",
+              }}
+            >
+              <Image
+                src="/media/institutional-campus.webp"
+                alt="A school campus and its buses"
+                fill
+                sizes="(max-width: 1024px) 90vw, 40vw"
+                className="object-cover object-center"
+              />
+            </figure>
+          </LayerReveal>
         </div>
 
         <ScrollReveal delay={0.08} className="max-w-xl">

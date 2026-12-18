@@ -14,7 +14,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import {
+  DrawUnderline,
   HeroEntrance,
+  LineDraw,
   ScrollReveal,
   SlideLabel,
   StaggerGrid,
@@ -119,9 +121,7 @@ export default function CompanyPageContent() {
             <HeroEntrance delay={0.1}>
               <h1 className="font-serif text-3xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-4xl md:text-5xl">
                 Technology for{" "}
-                <span className="decoration-[#F3C844] decoration-4 underline underline-offset-4">
-                  better school experiences.
-                </span>
+                <DrawUnderline delay={0.32}>better school experiences.</DrawUnderline>
               </h1>
             </HeroEntrance>
             <HeroEntrance delay={0.16}>
@@ -323,8 +323,8 @@ export default function CompanyPageContent() {
             </p>
           </ScrollReveal>
           <StaggerGrid className="relative grid gap-6 md:grid-cols-3 md:gap-8">
-            <div
-              aria-hidden="true"
+            <LineDraw
+              delay={0.2}
               className="absolute left-[16%] right-[16%] top-8 hidden border-t border-dashed border-[#C8BFA9] md:block"
             />
             {approach.map(({ title, description, Icon }) => (

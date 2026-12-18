@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/MotionPrimitives";
 import { EMAIL, PHONE_NUMBER } from "@/lib/site";
 
 const quickLinks = [
@@ -14,7 +15,7 @@ const quickLinks = [
 const socialNetworks = ["LinkedIn", "Instagram", "Facebook"];
 
 const footerLinkClass =
-  "text-xs text-[#57534E] transition-colors hover:text-[#927000]";
+  "relative inline-block text-xs text-[#57534E] transition-colors hover:text-[#927000] after:absolute after:-bottom-0.5 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[#E0B100] after:transition-transform after:duration-200 hover:after:scale-x-100";
 
 export default function Footer() {
   return (
@@ -23,7 +24,7 @@ export default function Footer() {
         aria-hidden="true"
         className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#F3C844] opacity-20 sm:h-52 sm:w-52"
       />
-      <div className="relative mx-auto max-w-6xl px-5 py-8 md:px-8 md:py-9">
+      <ScrollReveal y={14} className="relative mx-auto max-w-6xl px-5 py-8 md:px-8 md:py-9">
         <div className="grid grid-cols-2 gap-x-6 gap-y-7 border-b border-[#E8E2D3] pb-7 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))] lg:gap-x-5">
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="mb-2 inline-flex items-center">
@@ -113,7 +114,7 @@ export default function Footer() {
         <p className="pt-4 text-center text-xs text-[#746A55] sm:text-left">
           © 2026 8am. All Rights Reserved.
         </p>
-      </div>
+      </ScrollReveal>
     </footer>
   );
 }

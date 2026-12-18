@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { m } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { m, useInView, useReducedMotion } from "framer-motion";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -123,5 +123,141 @@ export function SlideLabel({ text }: { text: string }) {
         {text}
       </span>
     </span>
+  );
+}
+
+/** Animated golden marker underline that draws in left-to-right. */
+export function DrawUnderline({
+  children,
+  delay = 0.25,
+  className = "",
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  return (
+    <span className={`relative inline-block ${className}`}>
+      <span className="relative z-10">{children}</span>
+      <m.span
+        aria-hidden="true"
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.65, delay, ease: EASE_OUT }}
+        style={{ transformOrigin: "0% 50%" }}
+        className="absolute bottom-[0.06em] left-0 right-0 z-0 h-[0.14em] rounded-full bg-[#F3C844]"
+      />
+    </span>
+  );
+}
+
+/** Smooth viewport-triggered numeric count-up supporting decimals and affixes. */
+export function CountUp({
+  to,
+  decimals = 0,
+  prefix = "",
+  suffix = "",
+  durationMs = 1050,
+  useLocale = true,
+  className = "",
+}: {
+  to: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  durationMs?: number;
+  useLocale?: boolean;
+  className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const prefersReducedMotion = useReducedMotion();
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (!isInView || prefersReducedMotion) return;
+
+    let frameId = 0;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / durationMs, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCurrent(to * eased);
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick);
+      } else {
+        setCurrent(to);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [durationMs, isInView, prefersReducedMotion, to]);
+
+  const value = prefersReducedMotion ? to : current;
+  const formatted =
+    decimals > 0
+      ? value.toFixed(decimals)
+      : useLocale
+        ? Math.round(value).toLocaleString("en-US")
+        : String(Math.round(value));
+
+  return (
+    <span ref={ref} className={className}>
+      {prefix}
+      {formatted}
+      {suffix}
+    </span>
+  );
+}
+
+/** Draws a horizontal connector rule left-to-right on scroll entry. */
+export function LineDraw({
+  className = "",
+  delay = 0.1,
+}: {
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <m.div
+      aria-hidden="true"
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.85, delay, ease: EASE_OUT }}
+      style={{ transformOrigin: "0% 50%" }}
+      className={className}
+    />
+  );
+}
+
+/** Staggered scale-and-reveal wrapper for layered decorative shapes. */
+export function LayerReveal({
+  children,
+  delay = 0,
+  className = "",
+  style,
+}: {
+  children?: ReactNode;
+  delay?: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <m.div
+      aria-hidden={!children ? true : undefined}
+      initial={{ opacity: 0, scale: 0.94, x: -12 }}
+      whileInView={{ opacity: 1, scale: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.55, delay, ease: EASE_OUT }}
+      className={className}
+      style={style}
+    >
+      {children}
+    </m.div>
   );
 }
