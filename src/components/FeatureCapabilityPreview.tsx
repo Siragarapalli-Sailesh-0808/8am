@@ -975,7 +975,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
       ];
 
       return (
-        <div className="mx-auto max-w-[20.5rem] rounded-[1.75rem] border-[5px] border-[#302D29] bg-white p-2 shadow-[0_18px_40px_rgba(34,34,34,0.12)]">
+        <div className="mx-auto w-full max-w-[20.5rem] rounded-[1.75rem] border-[5px] border-[#302D29] bg-white p-2 shadow-[0_18px_40px_rgba(34,34,34,0.12)]">
           <div className="overflow-hidden rounded-[1.25rem] bg-[#FBF8F1] p-3">
             <div className="mb-3 flex items-center justify-between border-b border-[#E8E2D3] pb-2">
               <div className="flex items-center gap-1.5">
@@ -1184,7 +1184,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
       );
     case "sms":
       return (
-        <div className="mx-auto max-w-[19rem] rounded-[1.5rem] border-[5px] border-[#302D29] bg-white p-2 shadow-lg">
+        <div className="mx-auto w-full max-w-[19rem] rounded-[1.5rem] border-[5px] border-[#302D29] bg-white p-2 shadow-lg">
           <div className="overflow-hidden rounded-[1.1rem] bg-[#F8F6F0]">
             <div className="flex items-center justify-between bg-white px-3 py-2.5">
               <span className="text-[9px] font-bold text-[#403B32]">8am SMS</span>
@@ -2550,7 +2550,7 @@ export default function FeatureCapabilityPreview({
       role="img"
       aria-label={`${scene.title} visual for ${label}`}
       data-preview-kind={scene.kind}
-      className={`relative mx-auto w-full max-w-[34rem] ${className}`}
+      className={`relative mx-auto w-full min-w-0 max-w-[34rem] ${className}`}
     >
       <div
         aria-hidden="true"

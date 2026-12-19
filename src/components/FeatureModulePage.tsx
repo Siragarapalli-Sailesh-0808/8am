@@ -27,7 +27,7 @@ function FeatureDetails({
 
   return (
     <div>
-      <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+      <p className="mb-3 break-words text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs sm:tracking-[0.2em]">
         {displayTitle.toUpperCase()}
       </p>
       <h2 className="font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
@@ -138,13 +138,13 @@ export default function FeatureModulePage({
           className="absolute -left-24 top-10 h-56 w-56 rounded-full bg-[#F3C844]/15 blur-2xl sm:h-72 sm:w-72"
         />
         <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-8 px-5 py-10 sm:min-h-[35rem] md:grid-cols-[1.08fr_0.92fr] md:gap-10 md:px-8 md:py-12">
-          <div className="relative z-10">
+          <div className="relative z-10 min-w-0">
             <HeroEntrance delay={0.04}>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E8DEC0] bg-white/80 px-3 py-1.5">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
+              <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#E8DEC0] bg-white/80 px-3 py-1.5 sm:rounded-full">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
                   <ModuleIcon aria-hidden="true" className="h-3 w-3" />
                 </span>
-                <span className="text-[10px] font-semibold tracking-[0.18em] text-[#927000] sm:text-xs">
+                <span className="min-w-0 text-[10px] font-semibold leading-snug tracking-[0.12em] text-[#927000] sm:text-xs sm:tracking-[0.18em]">
                   {displayTitle.toUpperCase()}
                 </span>
               </div>
@@ -181,18 +181,18 @@ export default function FeatureModulePage({
             </HeroEntrance>
           </div>
 
-          <HeroEntrance delay={0.16} className="relative mx-auto w-full max-w-[32rem]">
+          <HeroEntrance delay={0.16} className="relative mx-auto w-full min-w-0 max-w-[32rem]">
             <div
               aria-hidden="true"
               className="absolute -inset-2.5 rotate-1 rounded-3xl bg-[#F3C844]/25"
             />
-            <div className="relative rounded-2xl border border-[#E8E2D3] bg-white p-5 shadow-[0_18px_48px_rgba(64,59,50,0.08)] sm:p-6">
+            <div className="relative min-w-0 rounded-2xl border border-[#E8E2D3] bg-white p-5 shadow-[0_18px_48px_rgba(64,59,50,0.08)] sm:p-6">
               <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#EEE8DC] pb-3.5">
-                <div className="flex items-center gap-2.5">
+                <div className="flex min-w-0 items-center gap-2.5">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#222222] text-[#F3C844]">
                     <ModuleIcon aria-hidden="true" className="h-4 w-4" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                       Inside {module.title}
                     </p>
@@ -201,7 +201,7 @@ export default function FeatureModulePage({
                     </p>
                   </div>
                 </div>
-                <span className="rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[10px] font-semibold text-[#927000]">
+                <span className="shrink-0 rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[10px] font-semibold text-[#927000]">
                   {module.features.length} tools
                 </span>
               </div>
@@ -211,7 +211,7 @@ export default function FeatureModulePage({
                   <li key={feat.title}>
                     <Link
                       href={`#module-capability-${idx + 1}`}
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-[#EEE8DC] bg-[#FBF8F1]/60 px-3.5 py-2.5 text-xs font-semibold text-[#222222] transition-colors hover:border-[#E0B100] hover:bg-[#FFFBF0]"
+                      className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#EEE8DC] bg-[#FBF8F1]/60 px-3.5 py-2.5 text-xs font-semibold text-[#222222] transition-colors hover:border-[#E0B100] hover:bg-[#FFFBF0]"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
                         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[9px] font-bold text-[#927000]">
@@ -237,7 +237,7 @@ export default function FeatureModulePage({
         className="page-section-spacing scroll-mt-20 bg-white"
       >
         <ScrollReveal className="mx-auto max-w-4xl px-5 text-center md:px-8">
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+          <p className="mb-3 break-words text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs sm:tracking-[0.2em]">
             {module.introLabel}
           </p>
           <h2 className="font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
@@ -257,7 +257,7 @@ export default function FeatureModulePage({
             <FeaturePoints points={feature.points} style={design.pointsStyle} />
           );
           const details = (
-            <ScrollReveal className="space-y-6">
+            <ScrollReveal className="min-w-0 space-y-6">
               <FeatureDetails module={module} feature={feature} />
               {points}
             </ScrollReveal>
@@ -292,11 +292,15 @@ export default function FeatureModulePage({
               {design.layout === "showcase" ? (
                 <div className="mx-auto max-w-6xl px-5 md:px-8">
                   <div className="grid items-end gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-10">
-                    <FeatureDetails module={module} feature={feature} />
-                    <FeaturePoints
-                      points={feature.points}
-                      style={design.pointsStyle}
-                    />
+                    <div className="min-w-0">
+                      <FeatureDetails module={module} feature={feature} />
+                    </div>
+                    <div className="min-w-0">
+                      <FeaturePoints
+                        points={feature.points}
+                        style={design.pointsStyle}
+                      />
+                    </div>
                   </div>
                   <div className="mt-8 border-t border-[#D8D1C4] pt-8 sm:pt-10">
                     {preview}
@@ -304,10 +308,10 @@ export default function FeatureModulePage({
                 </div>
               ) : design.layout === "points-first" ? (
                 <div className="mx-auto grid max-w-6xl items-center gap-7 px-5 md:grid-cols-[0.85fr_1.15fr] md:gap-12 md:px-8">
-                  <div>
+                  <div className="min-w-0">
                     {details}
                   </div>
-                  {preview}
+                  <div className="min-w-0">{preview}</div>
                 </div>
               ) : (
                 <div
@@ -317,8 +321,8 @@ export default function FeatureModulePage({
                       : ""
                   }`}
                 >
-                  {details}
-                  {preview}
+                  <div className="min-w-0">{details}</div>
+                  <div className="min-w-0">{preview}</div>
                 </div>
               )}
             </section>

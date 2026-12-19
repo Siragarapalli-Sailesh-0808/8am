@@ -127,7 +127,7 @@ export default function LegalDocument({ markdown }: { markdown: string }) {
 
       const [header, ...body] = rows;
       blocks.push(
-        <div key={`table-${key}`} className="mt-4 overflow-x-auto">
+        <div key={`table-${key}`} className="mt-4 max-w-full overflow-x-auto">
           <table className="w-full min-w-[28rem] border-collapse text-left text-sm">
             {header && (
               <thead>

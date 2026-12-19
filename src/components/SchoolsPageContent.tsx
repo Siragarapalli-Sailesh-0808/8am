@@ -47,7 +47,7 @@ export default function SchoolsPageContent() {
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
         <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-6 px-5 py-10 sm:min-h-[35rem] md:grid-cols-2 md:px-8 md:py-12">
-          <div className="relative z-10">
+          <div className="relative z-10 min-w-0">
             <HeroEntrance delay={0.04}>
               <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
                 FOR SCHOOLS

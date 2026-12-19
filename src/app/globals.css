@@ -46,6 +46,7 @@ html {
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 html::-webkit-scrollbar,
@@ -58,8 +59,20 @@ body {
   color: var(--foreground);
   font-family: var(--font-poppins, "Poppins"), system-ui, sans-serif;
   overflow-x: clip;
+  overflow-wrap: break-word;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+.grid > * {
+  min-width: 0;
 }
 
 .page-section-spacing {
@@ -86,6 +99,15 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.035em;
   line-height: 1.02;
   text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 h1 .font-serif,

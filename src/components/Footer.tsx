@@ -25,7 +25,7 @@ export default function Footer() {
         className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#F3C844] opacity-20 sm:h-52 sm:w-52"
       />
       <ScrollReveal y={14} className="relative mx-auto max-w-6xl px-5 py-8 md:px-8 md:py-9">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-7 border-b border-[#E8E2D3] pb-7 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))] lg:gap-x-5">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-7 border-b border-[#E8E2D3] pb-7 lg:grid-cols-[1.4fr_repeat(4,minmax(0,1fr))] lg:gap-x-5 [&>*]:min-w-0">
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="mb-2 inline-flex items-center">
               <Image

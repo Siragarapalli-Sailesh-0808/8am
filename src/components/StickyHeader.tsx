@@ -234,7 +234,7 @@ export default function StickyHeader() {
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
-            className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 rounded-lg border border-[#D8D1C4] bg-white/60 md:hidden"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-lg border border-[#D8D1C4] bg-white/60 md:hidden"
           >
             <m.span
               animate={isMenuOpen ? { rotate: 45, y: 5 } : { rotate: 0, y: 0 }}

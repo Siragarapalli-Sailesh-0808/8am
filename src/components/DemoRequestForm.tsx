@@ -65,7 +65,7 @@ export default function DemoRequestForm() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-3">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 lg:grid-cols-2 xl:grid-cols-3">
           <label className="block text-xs font-medium text-[#222222]">
             Full Name <span className="text-[#927000]">*</span>
             <input

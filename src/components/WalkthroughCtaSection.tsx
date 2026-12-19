@@ -38,7 +38,7 @@ export default function WalkthroughCtaSection({
         className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
       <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:px-8">
-        <ScrollReveal>
+        <ScrollReveal className="min-w-0">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
             {eyebrow}
           </p>
@@ -59,7 +59,7 @@ export default function WalkthroughCtaSection({
 
         <ScrollReveal
           delay={0.08}
-          className="rounded-2xl border border-[#E8E2D3] bg-white p-6 text-[#222222] shadow-[0_12px_32px_rgba(0,0,0,0.18)] sm:p-7"
+          className="min-w-0 rounded-2xl border border-[#E8E2D3] bg-white p-6 text-[#222222] shadow-[0_12px_32px_rgba(0,0,0,0.18)] sm:p-7"
         >
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#927000]">
             Personalized Walkthrough
