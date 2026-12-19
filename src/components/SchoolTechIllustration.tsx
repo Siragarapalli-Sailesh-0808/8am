@@ -11,108 +11,15 @@ import {
   UsersRound,
   Video,
 } from "lucide-react";
-import Image from "next/image";
 import ParentAppScene from "@/components/ParentAppScene";
 
-type IllustrationVariant =
-  | "about"
-  | "campus"
-  | "demo-booking"
-  | "school-dashboard"
-  | "parent-app";
+type IllustrationVariant = "demo-booking" | "school-dashboard" | "parent-app";
 
 const labels: Record<IllustrationVariant, string> = {
-  about: "School administrator working with the 8am school platform",
-  campus: "Illustration of a modern school campus and bus",
   "demo-booking": "Illustration of booking a personalized 8am school demo",
   "school-dashboard": "Illustration of a school administration dashboard",
   "parent-app": "Illustration of a parent school app with updates",
 };
-
-function CampusScene() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 640 420"
-      className="absolute inset-0 h-full w-full"
-      preserveAspectRatio="xMidYMid meet"
-    >
-      <defs>
-        <linearGradient id="campus-sky" x1="0" x2="0" y1="0" y2="1">
-          <stop stopColor="#FFFDF8" />
-          <stop offset="1" stopColor="#F4E9C9" />
-        </linearGradient>
-        <linearGradient id="campus-wall" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#FFFFFF" />
-          <stop offset="1" stopColor="#EDE6D7" />
-        </linearGradient>
-      </defs>
-      <rect width="640" height="420" fill="url(#campus-sky)" />
-      <m.circle
-        cx="510"
-        cy="78"
-        r="42"
-        fill="#F3C844"
-        animate={{ opacity: [0.42, 0.62, 0.42], scale: [1, 1.06, 1] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <path d="M0 290c126-48 247-53 365-8 91 35 184 35 275-7v145H0z" fill="#E5D6A9" />
-      <path d="M43 348c126-71 252-66 366 0 74 42 150 45 231 17v55H0z" fill="#D6C385" opacity=".7" />
-      <path d="M157 175h314v146H157z" fill="url(#campus-wall)" />
-      <path d="M132 178l181-96 184 96z" fill="#383632" />
-      <path d="M274 119h78v202h-78z" fill="#E8DEC9" />
-      <path d="M292 111h43v-42h-43z" fill="#F3C844" />
-      <path d="M310 89v-33" stroke="#383632" strokeWidth="5" />
-      <path d="M304 56h17" stroke="#383632" strokeWidth="4" />
-      <path d="M185 199h54v45h-54zm0 69h54v36h-54zm211-69h47v45h-47zm0 69h47v36h-47z" fill="#D8E5E2" />
-      <path d="M290 235h45v86h-45z" fill="#927000" />
-      <circle cx="324" cy="279" r="3" fill="#F3C844" />
-      <path d="M0 345h640" stroke="#FFF8E7" strokeWidth="5" strokeDasharray="17 15" opacity=".8" />
-      <m.g
-        initial={{ x: 24, opacity: 0 }}
-        whileInView={{ x: 0, opacity: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <rect x="484" y="277" width="112" height="49" rx="10" fill="#F3C844" />
-        <rect x="498" y="288" width="50" height="18" rx="4" fill="#FFFDF8" />
-        <rect x="555" y="288" width="27" height="18" rx="4" fill="#FFFDF8" />
-        <circle cx="508" cy="327" r="9" fill="#34312B" />
-        <circle cx="571" cy="327" r="9" fill="#34312B" />
-      </m.g>
-      <g fill="#927000">
-        <circle cx="95" cy="218" r="34" />
-        <circle cx="552" cy="207" r="26" />
-        <circle cx="78" cy="278" r="27" />
-      </g>
-      <g fill="#6F7855">
-        <path d="M91 245h8v87h-8z" />
-        <path d="M548 229h7v75h-7z" />
-        <path d="M74 300h7v55h-7z" />
-      </g>
-      <g fill="#FFFFFF" opacity=".8">
-        <circle cx="83" cy="209" r="7" />
-        <circle cx="108" cy="228" r="5" />
-        <circle cx="542" cy="201" r="5" />
-        <circle cx="564" cy="214" r="4" />
-      </g>
-    </svg>
-  );
-}
-
-function AboutUsScene() {
-  return (
-    <div className="absolute inset-0 overflow-hidden bg-[#FBF8F1]">
-      <Image
-        src="/media/indian-admin.webp"
-        alt=""
-        fill
-        sizes="(max-width: 768px) 90vw, 45vw"
-        className="object-cover object-center"
-      />
-    </div>
-  );
-}
 
 function SchoolDashboardScene() {
   const departments = [
@@ -559,8 +466,6 @@ export default function SchoolTechIllustration({
       aria-label={labels[variant]}
       className={`relative isolate w-full overflow-hidden ${className}`}
     >
-      {variant === "about" && <AboutUsScene />}
-      {variant === "campus" && <CampusScene />}
       {variant === "demo-booking" && <DemoBookingScene />}
       {variant === "school-dashboard" && <SchoolDashboardScene />}
       {variant === "parent-app" && <ParentAppScene />}

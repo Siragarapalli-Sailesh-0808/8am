@@ -2,7 +2,6 @@ import StickyHeader from "@/components/StickyHeader";
 import HeroSection from "@/components/HeroSection";
 import Footer from "@/components/Footer";
 import FeatureGroupsSection from "@/components/FeatureGroupsSection";
-import SchoolJuggleShowcase from "@/components/SchoolJuggleShowcase";
 import IntroductionSection, {
   ExperienceSection,
   GetStartedSection,
@@ -15,10 +14,9 @@ export default function Home() {
     <main className="w-full">
       <StickyHeader />
       <HeroSection />
-      <SchoolJuggleShowcase />
       <IntroductionSection />
       <ExperienceSection />
-      <FeatureGroupsSection desktopColumns={5} squareCards />
+      <FeatureGroupsSection />
       <Why8amSection />
       <VisionSection />
       <GetStartedSection />

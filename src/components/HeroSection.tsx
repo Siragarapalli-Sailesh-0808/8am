@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import {
   DrawUnderline,
@@ -14,7 +14,6 @@ import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -25,21 +24,21 @@ export default function HeroSection() {
   const photoY = useTransform(scrollYProgress, [0, 1], [0, -16]);
 
   return (
-    <section ref={sectionRef} className="bg-white">
+    <section ref={sectionRef} className="relative bg-white">
       <div className="relative isolate flex min-h-[33rem] items-start justify-center overflow-hidden rounded-b-[28px] bg-[#FBF8F1] text-[#222222] sm:min-h-[35rem]">
         <m.div
           aria-hidden="true"
-          style={prefersReducedMotion ? undefined : { y: circleLeftY }}
+          style={{ y: circleLeftY }}
           className="absolute -left-8 bottom-3 h-24 w-24 rounded-full bg-[#F3C844] sm:-left-12 sm:bottom-4 sm:h-40 sm:w-40 lg:bottom-10 lg:left-[-5rem] lg:h-64 lg:w-64"
         />
         <m.div
           aria-hidden="true"
-          style={prefersReducedMotion ? undefined : { y: circleRightY }}
+          style={{ y: circleRightY }}
           className="absolute -right-8 bottom-5 h-24 w-24 rounded-full bg-[#F3C844] sm:-right-12 sm:bottom-8 sm:h-40 sm:w-40 lg:bottom-16 lg:right-[-5rem] lg:h-64 lg:w-64"
         />
 
         <m.figure
-          style={prefersReducedMotion ? undefined : { y: photoY }}
+          style={{ y: photoY }}
           className="absolute bottom-0 left-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]"
         >
           <Image
@@ -53,7 +52,7 @@ export default function HeroSection() {
         </m.figure>
 
         <m.figure
-          style={prefersReducedMotion ? undefined : { y: photoY }}
+          style={{ y: photoY }}
           className="absolute bottom-0 right-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]"
         >
           <Image
@@ -116,7 +115,7 @@ export default function HeroSection() {
           SWIPE TO EXPLORE
           <m.span
             aria-hidden="true"
-            animate={prefersReducedMotion ? undefined : { y: [0, 3, 0] }}
+            animate={{ y: [0, 3, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
             className="inline-flex"
           >

@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  outputFileTracingIncludes: {
+    "/privacy": ["./src/content/privacy-policy.md"],
+    "/terms": ["./src/content/terms.md"],
+  },
   async headers() {
     return [
       {

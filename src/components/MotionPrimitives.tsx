@@ -1,6 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+
+const subscribeToNothing = () => () => {};
 import { m, useInView, useReducedMotion } from "framer-motion";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -173,15 +182,27 @@ export function CountUp({
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
   const prefersReducedMotion = useReducedMotion();
-  const [current, setCurrent] = useState(0);
+  const hasMounted = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+  const [current, setCurrent] = useState(to);
 
   useEffect(() => {
-    if (!isInView || prefersReducedMotion) return;
+    if (!hasMounted || !isInView || prefersReducedMotion) return;
 
     let frameId = 0;
-    const startTime = performance.now();
+    let startTime = 0;
 
     const tick = (now: number) => {
+      if (startTime === 0) {
+        startTime = now;
+        setCurrent(0);
+        frameId = requestAnimationFrame(tick);
+        return;
+      }
+
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / durationMs, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
@@ -195,9 +216,10 @@ export function CountUp({
 
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
-  }, [durationMs, isInView, prefersReducedMotion, to]);
+  }, [durationMs, hasMounted, isInView, prefersReducedMotion, to]);
 
-  const value = prefersReducedMotion ? to : current;
+  const value =
+    !hasMounted || prefersReducedMotion || !isInView ? to : current;
   const formatted =
     decimals > 0
       ? value.toFixed(decimals)

@@ -177,6 +177,6 @@ We may update this policy from time to time. If we make significant changes, we 
 
 ## 18. Contact us
 
-** Technologies Private Limited**
+**Dotmornings Technologies Private Limited**
 D.No - 79, 04R, 16, Smalamma Temple Area, Syamala Nagar, Postal Colony, Gandhipuram, Rajamahendravaram, Andhra Pradesh 533103
 Email: fivextechnologiesofficial@gmail.com | Phone: +91 81435 28142

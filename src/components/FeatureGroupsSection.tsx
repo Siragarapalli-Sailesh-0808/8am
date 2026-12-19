@@ -18,8 +18,6 @@ type FeatureGroupsSectionProps = {
   items?: FeatureModule[];
   tags?: string[];
   linkModules?: boolean;
-  desktopColumns?: 2 | 3 | 5;
-  squareCards?: boolean;
 };
 
 const WHEEL_PALETTE = [
