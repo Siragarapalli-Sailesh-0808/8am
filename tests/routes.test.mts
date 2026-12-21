@@ -33,6 +33,8 @@ test("primary pages expose a skip-link target", async () => {
     "src/app/privacy/page.tsx",
     "src/app/terms/page.tsx",
     "src/app/not-found.tsx",
+    "src/app/error.tsx",
+    "src/app/loading.tsx",
   ];
 
   for (const page of pages) {
