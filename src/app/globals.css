@@ -40,14 +40,21 @@
   --background: #F8F7F2;
   --foreground: #222222;
   --header-height: 3.5rem;
-  --page-inset: 2cm;
+  --page-inset: 1rem;
 }
 
-.page-shell {
+.page-shell,
+.header-shell {
   width: 100%;
   max-width: none;
   margin-inline: auto;
   padding-inline: var(--page-inset);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-inset: 2cm;
+  }
 }
 
 html {
@@ -109,6 +116,10 @@ svg {
 
 .page-section-spacing {
   padding-block: clamp(1.75rem, 3.2vw, 2.35rem);
+}
+
+.page-hero {
+  min-height: calc(100dvh - var(--header-height));
 }
 
 .home-warm-background {

@@ -27,7 +27,7 @@ export default function HeroSection() {
 
   return (
     <section ref={sectionRef} className="relative bg-white">
-      <div className="relative isolate flex min-h-[calc(100dvh-var(--header-height))] items-center justify-center overflow-hidden rounded-b-[28px] bg-[#FBF8F1] text-[#222222]">
+      <div className="page-hero relative isolate flex items-center justify-center overflow-hidden rounded-b-[28px] bg-[#FBF8F1] text-[#222222]">
         <m.div
           aria-hidden="true"
           style={{ y: circleLeftY }}
@@ -35,7 +35,7 @@ export default function HeroSection() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="motion-enter absolute -left-8 bottom-3 h-24 w-24 rounded-full bg-[#F3C844] sm:-left-12 sm:bottom-4 sm:h-40 sm:w-40 lg:bottom-10 lg:left-[-5rem] lg:h-64 lg:w-64"
+          className="motion-enter absolute -left-10 bottom-3 h-32 w-32 rounded-full bg-[#F3C844] sm:-left-14 sm:bottom-4 sm:h-52 sm:w-52 lg:bottom-8 lg:left-[-6.5rem] lg:h-80 lg:w-80"
         >
           <m.span
             className="absolute inset-[-22%] rounded-full bg-[#F3C844] blur-2xl"
@@ -50,7 +50,7 @@ export default function HeroSection() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="motion-enter absolute -right-8 bottom-5 h-24 w-24 rounded-full bg-[#F3C844] sm:-right-12 sm:bottom-8 sm:h-40 sm:w-40 lg:bottom-16 lg:right-[-5rem] lg:h-64 lg:w-64"
+          className="motion-enter absolute -right-10 bottom-5 h-32 w-32 rounded-full bg-[#F3C844] sm:-right-14 sm:bottom-8 sm:h-52 sm:w-52 lg:bottom-12 lg:right-[-6.5rem] lg:h-80 lg:w-80"
         >
           <m.span
             className="absolute inset-[-22%] rounded-full bg-[#F3C844] blur-2xl"
@@ -66,7 +66,7 @@ export default function HeroSection() {
 
         <m.figure
           style={{ y: photoY }}
-          className="absolute bottom-0 left-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]"
+          className="absolute bottom-0 left-0 z-[2] h-32 w-[28vw] min-w-[92px] max-w-[124px] sm:h-40 sm:w-[26vw] sm:max-w-[220px] lg:h-64 lg:w-[22vw] lg:max-w-[280px]"
         >
           <m.div
             className="motion-enter relative h-full w-full"
@@ -77,19 +77,19 @@ export default function HeroSection() {
             transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
-              src="/media/indian-admin.png"
-              alt="Institution administrator working at a computer"
+              src="/media/hero-left-school.jpg"
+              alt="Illustrated institution building"
               fill
               priority
-              sizes="(max-width: 640px) 24vw, (max-width: 1024px) 22vw, 220px"
-              className="rounded-t-[999px] object-cover object-[60%_center] grayscale"
+              sizes="(max-width: 640px) 28vw, (max-width: 1024px) 26vw, 280px"
+              className="rounded-t-[999px] object-cover object-center grayscale"
             />
           </m.div>
         </m.figure>
 
         <m.figure
           style={{ y: photoY }}
-          className="absolute bottom-0 right-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]"
+          className="absolute bottom-0 right-0 z-[2] h-32 w-[28vw] min-w-[92px] max-w-[124px] sm:h-40 sm:w-[26vw] sm:max-w-[220px] lg:h-64 lg:w-[22vw] lg:max-w-[280px]"
         >
           <m.div
             className="motion-enter relative h-full w-full"
@@ -100,17 +100,17 @@ export default function HeroSection() {
             transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
-              src="/media/parent.webp"
-              alt="A parent and child sharing a moment"
+              src="/media/hero-right-bw-dark.jpg"
+              alt="Illustrated graduation cap, books, diploma, and plant"
               fill
               priority
-              sizes="(max-width: 640px) 24vw, (max-width: 1024px) 22vw, 220px"
+              sizes="(max-width: 640px) 28vw, (max-width: 1024px) 26vw, 280px"
               className="rounded-t-[999px] object-cover object-center grayscale"
             />
           </m.div>
         </m.figure>
 
-        <div className="page-shell relative z-10 flex flex-col items-center pb-36 pt-8 text-center sm:pb-40 sm:pt-10 lg:pb-40 lg:pt-12">
+        <div className="page-shell relative z-10 flex flex-col items-center pb-44 pt-8 text-center sm:pb-48 sm:pt-10 lg:pb-52 lg:pt-12">
           <Eyebrow
             immediate
             align="center"
@@ -157,7 +157,7 @@ export default function HeroSection() {
         </div>
         <HeroEntrance
           delay={0.34}
-          className="absolute bottom-8 left-0 right-0 z-10 mx-auto w-fit sm:bottom-10 lg:bottom-12"
+          className="absolute bottom-10 left-0 right-0 z-10 mx-auto w-fit sm:bottom-12 lg:bottom-14"
         >
           <Link
             href="#what-is-8am"

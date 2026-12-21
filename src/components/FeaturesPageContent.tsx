@@ -12,7 +12,7 @@ import WalkthroughCtaSection from "@/components/WalkthroughCtaSection";
 export default function FeaturesPageContent() {
   return (
     <>
-      <section className="relative flex min-h-[33rem] items-center overflow-hidden bg-[#FBF8F1] py-10 home-warm-background sm:min-h-[35rem] md:py-12">
+      <section className="page-hero relative flex items-center overflow-hidden bg-[#FBF8F1] py-10 home-warm-background md:py-12">
         <div className="page-shell">
           <div className="mx-auto max-w-4xl text-center">
           <Eyebrow immediate align="center" className="mb-4 text-[#927000]">

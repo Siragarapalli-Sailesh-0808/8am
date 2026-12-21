@@ -87,7 +87,7 @@ export default function StickyHeader() {
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          className="page-shell motion-enter relative flex h-14 items-center justify-between gap-3"
+          className="header-shell motion-enter relative flex h-14 items-center justify-between gap-3"
           onMouseLeave={() => setIsFeaturesMenuOpen(false)}
           onBlur={(event) => {
             const nextTarget = event.relatedTarget;

@@ -78,7 +78,7 @@ export default function ContactPageContent() {
         id="contact-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid min-h-[33rem] page-shell items-center gap-6 py-10 sm:min-h-[35rem] md:grid-cols-[1fr_0.85fr] md:py-12">
+        <div className="page-hero relative mx-auto grid page-shell items-center gap-6 py-10 md:grid-cols-[1fr_0.85fr] md:py-12">
           <div className="relative z-10 min-w-0">
             <Eyebrow immediate className="mb-4 text-[#927000]">
               GET IN TOUCH

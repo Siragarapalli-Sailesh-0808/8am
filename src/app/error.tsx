@@ -10,7 +10,7 @@ export default function ErrorPage({
 }) {
   return (
     <main id="main-content" tabIndex={-1} className="w-full bg-[#FBF8F1]">
-      <section className="page-shell flex min-h-[28rem] flex-col items-start justify-center py-16">
+      <section className="page-hero page-shell flex flex-col items-start justify-center py-16">
         <p className="text-xs font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
           SOMETHING WENT WRONG
         </p>

@@ -7,7 +7,7 @@ export default function NotFound() {
     <main id="main-content" tabIndex={-1} className="w-full">
       <StickyHeader />
       <section className="bg-[#FBF8F1] home-warm-background">
-        <div className="page-shell flex min-h-[28rem] flex-col items-start justify-center py-16">
+        <div className="page-hero page-shell flex flex-col items-start justify-center py-16">
           <p className="text-xs font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             PAGE NOT FOUND
           </p>
