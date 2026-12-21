@@ -11,6 +11,7 @@ import {
   UsersRound,
   Video,
 } from "lucide-react";
+import { REPLAY_VIEWPORT } from "@/components/MotionPrimitives";
 import ParentAppScene from "@/components/ParentAppScene";
 
 type IllustrationVariant = "demo-booking" | "institution-dashboard" | "parent-app";
@@ -154,7 +155,7 @@ function InstitutionDashboardScene() {
           key={title}
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={REPLAY_VIEWPORT}
           transition={{ duration: 0.42, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
           <rect

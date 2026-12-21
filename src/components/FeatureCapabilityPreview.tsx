@@ -2,7 +2,7 @@
 
 import { m } from "framer-motion";
 import { Bell, BookOpen, Check, FileText, Link2, PhoneCall, Send, UserRound, Users } from "lucide-react";
-import { CountUp, ScrollReveal } from "@/components/MotionPrimitives";
+import { CountUp, REPLAY_VIEWPORT, ScrollReveal } from "@/components/MotionPrimitives";
 import type { FeaturePreviewScene } from "@/lib/featurePageDesigns";
 
 function BusGlyph() {
@@ -523,7 +523,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   <m.span
                     initial={{ scale: 0, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: false, amount: 0.3 }}
+                    viewport={REPLAY_VIEWPORT}
                     transition={{
                       duration: 0.25,
                       delay: 0.08 + index * 0.04,
@@ -626,7 +626,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                     style={{ transformOrigin: "50% 100%", transformBox: "fill-box" }}
                     initial={{ scaleY: 0 }}
                     whileInView={{ scaleY: 1 }}
-                    viewport={{ once: false, amount: 0.3 }}
+                    viewport={REPLAY_VIEWPORT}
                     transition={{
                       duration: 0.55,
                       delay: 0.1 + index * 0.08,
@@ -889,7 +889,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <m.div
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
-                  viewport={{ once: false, amount: 0.3 }}
+                  viewport={REPLAY_VIEWPORT}
                   transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                   style={{ transformOrigin: "0% 50%" }}
                   className="h-full w-2/3 rounded-full bg-[#E0B100]"
@@ -1935,7 +1935,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   transform="rotate(-90 32 32)"
                   initial={{ strokeDashoffset: 122 }}
                   whileInView={{ strokeDashoffset: 0 }}
-                  viewport={{ once: false, amount: 0.3 }}
+                  viewport={REPLAY_VIEWPORT}
                   transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 />
                 <text x="32" y="35" textAnchor="middle" fill="#222222" fontSize="12" fontWeight="700">
@@ -2148,7 +2148,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   transform="rotate(-90 44 44)"
                   initial={{ strokeDashoffset: 196 }}
                   whileInView={{ strokeDashoffset: 0 }}
-                  viewport={{ once: false, amount: 0.3 }}
+                  viewport={REPLAY_VIEWPORT}
                   transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 />
                 <text x="44" y="42" textAnchor="middle" fill="#222222" fontSize="14" fontWeight="700">

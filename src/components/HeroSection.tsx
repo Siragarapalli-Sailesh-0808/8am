@@ -9,6 +9,7 @@ import {
   DrawUnderline,
   Eyebrow,
   HeroEntrance,
+  REPLAY_VIEWPORT,
   SlideLabel,
   WordReveal,
 } from "@/components/MotionPrimitives";
@@ -33,7 +34,7 @@ export default function HeroSection() {
           style={{ y: circleLeftY }}
           initial={{ opacity: 0, scale: 0.72 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={REPLAY_VIEWPORT}
           transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="motion-enter absolute -left-10 bottom-3 h-32 w-32 rounded-full bg-[#F3C844] sm:-left-14 sm:bottom-4 sm:h-52 sm:w-52 lg:bottom-8 lg:left-[-6.5rem] lg:h-80 lg:w-80"
         >
@@ -48,7 +49,7 @@ export default function HeroSection() {
           style={{ y: circleRightY }}
           initial={{ opacity: 0, scale: 0.72 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={REPLAY_VIEWPORT}
           transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="motion-enter absolute -right-10 bottom-5 h-32 w-32 rounded-full bg-[#F3C844] sm:-right-14 sm:bottom-8 sm:h-52 sm:w-52 lg:bottom-12 lg:right-[-6.5rem] lg:h-80 lg:w-80"
         >
@@ -73,7 +74,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             whileHover={{ y: -6 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={REPLAY_VIEWPORT}
             transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
@@ -96,7 +97,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             whileHover={{ y: -6 }}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={REPLAY_VIEWPORT}
             transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image

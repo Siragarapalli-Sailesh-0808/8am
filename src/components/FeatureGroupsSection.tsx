@@ -9,6 +9,7 @@ import {
   Eyebrow,
   ScrollReveal,
   SlideLabel,
+  REPLAY_VIEWPORT,
   WordReveal,
 } from "@/components/MotionPrimitives";
 import {
@@ -203,7 +204,7 @@ export default function FeatureGroupsSection({
                   className="motion-enter"
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: false, amount: 0.2 }}
+                  viewport={REPLAY_VIEWPORT}
                   transition={{
                     duration: 0.4,
                     delay: index * 0.045,

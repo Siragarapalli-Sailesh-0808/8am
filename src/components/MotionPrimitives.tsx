@@ -15,6 +15,13 @@ import { m, useInView, useReducedMotion } from "framer-motion";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+/** Replay entrance motion on scroll, without fading content that is still on screen. */
+export const REPLAY_VIEWPORT = {
+  once: false,
+  amount: "some" as const,
+  margin: "80px 0px 80px 0px" as const,
+};
+
 /** Word-by-word headline reveal, matching the hero heading. */
 export function WordReveal({
   text,
@@ -52,7 +59,7 @@ export function WordReveal({
             {...(trigger === "view"
               ? {
                   whileInView: "visible",
-                  viewport: { once: false, amount: 0.4 },
+                  viewport: REPLAY_VIEWPORT,
                 }
               : { animate: "visible" })}
           >
@@ -91,7 +98,7 @@ export function Eyebrow({
     : {
         initial: { opacity: 0, x: -10 },
         whileInView: { opacity: 1, x: 0 },
-        viewport: { once: false, amount: 0.4 },
+        viewport: REPLAY_VIEWPORT,
       };
 
   return (
@@ -169,7 +176,7 @@ export function ScrollReveal({
     <m.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.15 }}
+      viewport={REPLAY_VIEWPORT}
       transition={{ duration: 0.48, delay, ease: EASE_OUT }}
       className={`motion-enter ${className}`}
     >
@@ -252,7 +259,7 @@ export function SlideReveal({
       key={resolved}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.15 }}
+      viewport={REPLAY_VIEWPORT}
       variants={variants}
       className={`motion-enter ${className}`}
     >
@@ -277,7 +284,7 @@ export function StaggerGrid({
       variants={staggerContainerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.12 }}
+      viewport={REPLAY_VIEWPORT}
       className={className}
     >
       {children}
@@ -342,7 +349,7 @@ export function DrawUnderline({
         aria-hidden="true"
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
-        viewport={{ once: false, amount: 0.5 }}
+        viewport={REPLAY_VIEWPORT}
         transition={{ duration: 0.65, delay, ease: EASE_OUT }}
         style={{ transformOrigin: "0% 50%" }}
         className="absolute bottom-[0.06em] left-0 right-0 z-0 h-[0.14em] rounded-full bg-[#F3C844]"
@@ -370,7 +377,7 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: false, amount: 0.3 });
+  const isInView = useInView(ref, REPLAY_VIEWPORT);
   const prefersReducedMotion = useReducedMotion();
   const hasMounted = useSyncExternalStore(
     subscribeToNothing,
@@ -444,7 +451,7 @@ export function LineDraw({
       aria-hidden="true"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: false, amount: 0.3 }}
+      viewport={REPLAY_VIEWPORT}
       transition={{ duration: 0.85, delay, ease: EASE_OUT }}
       style={{ transformOrigin: "0% 50%" }}
       className={className}
@@ -469,7 +476,7 @@ export function LayerReveal({
       aria-hidden={!children ? true : undefined}
       initial={{ opacity: 0, scale: 0.94, x: -12 }}
       whileInView={{ opacity: 1, scale: 1, x: 0 }}
-      viewport={{ once: false, amount: 0.25 }}
+      viewport={REPLAY_VIEWPORT}
       transition={{ duration: 0.55, delay, ease: EASE_OUT }}
       className={`motion-enter ${className}`}
       style={style}
