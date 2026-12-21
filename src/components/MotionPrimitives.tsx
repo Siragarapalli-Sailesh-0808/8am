@@ -52,7 +52,7 @@ export function ScrollReveal({
     <m.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: false, amount: 0.15 }}
       transition={{ duration: 0.48, delay, ease: EASE_OUT }}
       className={className}
     >
@@ -95,7 +95,7 @@ export function StaggerGrid({
       variants={staggerContainerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: false, amount: 0.12 }}
       className={className}
     >
       {children}
@@ -152,7 +152,7 @@ export function DrawUnderline({
         aria-hidden="true"
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, amount: 0.5 }}
+        viewport={{ once: false, amount: 0.5 }}
         transition={{ duration: 0.65, delay, ease: EASE_OUT }}
         style={{ transformOrigin: "0% 50%" }}
         className="absolute bottom-[0.06em] left-0 right-0 z-0 h-[0.14em] rounded-full bg-[#F3C844]"
@@ -180,7 +180,7 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: false, amount: 0.3 });
   const prefersReducedMotion = useReducedMotion();
   const hasMounted = useSyncExternalStore(
     subscribeToNothing,
@@ -190,7 +190,11 @@ export function CountUp({
   const [current, setCurrent] = useState(to);
 
   useEffect(() => {
-    if (!hasMounted || !isInView || prefersReducedMotion) return;
+    if (!hasMounted || prefersReducedMotion) return;
+    if (!isInView) {
+      setCurrent(0);
+      return;
+    }
 
     let frameId = 0;
     let startTime = 0;
@@ -249,7 +253,7 @@ export function LineDraw({
       aria-hidden="true"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: false, amount: 0.3 }}
       transition={{ duration: 0.85, delay, ease: EASE_OUT }}
       style={{ transformOrigin: "0% 50%" }}
       className={className}
@@ -274,7 +278,7 @@ export function LayerReveal({
       aria-hidden={!children ? true : undefined}
       initial={{ opacity: 0, scale: 0.94, x: -12 }}
       whileInView={{ opacity: 1, scale: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: false, amount: 0.25 }}
       transition={{ duration: 0.55, delay, ease: EASE_OUT }}
       className={className}
       style={style}

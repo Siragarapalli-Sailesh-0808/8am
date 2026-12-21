@@ -164,7 +164,8 @@ export default function ContactPageContent() {
         id="contact-intro"
         className="page-section-spacing scroll-mt-16 bg-white"
       >
-        <ScrollReveal className="mx-auto max-w-4xl px-5 text-center md:px-8">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <ScrollReveal className="mx-auto max-w-4xl text-center">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             LET&apos;S CONNECT
           </p>
@@ -176,6 +177,7 @@ export default function ContactPageContent() {
             LMS, and assessment. We&apos;ll help you find the right information.
           </p>
         </ScrollReveal>
+        </div>
       </section>
 
       <section
@@ -303,7 +305,7 @@ export default function ContactPageContent() {
           aria-hidden="true"
           className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
-        <ScrollReveal className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
+        <ScrollReveal className="relative mx-auto max-w-6xl px-5 text-center md:px-8">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
             HERE WHEN YOU&apos;RE READY
           </p>

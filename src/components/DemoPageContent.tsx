@@ -330,7 +330,7 @@ export default function DemoPageContent() {
           aria-hidden="true"
           className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
-        <ScrollReveal className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
+        <ScrollReveal className="relative mx-auto max-w-6xl px-5 text-center md:px-8">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
             YOUR SCHOOL&apos;S NEXT STEP
           </p>

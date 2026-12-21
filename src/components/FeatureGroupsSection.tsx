@@ -18,6 +18,7 @@ type FeatureGroupsSectionProps = {
   items?: FeatureModule[];
   tags?: string[];
   linkModules?: boolean;
+  spacious?: boolean;
 };
 
 const WHEEL_PALETTE = [
@@ -82,6 +83,7 @@ export default function FeatureGroupsSection({
   items = FEATURE_MODULES,
   tags = ["Connected", "School-focused", "AI-assisted"],
   linkModules = true,
+  spacious = false,
 }: FeatureGroupsSectionProps) {
   const count = items.length;
   const stepDeg = 360 / count;
@@ -89,28 +91,43 @@ export default function FeatureGroupsSection({
   return (
     <section
       id={sectionId}
-      className="page-section-spacing scroll-mt-14 border-t border-[#E8E2D3] bg-white"
+      className={`${
+        spacious
+          ? "scroll-mt-20"
+          : "page-section-spacing scroll-mt-14"
+      } bg-white`}
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:px-8">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+      <div
+        className={`grid items-center border-t border-[#E8E2D3] md:grid-cols-[1.05fr_0.95fr] ${
+          spacious
+            ? "gap-10 py-10 md:gap-14 md:py-12"
+            : "gap-8 pt-8 md:gap-10 md:pt-10"
+        }`}
+      >
         <ScrollReveal>
-          <p className="mb-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             {eyebrow}
           </p>
-          <h2 className="font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
+          <h2
+            className={`font-serif font-bold leading-tight text-[#222222] ${
+              spacious ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"
+            }`}
+          >
             {heading}
           </h2>
           {descriptions.map((description, index) => (
             <p
               key={description}
-              className={`max-w-lg text-sm leading-relaxed text-[#57534E] ${
-                index === 0 ? "mt-3.5" : "mt-2.5"
-              }`}
+              className={`max-w-lg leading-relaxed text-[#57534E] ${
+                spacious ? "text-sm sm:text-base" : "text-sm"
+              } ${index === 0 ? (spacious ? "mt-5" : "mt-3.5") : spacious ? "mt-3.5" : "mt-2.5"}`}
             >
               {description}
             </p>
           ))}
           {tags.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className={`flex flex-wrap gap-2 ${spacious ? "mt-6" : "mt-4"}`}>
               {tags.map((tag) => (
                 <span
                   key={tag}
@@ -177,7 +194,7 @@ export default function FeatureGroupsSection({
                   key={module.id}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: false, amount: 0.2 }}
                   transition={{
                     duration: 0.4,
                     delay: index * 0.045,
@@ -324,6 +341,7 @@ export default function FeatureGroupsSection({
               );
             })}
         </div>
+      </div>
       </div>
     </section>
   );

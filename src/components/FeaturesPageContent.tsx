@@ -8,7 +8,8 @@ export default function FeaturesPageContent() {
   return (
     <>
       <section className="relative flex min-h-[33rem] items-center overflow-hidden bg-[#FBF8F1] py-10 home-warm-background sm:min-h-[35rem] md:py-12">
-        <div className="mx-auto max-w-4xl px-5 text-center md:px-8">
+        <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
+          <div className="mx-auto max-w-4xl text-center">
           <HeroEntrance delay={0.04}>
             <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               THE 8AM SCHOOL PLATFORM
@@ -46,10 +47,12 @@ export default function FeaturesPageContent() {
               Ten modules. One connected school platform.
             </p>
           </HeroEntrance>
+          </div>
         </div>
       </section>
 
       <FeatureGroupsSection
+        spacious
         sectionId="feature-details"
         eyebrow="EXPLORE THE MODULES"
         heading="The tools your school needs, clearly organized."

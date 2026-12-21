@@ -27,13 +27,13 @@ function FeatureDetails({
 
   return (
     <div>
-      <p className="mb-3 break-words text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs sm:tracking-[0.2em]">
+      <p className="mb-4 break-words text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs sm:tracking-[0.2em]">
         {displayTitle.toUpperCase()}
       </p>
-      <h2 className="font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
+      <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
         {feature.title}
       </h2>
-      <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#57534E]">
+      <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
         {feature.description}
       </p>
     </div>
@@ -49,7 +49,7 @@ function FeaturePoints({
 }) {
   if (style === "timeline") {
     return (
-      <ul className="relative space-y-3 border-l border-[#D9BF6E] pl-5">
+      <ul className="relative space-y-4 border-l border-[#D9BF6E] pl-6">
         {points.map((point, index) => (
           <li key={point} className="relative text-sm leading-relaxed text-[#57534E]">
             <span className="absolute -left-[1.55rem] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#F3C844] text-[9px] font-bold text-[#222222]">
@@ -64,11 +64,11 @@ function FeaturePoints({
 
   if (style === "cards") {
     return (
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="grid gap-3 sm:grid-cols-2">
         {points.map((point) => (
           <li
             key={point}
-            className="flex items-start gap-2 rounded-xl border border-[#E8E2D3] bg-white/80 p-3 text-sm leading-relaxed text-[#57534E]"
+            className="flex items-start gap-3 rounded-xl border border-[#E8E2D3] bg-white/80 p-4 text-sm leading-relaxed text-[#57534E]"
           >
             <Check
               aria-hidden="true"
@@ -83,11 +83,11 @@ function FeaturePoints({
 
   if (style === "grid") {
     return (
-      <ul className="grid gap-2 sm:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-3">
         {points.map((point, index) => (
           <li
             key={point}
-            className="rounded-xl bg-[#F8F6F0] p-3 text-sm leading-relaxed text-[#57534E]"
+            className="rounded-xl bg-[#F8F6F0] p-4 text-sm leading-relaxed text-[#57534E]"
           >
             <span className="mb-2 block text-[9px] font-bold tracking-widest text-[#927000]">
               0{index + 1}
@@ -100,11 +100,11 @@ function FeaturePoints({
   }
 
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-4">
       {points.map((point) => (
         <li
           key={point}
-          className="flex items-start gap-3 text-sm leading-relaxed text-[#57534E]"
+          className="flex items-start gap-3 text-sm leading-relaxed text-[#57534E] sm:text-base"
         >
           <CheckCircle2
             aria-hidden="true"
@@ -137,7 +137,7 @@ export default function FeatureModulePage({
           aria-hidden="true"
           className="absolute -left-24 top-10 h-56 w-56 rounded-full bg-[#F3C844]/15 blur-2xl sm:h-72 sm:w-72"
         />
-        <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-8 px-5 py-10 sm:min-h-[35rem] md:grid-cols-[1.08fr_0.92fr] md:gap-10 md:px-8 md:py-12">
+        <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-10 px-5 py-10 sm:min-h-[35rem] md:grid-cols-[1.08fr_0.92fr] md:gap-12 md:px-8 md:py-12">
           <div className="relative z-10 min-w-0">
             <HeroEntrance delay={0.04}>
               <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#E8DEC0] bg-white/80 px-3 py-1.5 sm:rounded-full">
@@ -186,8 +186,8 @@ export default function FeatureModulePage({
               aria-hidden="true"
               className="absolute -inset-2.5 rotate-1 rounded-3xl bg-[#F3C844]/25"
             />
-            <div className="relative min-w-0 rounded-2xl border border-[#E8E2D3] bg-white p-5 shadow-[0_18px_48px_rgba(64,59,50,0.08)] sm:p-6">
-              <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#EEE8DC] pb-3.5">
+            <div className="relative min-w-0 rounded-2xl border border-[#E8E2D3] bg-white p-6 shadow-[0_18px_48px_rgba(64,59,50,0.08)] sm:p-7">
+              <div className="mb-5 flex items-center justify-between gap-3 border-b border-[#EEE8DC] pb-4">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#222222] text-[#F3C844]">
                     <ModuleIcon aria-hidden="true" className="h-4 w-4" />
@@ -206,12 +206,12 @@ export default function FeatureModulePage({
                 </span>
               </div>
 
-              <ul className="space-y-2">
+              <ul className="space-y-3">
                 {module.features.map((feat, idx) => (
                   <li key={feat.title}>
                     <Link
                       href={`#module-capability-${idx + 1}`}
-                      className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#EEE8DC] bg-[#FBF8F1]/60 px-3.5 py-2.5 text-xs font-semibold text-[#222222] transition-colors hover:border-[#E0B100] hover:bg-[#FFFBF0]"
+                      className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#EEE8DC] bg-[#FBF8F1]/60 px-4 py-3 text-sm font-semibold text-[#222222] transition-colors hover:border-[#E0B100] hover:bg-[#FFFBF0]"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
                         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[9px] font-bold text-[#927000]">
@@ -234,19 +234,23 @@ export default function FeatureModulePage({
 
       <section
         id="module-intro"
-        className="page-section-spacing scroll-mt-20 bg-white"
+        className="scroll-mt-20 bg-white"
       >
-        <ScrollReveal className="mx-auto max-w-4xl px-5 text-center md:px-8">
-          <p className="mb-3 break-words text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs sm:tracking-[0.2em]">
-            {module.introLabel}
-          </p>
-          <h2 className="font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
-            {module.introTitle}
-          </h2>
-          <p className="mx-auto mt-3.5 max-w-3xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-            {module.introDescription}
-          </p>
-        </ScrollReveal>
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="border-t border-[#E8E2D3] py-10 md:py-12">
+            <ScrollReveal className="mx-auto max-w-4xl text-center">
+              <p className="mb-4 break-words text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs sm:tracking-[0.2em]">
+                {module.introLabel}
+              </p>
+              <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+                {module.introTitle}
+              </h2>
+              <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+                {module.introDescription}
+              </p>
+            </ScrollReveal>
+          </div>
+        </div>
       </section>
 
       <div id="module-details">
@@ -257,7 +261,7 @@ export default function FeatureModulePage({
             <FeaturePoints points={feature.points} style={design.pointsStyle} />
           );
           const details = (
-            <ScrollReveal className="min-w-0 space-y-6">
+            <ScrollReveal className="min-w-0 space-y-8">
               <FeatureDetails module={module} feature={feature} />
               {points}
             </ScrollReveal>
@@ -287,11 +291,13 @@ export default function FeatureModulePage({
               key={feature.title}
               id={`module-capability-${index + 1}`}
               data-section-layout={design.layout}
-              className={`page-section-spacing scroll-mt-20 ${sectionBackground}`}
+              className={`scroll-mt-20 ${sectionBackground}`}
             >
+              <div className="mx-auto max-w-6xl px-5 md:px-8">
+                <div className="border-t border-[#E8E2D3] py-10 md:py-12">
               {design.layout === "showcase" ? (
-                <div className="mx-auto max-w-6xl px-5 md:px-8">
-                  <div className="grid items-end gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-10">
+                <div>
+                  <div className="grid items-end gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
                     <div className="min-w-0">
                       <FeatureDetails module={module} feature={feature} />
                     </div>
@@ -302,12 +308,12 @@ export default function FeatureModulePage({
                       />
                     </div>
                   </div>
-                  <div className="mt-8 border-t border-[#D8D1C4] pt-8 sm:pt-10">
+                  <div className="mt-10 border-t border-[#D8D1C4] pt-10 sm:pt-12">
                     {preview}
                   </div>
                 </div>
               ) : design.layout === "points-first" ? (
-                <div className="mx-auto grid max-w-6xl items-center gap-7 px-5 md:grid-cols-[0.85fr_1.15fr] md:gap-12 md:px-8">
+                <div className="grid items-center gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-14">
                   <div className="min-w-0">
                     {details}
                   </div>
@@ -315,7 +321,7 @@ export default function FeatureModulePage({
                 </div>
               ) : (
                 <div
-                  className={`mx-auto grid max-w-6xl items-center gap-9 px-5 md:grid-cols-2 md:gap-14 md:px-8 ${
+                  className={`grid items-center gap-10 md:grid-cols-2 md:gap-16 ${
                     design.layout === "reverse"
                       ? "[&>*:first-child]:md:order-2"
                       : ""
@@ -325,6 +331,8 @@ export default function FeatureModulePage({
                   <div className="min-w-0">{preview}</div>
                 </div>
               )}
+                </div>
+              </div>
             </section>
           );
         })}

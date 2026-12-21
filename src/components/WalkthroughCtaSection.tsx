@@ -27,7 +27,7 @@ export default function WalkthroughCtaSection({
   return (
     <section
       id={id}
-      className="page-section-spacing relative isolate overflow-hidden bg-[#222222] text-white"
+      className="relative isolate overflow-hidden bg-[#222222] py-10 text-white md:py-12"
     >
       <div
         aria-hidden="true"

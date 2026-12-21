@@ -65,7 +65,7 @@ export default function HeroSection() {
           />
         </m.figure>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-5 pb-36 pt-8 text-center sm:px-8 sm:pb-40 sm:pt-10 lg:py-16">
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-36 pt-8 text-center md:px-8 sm:pb-40 sm:pt-10 lg:py-16">
           <HeroEntrance delay={0.04}>
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#74652F] sm:text-xs">
               ONE PLATFORM FOR YOUR SCHOOL

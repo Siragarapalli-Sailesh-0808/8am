@@ -82,7 +82,7 @@ export default function IntroductionSection() {
       id="what-is-8am"
       className="page-section-spacing scroll-mt-14 bg-white"
     >
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
         <ScrollReveal className="mx-auto max-w-3xl text-center">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             ONE PLATFORM
@@ -297,7 +297,7 @@ export function VisionSection() {
       id="our-vision"
       className="page-section-spacing relative isolate scroll-mt-14 overflow-hidden bg-white"
     >
-      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-6 px-5 lg:grid-cols-2 lg:gap-12 lg:px-8">
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-6 px-5 md:px-8 lg:grid-cols-2 lg:gap-12">
         <div className="relative mx-auto aspect-[1.1/1] w-full max-w-[20rem] sm:max-w-[28rem] lg:max-w-[34rem]">
           <LayerReveal
             delay={0.04}
@@ -378,7 +378,7 @@ export function GetStartedSection() {
         aria-hidden="true"
         className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 sm:px-8 md:grid-cols-[1.05fr_0.95fr] md:gap-10">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:px-8">
         <ScrollReveal>
           <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
             GET STARTED

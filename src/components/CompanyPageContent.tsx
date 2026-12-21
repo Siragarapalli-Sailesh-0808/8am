@@ -151,7 +151,7 @@ export default function CompanyPageContent() {
             </HeroEntrance>
           </div>
 
-          <StaggerGrid className="mt-8 grid w-full max-w-5xl gap-4 sm:grid-cols-3 md:mt-9">
+          <StaggerGrid className="mt-8 grid w-full gap-4 sm:grid-cols-3 md:mt-9">
             {heroPillars.map(({ title, detail, Icon }) => (
               <StaggerItem key={title}>
                 <div className="h-full rounded-2xl border border-[#E8E2D3] bg-white/90 p-5 shadow-[0_6px_18px_rgba(64,59,50,0.04)]">
@@ -212,7 +212,7 @@ export default function CompanyPageContent() {
         id="our-mission-vision"
         className="page-section-spacing overflow-hidden bg-[#F3F0E8] home-warm-background"
       >
-        <div className="mx-auto max-w-4xl px-5 md:px-8">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
           <ScrollReveal className="mx-auto mb-5 max-w-2xl text-center md:mb-6">
             <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
               OUR MISSION &amp; VISION
@@ -270,7 +270,7 @@ export default function CompanyPageContent() {
         id="core-values"
         className="bg-white py-8 sm:py-10"
       >
-        <div className="mx-auto max-w-5xl px-5 md:px-8">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
           <ScrollReveal className="mb-5 flex flex-col justify-between gap-2 md:mb-6 md:flex-row md:items-end">
             <div>
               <p className="mb-2 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
@@ -358,7 +358,7 @@ export default function CompanyPageContent() {
           aria-hidden="true"
           className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
-        <ScrollReveal className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
+        <ScrollReveal className="relative mx-auto max-w-6xl px-5 text-center md:px-8">
           <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
             EXPLORE 8AM
           </p>
