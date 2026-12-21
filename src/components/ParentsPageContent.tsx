@@ -9,6 +9,7 @@ import {
   Megaphone,
   MessageCircle,
   PhoneCall,
+  Reply,
   Users,
 } from "lucide-react";
 import Link from "next/link";
@@ -38,7 +39,7 @@ const PARENT_HIGHLIGHTS = [
   {
     Icon: MessageCircle,
     title: "Stay in Touch",
-    description: "Get institution notices, reminders, and calendar updates.",
+    description: "Ask questions and follow up with the institution when you need help.",
   },
 ];
 
@@ -76,10 +77,10 @@ const PARENT_INFO_AREAS = [
 ];
 
 const PARENT_JOURNEY_HIGHLIGHTS = [
-  "See learning progress.",
-  "Check assignments and assessments.",
-  "Get attendance updates.",
-  "Read institution notices.",
+  "See when the bus arrives.",
+  "Confirm attendance after class starts.",
+  "Read class updates during the day.",
+  "Check learning progress later.",
 ];
 
 const INSTITUTION_DAY_UPDATES = [
@@ -163,9 +164,9 @@ function InstitutionDayVisual() {
 
 const PARENT_COMMUNICATION = [
   {
-    Icon: Megaphone,
-    title: "Institution Announcements",
-    description: "Get notices and reminders from the institution.",
+    Icon: MessageCircle,
+    title: "Ask a Question",
+    description: "Send a question to the institution when you need a reply.",
   },
   {
     Icon: PhoneCall,
@@ -178,16 +179,16 @@ const PARENT_COMMUNICATION = [
     description: "Check holidays, examination dates, and important institution events.",
   },
   {
-    Icon: Bus,
-    title: "Bus Notifications",
-    description: "Get updates about your child's bus journey.",
+    Icon: Reply,
+    title: "Message Follow-up",
+    description: "Check replies and follow-up messages from the institution.",
   },
 ];
 
 const PARENT_BENEFITS = [
   {
     title: "One Place",
-    description: "Find institution information in the parent app.",
+    description: "Open one app for your child’s institution information.",
   },
   {
     title: "Timely Updates",
@@ -370,7 +371,7 @@ export default function ParentsPageContent() {
           </ScrollReveal>
           <ScrollReveal delay={0.08}>
             <Eyebrow className="mb-3 text-[#927000]">
-              AN INSTITUTION DAY AT A GLANCE
+              FOLLOW THE DAY
             </Eyebrow>
             <div>
               <h2
@@ -417,8 +418,8 @@ export default function ParentsPageContent() {
               <WordReveal text="Get updates and contact your institution." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Read institution notices, receive reminders, and check important
-              institution dates.
+              Ask a question, receive a feedback call, check the calendar, and
+              follow up on replies.
             </p>
           </ScrollReveal>
           <StaggerGrid className="grid gap-x-12 gap-y-8 md:grid-cols-2">
@@ -462,8 +463,7 @@ export default function ParentsPageContent() {
               <WordReveal text="Stay informed with less effort." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Find institution information in one place and follow updates as they
-              come in.
+              These are the reasons parents use the 8am app.
             </p>
           </ScrollReveal>
           <StaggerGrid className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -513,10 +513,10 @@ export default function ParentsPageContent() {
               className="mb-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              <WordReveal text="Keep up with your child's institution life." trigger="view" delay={0} />
+              <WordReveal text="Ask how the parent app works at your institution." trigger="view" delay={0} />
             </h2>
             <p className="mx-auto max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-              Ask us how the 8am parent app works at your institution.
+              Contact us to learn how parents at your institution can use the app.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link

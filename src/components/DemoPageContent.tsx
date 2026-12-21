@@ -37,7 +37,7 @@ const demoBenefits: {
   },
   {
     title: "Understand the Capabilities",
-    description: `See how ${FEATURE_MODULES_LIST} work together for your institution.`,
+    description: "See how the modules work together for your institution.",
     Icon: ClipboardCheck,
   },
   {
@@ -121,7 +121,7 @@ export default function DemoPageContent() {
             </HeroEntrance>
             <HeroEntrance delay={0.22}>
               <p className="mb-7 text-xs font-medium tracking-wide text-[#746A55] sm:text-sm">
-                A personalized demonstration to help you explore the platform.
+                Share your priorities, and we will shape the walkthrough around them.
               </p>
             </HeroEntrance>
             <HeroEntrance delay={0.28}>
@@ -338,8 +338,7 @@ export default function DemoPageContent() {
             <WordReveal text="Your Institution's Next Step Starts Here." trigger="view" delay={0} />
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Let&apos;s explore how {FEATURE_MODULES_LIST} fit your
-            institution&apos;s needs.
+            Request a walkthrough focused on your institution&apos;s needs.
           </p>
           <Link
             href="#demo-form"

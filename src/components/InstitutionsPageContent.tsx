@@ -173,8 +173,8 @@ export default function InstitutionsPageContent() {
               <WordReveal text="See how 8am can help your institution." trigger="view" delay={0} />
             </h2>
             <p className="mb-6 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-              See how 8am helps institution leaders and staff keep essential
-              information and everyday work connected.
+              Book a demo to see how your owners, principals, administrators,
+              and staff can work from one place.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
@@ -192,13 +192,13 @@ export default function InstitutionsPageContent() {
               </Link>
             </div>
             <p className="mt-5 text-xs leading-relaxed text-white/75 sm:text-sm">
-              A clearer way to manage everyday institution work.
+              Start with a walkthrough for your institution team.
             </p>
           </ScrollReveal>
 
           <div className="group mx-auto w-full max-w-[34rem] overflow-hidden rounded-3xl bg-[#FBF8F1] p-3 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:p-5">
             <InstitutionTechIllustration
-              variant="parent-app"
+              variant="demo-booking"
               className="aspect-[3/2] rounded-2xl transition-transform duration-700 group-hover:scale-[1.03]"
             />
           </div>

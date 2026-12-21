@@ -193,9 +193,7 @@ export default function CompanyPageContent() {
               transport, communication, learning, and assessment.
             </p>
             <p>
-              8am brings those capabilities together through ERP, Finance, HR,
-              Transport, Communication, CRM, LMS, Grade Book, AI Paper
-              Correction, and Custom Forms.
+              8am brings those capabilities together in one institution platform.
             </p>
             <div className="mt-8 border-l-2 border-[#E0B100] bg-[#FBF8F1] px-5 py-4 text-[#222222] sm:px-7">
               <p className="font-serif text-xl leading-snug sm:text-2xl">
@@ -368,7 +366,7 @@ export default function CompanyPageContent() {
             <WordReveal text="Let's make institution work more connected." trigger="view" delay={0} />
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Explore how {FEATURE_MODULES_LIST} support institutions and families.
+            Explore the platform to see how 8am supports institutions and families.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Link

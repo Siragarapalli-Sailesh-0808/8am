@@ -1548,7 +1548,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         {
           label: scene.labels[2],
           count: "05",
-          note: "Campus visit",
+          note: "Institution visit",
           nodeClass: "border-[#F3C844] bg-[#F3C844] text-[#222222] ring-4 ring-[#FFF4D6]",
           active: true,
           completed: false,

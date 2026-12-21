@@ -72,11 +72,11 @@ export default function FeaturesPageContent() {
         id="features-cta"
         eyebrow="EXPERIENCE 8AM"
         heading="See how 8am can support your institution."
-        description="See how ERP, Finance, HR, Transport, Communication, CRM, LMS, Grade Book, AI Paper Correction, and Custom Forms work together for your institution."
+        description="Book a demo to see how the modules fit your institution’s daily work."
         linkHref="#feature-details"
         linkLabel="Explore all platform modules"
-        cardHeading="See how 8am fits your campus"
-        cardDescription="Ten modules. One connected institution platform."
+        cardHeading="See how 8am fits your institution"
+        cardDescription="Book a walkthrough for your institution."
       />
     </>
   );

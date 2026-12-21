@@ -18,7 +18,6 @@ import {
   StaggerItem,
   WordReveal,
 } from "@/components/MotionPrimitives";
-import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 const INTRODUCTION_HIGHLIGHTS = [
   {
@@ -42,17 +41,17 @@ const EXPERIENCE_HIGHLIGHTS = [
   {
     title: "Keep Information Organized",
     description:
-      "Keep ERP, Finance, HR, and Transport information together.",
+      "Staff can find records and updates in one place.",
   },
   {
     title: "Finish Daily Tasks Faster",
     description:
-      "Use Communication, CRM, and Custom Forms to keep work moving.",
+      "Routine work stays clear, so teams spend less time searching.",
   },
   {
     title: "Stay Connected",
     description:
-      "Connect LMS, Grade Book, and AI Paper Correction with institution updates.",
+      "Students and parents receive the updates they need, when they need them.",
   },
 ];
 
@@ -60,22 +59,22 @@ const WHY_8AM_HIGHLIGHTS = [
   {
     title: "Built for Institution Work",
     description:
-      "ERP, Finance, and HR support everyday institution administration.",
+      "Daily administration stays in one familiar workspace.",
   },
   {
     title: "Simple to Understand",
     description:
-      "Focused workspaces organize Transport, Communication, CRM, and forms.",
+      "Teams can find the right task without switching systems.",
   },
   {
     title: "Ready to Grow",
     description:
-      "Connect LMS and Grade Book as teaching and assessment needs grow.",
+      "New teaching and assessment needs can be added as the institution grows.",
   },
   {
     title: "Always Improving",
     description:
-      "AI Paper Correction adds assistance to assessment workflows.",
+      "Assessment support can be added without changing the daily workflow.",
   },
 ];
 
@@ -97,10 +96,12 @@ export default function IntroductionSection() {
             <WordReveal text="One place for every institution task." trigger="view" delay={0} />
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-            8am brings {FEATURE_MODULES_LIST} together in one institution platform.
+            8am gives your institution one clear system for daily work, from
+            administration and finance to learning, communication, and parent
+            updates.
           </p>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-            Your team gets one clear system. Parents get timely information.
+            Your team can work from one place. Parents get timely information.
           </p>
         </ScrollReveal>
         <StaggerGrid className="mt-10 grid grid-cols-2 gap-4 md:mt-14 md:grid-cols-3 md:gap-4">
@@ -162,7 +163,7 @@ export function Why8amSection() {
             <WordReveal text="Made for daily institution work." trigger="view" delay={0} />
           </h2>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-            8am keeps common institution tasks in one easy-to-use platform.
+            These are the reasons institutions choose 8am for everyday work.
           </p>
           <h3
             className="mt-8 font-serif text-xl font-bold text-[#222222] sm:text-2xl"
@@ -228,8 +229,8 @@ export function ExperienceSection() {
           </div>
           <div>
             <p className="max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Use one platform to organize daily work, keep people informed,
-              and see what needs attention.
+              See how 8am helps your team organize information, finish daily
+              tasks, and stay connected.
             </p>
             <Link
               href="#platform-features"
@@ -348,11 +349,12 @@ export function VisionSection() {
             <WordReveal text="A simpler institution experience." trigger="view" delay={0} />
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-            From ERP and Finance to Transport, LMS, and assessment, 8am brings
-            useful tools into one connected institution experience.
+            8am aims to make daily institution work clearer for staff, students,
+            and parents.
           </p>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-            8am connects your institution team, students, parents, and daily work.
+            The goal is a calmer daily rhythm, with fewer missed updates and
+            clearer follow-through.
           </p>
           <div className="mt-6 border-l-4 border-[#F3C844] bg-[#FBF8F1] px-5 py-4">
             <p className="mb-2 text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs">
@@ -392,7 +394,7 @@ export function GetStartedSection() {
             <WordReveal text="Ready to simplify your institution?" trigger="view" delay={0} />
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-            Explore how {FEATURE_MODULES_LIST} work together for your institution.
+            Book a demo to see how 8am can support your institution’s daily work.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
@@ -423,7 +425,7 @@ export function GetStartedSection() {
           </div>
           <div className="mt-3 flex justify-center">
             <span className="inline-flex rounded-full border border-[#E8E2D3] bg-[#FBF8F1] px-3.5 py-1.5 text-[11px] font-medium text-[#222222] sm:text-xs">
-              One connected institution experience
+              See 8am in a demo
             </span>
           </div>
         </div>

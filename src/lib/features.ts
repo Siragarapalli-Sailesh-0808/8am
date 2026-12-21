@@ -73,7 +73,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     introLabel: "INSTITUTION ENTERPRISE RESOURCE PLANNING (ERP)",
     introTitle: "One Connected Foundation for Institution Administration.",
     introDescription:
-      "Organize branches, academic calendars, student profiles, attendance, and timetables within one Enterprise Resource Planning (ERP) workspace.",
+      "Use ERP as the starting workspace for institution setup, then open each capability below for the details.",
     features: [
       {
         title: "Institution Profile and Branches",
@@ -150,7 +150,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     introLabel: "INSTITUTION FINANCE",
     introTitle: "A Clearer Way to Manage Institution Fees.",
     introDescription:
-      "Bring fee setup, payment activity, outstanding dues, and collection reporting into one place for your institution team.",
+      "Use Finance as the workspace for fee setup, then open each capability below for the details.",
     features: [
       {
         title: "Fee Types and Plans",
@@ -218,7 +218,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     introLabel: "HUMAN RESOURCES (HR)",
     introTitle: "Support the People Who Run Your Institution.",
     introDescription:
-      "Give institution teams an organized way to maintain staff profiles and coordinate attendance, leave, and classroom coverage.",
+      "Use HR as the workspace for staff coordination, then open each capability below for the details.",
     features: [
       {
         title: "Staff Profiles",
@@ -275,7 +275,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     introLabel: "INSTITUTION TRANSPORT",
     introTitle: "Bring Transport Details Together.",
     introDescription:
-      "Help institution teams keep vehicle and route information connected with student movement, journey status, and important safety notifications.",
+      "Use Transport as the workspace for daily journeys, then open each capability below for the details.",
     features: [
       {
         title: "Buses, Drivers, Routes, and Stops",
@@ -332,7 +332,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     introLabel: "INSTITUTION COMMUNICATION",
     introTitle: "The Right Information, to the Right People.",
     introDescription:
-      "Organize institution notices and time-sensitive updates so parents and institution communities can stay informed about important events.",
+      "Use Communication as the workspace for institution updates, then open each capability below for the details.",
     features: [
       {
         title: "Institution, Class, and Section Notices",
@@ -390,7 +390,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     introLabel: "CUSTOMER RELATIONSHIP MANAGEMENT (CRM)",
     introTitle: "Make Every Family Conversation Easier to Track.",
     introDescription:
-      "Keep prospective-family contact details, admission status, joined-student information, and follow-up activity in one clear view.",
+      "Use CRM as the workspace for family follow-up, then open each capability below for the details.",
     features: [
       {
         title: "Admission Enquiry Details",
@@ -448,7 +448,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     introLabel: "LEARNING MANAGEMENT SYSTEM (LMS)",
     introTitle: "Support Learning Beyond the Classroom.",
     introDescription:
-      "Give teachers and students an organized place for learning resources, assigned work, practice, and syllabus progress.",
+      "Use LMS as the workspace for classroom learning, then open each capability below for the details.",
     features: [
       {
         title: "Syllabus and Chapter Resources",
@@ -515,7 +515,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     introLabel: "ASSESSMENT AND RESULTS",
     introTitle: "A Consistent View of Student Progress.",
     introDescription:
-      "Keep examination setup and result information organized from subject marks through report cards and class-level summaries.",
+      "Use Grade Book as the workspace for assessment records, then open each capability below for the details.",
     features: [
       {
         title: "Exam Types and Subject Marks",
@@ -582,7 +582,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     introLabel: "AI-ASSISTED ASSESSMENT",
     introTitle: "Bring AI Support to Paper Review.",
     introDescription:
-      "Make paper correction part of a more organized assessment workflow while keeping educators responsible for reviewing student work.",
+      "Use AI Paper Correction as the workspace for paper review, then open each capability below for the details.",
     features: [
       {
         title: "AI-Assisted Paper Review",
@@ -619,7 +619,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
     introLabel: "INSTITUTION FORMS",
     introTitle: "Collect the Information Your Institution Needs.",
     introDescription:
-      "Give institution teams a flexible way to gather and organize information for their own processes.",
+      "Use Custom Forms as the workspace for institution-specific information, then open each capability below for the details.",
     features: [
       {
         title: "Institution-Specific Forms",

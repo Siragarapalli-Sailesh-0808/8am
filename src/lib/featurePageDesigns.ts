@@ -71,10 +71,10 @@ const design = (
 
 export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
   erp: [
-    design("split", "checklist", "network", "Campus overview", [
-      "Central campus",
-      "North campus",
-      "West campus",
+    design("split", "checklist", "network", "Institution overview", [
+      "Central branch",
+      "North branch",
+      "West branch",
     ]),
     design("reverse", "cards", "calendar", "Academic calendar", [
       "Term 1",

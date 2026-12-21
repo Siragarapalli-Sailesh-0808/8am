@@ -84,8 +84,7 @@ export default function FeatureGroupsSection({
   eyebrow = "PLATFORM CAPABILITIES",
   heading = "Ten connected modules. One institution platform.",
   descriptions = [
-    "Manage ERP, finance, HR, transport, communication, CRM, learning, assessments, AI paper correction, and custom forms in one connected platform.",
-    "Click any module on the wheel to explore how its tools support your institution's daily work.",
+    "Open any module on the wheel to see how it supports your institution.",
   ],
   items = FEATURE_MODULES,
   tags = ["Connected", "Institution-focused", "AI-assisted"],

@@ -27,7 +27,7 @@ const faqs = [
   {
     question: "What is 8am?",
     answer:
-      `8am connects ${FEATURE_MODULES_LIST} for institutions and their communities.`,
+      "8am is an institution platform for administration, finance, staff, transport, communication, learning, and assessment.",
   },
   {
     question: "Who can use 8am?",
@@ -172,8 +172,8 @@ export default function ContactPageContent() {
             <WordReveal text="Let's Talk About the Modules Your Institution Needs." trigger="view" delay={0} />
           </h2>
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-            Ask us about any 8am module, from ERP and Finance to Transport,
-            LMS, and assessment. We&apos;ll help you find the right information.
+            Ask us about any 8am module. We&apos;ll help you find the right
+            information.
           </p>
         </ScrollReveal>
         </div>
