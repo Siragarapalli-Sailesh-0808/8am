@@ -43,7 +43,7 @@ export default function WalkthroughCtaSection({
         aria-hidden="true"
         className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:px-8">
+      <div className="page-shell relative grid items-center gap-8 md:grid-cols-[1.15fr_0.85fr] md:gap-12">
         <ScrollReveal className="min-w-0">
           <Eyebrow className="mb-3 text-[#F3C844]">{eyebrow}</Eyebrow>
           <h2 className="font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">

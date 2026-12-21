@@ -114,7 +114,7 @@ export default function CompanyPageContent() {
           aria-hidden="true"
           className="absolute -right-20 bottom-10 h-56 w-56 rounded-full bg-[#F3C844]/15 blur-2xl sm:h-72 sm:w-72"
         />
-        <div className="relative mx-auto flex min-h-[33rem] max-w-6xl flex-col items-center justify-center px-5 py-10 sm:min-h-[35rem] md:px-8 md:py-12">
+        <div className="relative mx-auto flex min-h-[33rem] page-shell flex-col items-center justify-center py-10 sm:min-h-[35rem] md:py-12">
           <div className="mx-auto max-w-3xl text-center">
             <Eyebrow immediate align="center" className="mb-4 text-[#927000]">
               ABOUT 8AM
@@ -179,7 +179,7 @@ export default function CompanyPageContent() {
         id="our-story"
         className="page-section-spacing scroll-mt-16 bg-white"
       >
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.78fr_1.22fr] md:gap-12 md:px-8">
+        <div className="mx-auto grid page-shell gap-6 md:grid-cols-[0.78fr_1.22fr] md:gap-12">
           <ScrollReveal>
             <Eyebrow className="mb-3 text-[#927000]">WHO WE ARE</Eyebrow>
             <h2 className="max-w-sm font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
@@ -214,7 +214,7 @@ export default function CompanyPageContent() {
         id="our-mission-vision"
         className="page-section-spacing overflow-hidden bg-[#F3F0E8] home-warm-background"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto page-shell">
           <ScrollReveal className="mx-auto mb-5 max-w-2xl text-center md:mb-6">
             <Eyebrow align="center" className="mb-3 text-[#927000]">
               OUR MISSION &amp; VISION
@@ -268,7 +268,7 @@ export default function CompanyPageContent() {
         id="core-values"
         className="bg-white py-8 sm:py-10"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto page-shell">
           <ScrollReveal className="mb-5 flex flex-col justify-between gap-2 md:mb-6 md:flex-row md:items-end">
             <div>
               <Eyebrow className="mb-2 text-[#927000]">WHAT GUIDES US</Eyebrow>
@@ -309,7 +309,7 @@ export default function CompanyPageContent() {
         id="our-approach"
         className="page-section-spacing overflow-hidden bg-[#F3F0E8] home-warm-background"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto page-shell">
           <ScrollReveal className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
             <Eyebrow align="center" className="mb-3 text-[#927000]">
               HOW WE THINK
@@ -360,7 +360,7 @@ export default function CompanyPageContent() {
           aria-hidden="true"
           className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
-        <ScrollReveal className="relative mx-auto max-w-6xl px-5 text-center md:px-8">
+        <ScrollReveal className="relative mx-auto page-shell text-center">
           <Eyebrow align="center" className="mb-3 text-[#F3C844]">
             EXPLORE 8AM
           </Eyebrow>

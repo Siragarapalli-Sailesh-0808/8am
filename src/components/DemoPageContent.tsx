@@ -105,7 +105,7 @@ export default function DemoPageContent() {
         id="demo-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-6 px-5 py-10 sm:min-h-[35rem] md:grid-cols-[0.92fr_1.08fr] md:px-8 md:py-12">
+        <div className="relative mx-auto grid min-h-[33rem] page-shell items-center gap-6 py-10 sm:min-h-[35rem] md:grid-cols-[0.92fr_1.08fr] md:py-12">
           <div className="relative z-10 min-w-0">
             <Eyebrow immediate className="mb-4 text-[#927000]">
               EXPERIENCE 8AM
@@ -154,7 +154,7 @@ export default function DemoPageContent() {
         id="demo-intro"
         className="page-section-spacing scroll-mt-16 bg-white"
       >
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-[0.8fr_1.2fr] md:items-start md:gap-12 md:px-8">
+        <div className="mx-auto grid page-shell gap-6 md:grid-cols-[0.8fr_1.2fr] md:items-start md:gap-12">
           <ScrollReveal>
             <Eyebrow className="mb-3 text-[#927000]">YOUR FIRST STEP</Eyebrow>
             <h2 className="max-w-md font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
@@ -175,7 +175,7 @@ export default function DemoPageContent() {
         id="demo-benefits"
         className="page-section-spacing scroll-mt-16 bg-[#222222] text-white"
       >
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10 md:px-8">
+        <div className="mx-auto grid page-shell gap-8 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10">
           <ScrollReveal className="max-w-2xl">
             <Eyebrow className="mb-3 text-[#F3C844]">WHAT TO EXPECT</Eyebrow>
             <h2 className="mb-4 font-serif text-3xl font-bold leading-tight sm:text-4xl">
@@ -221,7 +221,7 @@ export default function DemoPageContent() {
         id="demo-form"
         className="page-section-spacing scroll-mt-16 bg-[#FBF8F1] home-warm-background"
       >
-        <div className="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-[0.72fr_1.28fr] md:items-center md:gap-12 md:px-8">
+        <div className="mx-auto grid page-shell gap-5 md:grid-cols-[0.72fr_1.28fr] md:items-center md:gap-12">
           <ScrollReveal>
             <Eyebrow className="mb-3 text-[#927000]">REQUEST YOUR DEMO</Eyebrow>
             <h2 className="mb-4 max-w-md font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
@@ -251,7 +251,7 @@ export default function DemoPageContent() {
         id="demo-next"
         className="page-section-spacing scroll-mt-16 bg-white"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto page-shell">
           <ScrollReveal className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
             <Eyebrow align="center" className="mb-3 text-[#927000]">
               AFTER YOUR REQUEST
@@ -291,7 +291,7 @@ export default function DemoPageContent() {
         id="demo-faq"
         className="page-section-spacing scroll-mt-16 bg-[#F3F0E8] home-warm-background"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto page-shell">
           <ScrollReveal className="mb-9 max-w-2xl">
             <Eyebrow className="mb-3 text-[#927000]">DEMO FAQS</Eyebrow>
             <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
@@ -330,7 +330,7 @@ export default function DemoPageContent() {
           aria-hidden="true"
           className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
-        <ScrollReveal className="relative mx-auto max-w-6xl px-5 text-center md:px-8">
+        <ScrollReveal className="relative mx-auto page-shell text-center">
           <Eyebrow align="center" className="mb-3 text-[#F3C844]">
             YOUR INSTITUTION&apos;S NEXT STEP
           </Eyebrow>

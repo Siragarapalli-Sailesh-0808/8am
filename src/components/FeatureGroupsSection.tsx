@@ -107,7 +107,7 @@ export default function FeatureGroupsSection({
           : "page-section-spacing scroll-mt-14"
       } bg-white`}
     >
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
+      <div className="page-shell">
       <div
         className={`grid items-center border-t border-[#E8E2D3] md:grid-cols-[1.05fr_0.95fr] ${
           spacious

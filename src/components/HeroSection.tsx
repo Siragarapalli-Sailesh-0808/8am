@@ -27,7 +27,7 @@ export default function HeroSection() {
 
   return (
     <section ref={sectionRef} className="relative bg-white">
-      <div className="relative isolate flex min-h-[33rem] items-start justify-center overflow-hidden rounded-b-[28px] bg-[#FBF8F1] text-[#222222] sm:min-h-[35rem]">
+      <div className="relative isolate flex min-h-[calc(100dvh-var(--header-height))] items-center justify-center overflow-hidden rounded-b-[28px] bg-[#FBF8F1] text-[#222222]">
         <m.div
           aria-hidden="true"
           style={{ y: circleLeftY }}
@@ -110,7 +110,7 @@ export default function HeroSection() {
           </m.div>
         </m.figure>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-36 pt-8 text-center md:px-8 sm:pb-40 sm:pt-10 lg:py-16">
+        <div className="page-shell relative z-10 flex flex-col items-center pb-36 pt-8 text-center sm:pb-40 sm:pt-10 lg:pb-40 lg:pt-12">
           <Eyebrow
             immediate
             align="center"
@@ -119,7 +119,7 @@ export default function HeroSection() {
             ONE PLATFORM FOR YOUR INSTITUTION
           </Eyebrow>
           <h1
-            className="mb-5 max-w-3xl font-serif text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl"
+            className="hero-heading-line mb-5 w-full max-w-none font-serif text-[clamp(1.45rem,6.2vw,1.9rem)] font-bold leading-[1.08] tracking-tight md:text-[clamp(1.85rem,3.35vw,3rem)]"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             <WordReveal text="Run your institution from" delay={0.1} />{" "}
@@ -128,7 +128,7 @@ export default function HeroSection() {
             </DrawUnderline>
           </h1>
           <HeroEntrance delay={0.16}>
-            <p className="mb-6 max-w-2xl text-xs leading-relaxed text-[#57534E] sm:text-sm md:text-base">
+            <p className="mb-6 max-w-3xl text-sm leading-relaxed text-[#57534E] sm:text-base md:text-lg">
               {FEATURE_MODULES_LIST} in one connected platform for your institution.
             </p>
           </HeroEntrance>
@@ -138,19 +138,19 @@ export default function HeroSection() {
           >
             <Link
               href="#what-is-8am"
-              className="group inline-flex w-full items-center justify-center rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center rounded-lg bg-[#151515] px-6 py-3 text-base font-medium text-white transition-colors hover:bg-[#333333] sm:w-auto"
             >
               <SlideLabel text="Explore 8am" />
             </Link>
             <Link
               href="/demo"
-              className="group inline-flex w-full items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/70 px-6 py-3 text-sm font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/70 px-6 py-3 text-base font-medium text-[#222222] transition-colors hover:border-[#927000] hover:text-[#927000] sm:w-auto"
             >
               <SlideLabel text="Book a Demo" />
             </Link>
           </HeroEntrance>
           <HeroEntrance delay={0.28}>
-            <p className="mt-5 text-[10px] font-medium tracking-wide text-[#746A55] sm:text-xs">
+            <p className="mt-5 text-xs font-medium tracking-wide text-[#746A55] sm:text-sm">
               One clear view for your whole institution.
             </p>
           </HeroEntrance>
@@ -161,7 +161,7 @@ export default function HeroSection() {
         >
           <Link
             href="#what-is-8am"
-            className="inline-flex items-center gap-1 rounded-full border border-[#D8D1C4] bg-[#FBF8F1]/95 px-3 py-1.5 text-[8.5px] font-semibold tracking-[0.1em] text-[#74652F] shadow-sm transition-colors hover:border-[#927000] hover:text-[#927000] sm:gap-2 sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.16em]"
+            className="inline-flex items-center gap-1 rounded-full border border-[#D8D1C4] bg-[#FBF8F1]/95 px-3 py-1.5 text-[10px] font-semibold tracking-[0.1em] text-[#74652F] shadow-sm transition-colors hover:border-[#927000] hover:text-[#927000] sm:gap-2 sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.16em]"
           >
             SWIPE TO EXPLORE
             <m.span

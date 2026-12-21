@@ -146,7 +146,7 @@ export default function FeatureModulePage({
           aria-hidden="true"
           className="absolute -left-24 top-10 h-56 w-56 rounded-full bg-[#F3C844]/15 blur-2xl sm:h-72 sm:w-72"
         />
-        <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-10 px-5 py-10 sm:min-h-[35rem] md:grid-cols-[1.08fr_0.92fr] md:gap-12 md:px-8 md:py-12">
+        <div className="relative mx-auto grid min-h-[33rem] page-shell items-center gap-10 py-10 sm:min-h-[35rem] md:grid-cols-[1.08fr_0.92fr] md:gap-12 md:py-12">
           <div className="relative z-10 min-w-0">
             <HeroEntrance delay={0.04}>
               <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-2xl border border-[#E8DEC0] bg-white/80 px-3 py-1.5 sm:rounded-full">
@@ -245,7 +245,7 @@ export default function FeatureModulePage({
         id="module-intro"
         className="scroll-mt-20 bg-white"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto page-shell">
           <div className="border-t border-[#E8E2D3] py-10 md:py-12">
             <ScrollReveal className="mx-auto max-w-4xl text-center">
               <Eyebrow align="center" className="mb-4 break-words text-[#927000]">
@@ -309,7 +309,7 @@ export default function FeatureModulePage({
               data-section-layout={design.layout}
               className={`scroll-mt-20 ${sectionBackground}`}
             >
-              <div className="mx-auto max-w-6xl px-5 md:px-8">
+              <div className="mx-auto page-shell">
                 <div className="border-t border-[#E8E2D3] py-10 md:py-12">
               {design.layout === "points-first" ? (
                 <div className="grid items-center gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-14">

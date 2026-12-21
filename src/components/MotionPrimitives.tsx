@@ -98,7 +98,7 @@ export function Eyebrow({
     <m.p
       {...viewProps}
       transition={{ duration: 0.48, ease: EASE_OUT }}
-      className={`motion-enter text-[10px] font-semibold tracking-[0.2em] sm:text-xs ${
+      className={`motion-enter text-xs font-semibold tracking-[0.2em] sm:text-sm ${
         align === "center" ? "text-center" : ""
       } ${className}`}
     >

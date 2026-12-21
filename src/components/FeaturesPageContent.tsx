@@ -13,7 +13,7 @@ export default function FeaturesPageContent() {
   return (
     <>
       <section className="relative flex min-h-[33rem] items-center overflow-hidden bg-[#FBF8F1] py-10 home-warm-background sm:min-h-[35rem] md:py-12">
-        <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
+        <div className="page-shell">
           <div className="mx-auto max-w-4xl text-center">
           <Eyebrow immediate align="center" className="mb-4 text-[#927000]">
             THE 8AM INSTITUTION PLATFORM

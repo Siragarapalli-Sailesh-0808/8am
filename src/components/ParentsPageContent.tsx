@@ -210,7 +210,7 @@ export default function ParentsPageContent() {
         id="parent-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-6 px-5 py-10 sm:min-h-[35rem] md:grid-cols-2 md:px-8 md:py-12">
+        <div className="relative mx-auto grid min-h-[33rem] page-shell items-center gap-6 py-10 sm:min-h-[35rem] md:grid-cols-2 md:py-12">
           <div className="relative z-10 min-w-0">
             <Eyebrow immediate className="mb-4 text-[#927000]">
               FOR PARENTS
@@ -260,7 +260,7 @@ export default function ParentsPageContent() {
         id="parent-experience"
         className="page-section-spacing scroll-mt-14 bg-white"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto page-shell">
           <ScrollReveal className="mx-auto max-w-3xl text-center">
             <Eyebrow align="center" className="mb-3 text-[#927000]">
               THE PARENT APP
@@ -313,7 +313,7 @@ export default function ParentsPageContent() {
         id="parent-information"
         className="page-section-spacing scroll-mt-14 bg-[#FBF8F1] home-warm-background"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto page-shell">
           <ScrollReveal className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
             <Eyebrow align="center" className="mb-3 text-[#927000]">
               IN THE PARENT APP
@@ -364,7 +364,7 @@ export default function ParentsPageContent() {
         id="parent-journey"
         className="page-section-spacing scroll-mt-14 bg-white"
       >
-        <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-2 md:gap-10 md:px-8">
+        <div className="mx-auto grid page-shell items-center gap-6 md:grid-cols-2 md:gap-10">
           <ScrollReveal>
             <InstitutionDayVisual />
           </ScrollReveal>
@@ -405,7 +405,7 @@ export default function ParentsPageContent() {
         id="parent-communication"
         className="page-section-spacing scroll-mt-14 bg-[#FBF8F1] home-warm-background"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto page-shell">
           <ScrollReveal className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
             <Eyebrow align="center" className="mb-3 text-[#927000]">
               STAY IN TOUCH
@@ -450,7 +450,7 @@ export default function ParentsPageContent() {
         id="parent-benefits"
         className="page-section-spacing scroll-mt-14 bg-white"
       >
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto page-shell">
           <ScrollReveal className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
             <Eyebrow align="center" className="mb-3 text-[#927000]">
               WHY PARENTS USE 8AM
@@ -504,7 +504,7 @@ export default function ParentsPageContent() {
           aria-hidden="true"
           className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
-        <div className="relative z-10 mx-auto max-w-6xl px-5 text-center md:px-8">
+        <div className="relative z-10 mx-auto page-shell text-center">
           <ScrollReveal className="mx-auto max-w-3xl">
             <Eyebrow align="center" className="mb-4 text-[#F3C844]">
               GET STARTED

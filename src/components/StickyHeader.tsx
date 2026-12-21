@@ -87,7 +87,7 @@ export default function StickyHeader() {
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          className="motion-enter relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 md:px-8"
+          className="page-shell motion-enter relative flex h-14 items-center justify-between gap-3"
           onMouseLeave={() => setIsFeaturesMenuOpen(false)}
           onBlur={(event) => {
             const nextTarget = event.relatedTarget;
@@ -150,7 +150,7 @@ export default function StickyHeader() {
                     onClick={() => {
                       if (isFeatureLink) setIsFeaturesMenuOpen(false);
                     }}
-                    className={`group relative px-2 py-1 text-xs font-medium transition-colors ${
+                    className={`group relative px-2 py-1 text-sm font-medium transition-colors ${
                       isActive
                         ? "text-[#927000]"
                         : "text-[#3F3A31]/80 hover:text-[#927000]"
@@ -193,7 +193,7 @@ export default function StickyHeader() {
                                     }
                                     className="group flex min-w-0 items-center justify-between gap-1 rounded-md px-1.5 py-1 transition-colors hover:bg-[#FBF8F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#927000]"
                                   >
-                                    <span className="min-w-0 text-[10px] font-semibold leading-snug text-[#222222] group-hover:text-[#927000]">
+                                    <span className="min-w-0 text-xs font-semibold leading-snug text-[#222222] group-hover:text-[#927000]">
                                       {feature.title}
                                     </span>
                                     <ArrowUpRight
@@ -221,7 +221,7 @@ export default function StickyHeader() {
             <Link
               href={contactLink.href}
               aria-current={pathname === contactLink.href ? "page" : undefined}
-              className={`rounded-md border border-[#D8D1C4] px-2.5 py-1.5 text-xs font-medium transition-colors hover:border-[#927000] hover:text-[#927000] ${
+              className={`rounded-md border border-[#D8D1C4] px-2.5 py-1.5 text-sm font-medium transition-colors hover:border-[#927000] hover:text-[#927000] ${
                 pathname === contactLink.href ? "text-[#927000]" : "text-[#3F3A31]"
               }`}
             >
@@ -231,7 +231,7 @@ export default function StickyHeader() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-md border border-[#D8D1C4] px-2 py-1.5 text-xs font-medium text-[#3F3A31] transition-colors hover:border-[#25D366] hover:text-[#128C7E] lg:inline-flex"
+              className="hidden rounded-md border border-[#D8D1C4] px-2 py-1.5 text-sm font-medium text-[#3F3A31] transition-colors hover:border-[#25D366] hover:text-[#128C7E] lg:inline-flex"
             >
               WhatsApp
             </a>

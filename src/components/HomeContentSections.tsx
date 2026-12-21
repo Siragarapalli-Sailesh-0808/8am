@@ -85,7 +85,7 @@ export default function IntroductionSection() {
       id="what-is-8am"
       className="page-section-spacing scroll-mt-14 bg-white"
     >
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
+      <div className="mx-auto page-shell">
         <ScrollReveal className="mx-auto max-w-3xl text-center">
           <Eyebrow align="center" className="mb-3 text-[#927000]">
             ONE PLATFORM
@@ -152,7 +152,7 @@ export function Why8amSection() {
         aria-hidden="true"
         className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
-      <div className="relative z-10 mx-auto grid max-w-6xl gap-6 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+      <div className="page-shell relative z-10 grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <ScrollReveal>
           <Eyebrow className="mb-3 text-[#927000]">WHY 8AM</Eyebrow>
           <h2
@@ -213,7 +213,7 @@ export function ExperienceSection() {
         aria-hidden="true"
         className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
-      <div className="relative z-10 mx-auto max-w-6xl px-5 md:px-8">
+      <div className="relative z-10 mx-auto page-shell">
         <ScrollReveal className="grid gap-6 border-b border-[#E5DDCE] pb-7 md:grid-cols-[1.05fr_0.95fr] md:items-start md:gap-12 md:pb-9">
           <div>
             <Eyebrow className="mb-3 text-[#927000]">
@@ -303,7 +303,7 @@ export function VisionSection() {
       id="our-vision"
       className="page-section-spacing relative isolate scroll-mt-14 overflow-hidden bg-white"
     >
-      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-6 px-5 md:px-8 lg:grid-cols-2 lg:gap-12">
+      <div className="page-shell relative z-10 grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
         <div className="relative mx-auto aspect-[1.1/1] w-full max-w-[20rem] sm:max-w-[28rem] lg:max-w-[34rem]">
           <LayerReveal
             delay={0.04}
@@ -382,7 +382,7 @@ export function GetStartedSection() {
         aria-hidden="true"
         className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:px-8">
+      <div className="page-shell relative grid items-center gap-6 md:grid-cols-[1.05fr_0.95fr] md:gap-10">
         <ScrollReveal>
           <Eyebrow className="mb-4 text-[#F3C844]">GET STARTED</Eyebrow>
           <h2
