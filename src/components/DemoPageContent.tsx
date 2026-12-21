@@ -21,7 +21,7 @@ import {
   StaggerItem,
   WordReveal,
 } from "@/components/MotionPrimitives";
-import SchoolTechIllustration from "@/components/SchoolTechIllustration";
+import InstitutionTechIllustration from "@/components/InstitutionTechIllustration";
 import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 const demoBenefits: {
@@ -37,7 +37,7 @@ const demoBenefits: {
   },
   {
     title: "Understand the Capabilities",
-    description: `See how ${FEATURE_MODULES_LIST} work together for your school.`,
+    description: `See how ${FEATURE_MODULES_LIST} work together for your institution.`,
     Icon: ClipboardCheck,
   },
   {
@@ -87,9 +87,9 @@ const demoFaqs = [
       "The duration will be communicated when scheduling your demo.",
   },
   {
-    question: "Can multiple representatives from our school attend?",
+    question: "Can multiple representatives from our institution attend?",
     answer:
-      "Yes. School leaders, administrators, teachers, and other relevant team members can participate.",
+      "Yes. Institution leaders, administrators, teachers, and other relevant team members can participate.",
   },
   {
     question: "What happens after the demonstration?",
@@ -111,7 +111,7 @@ export default function DemoPageContent() {
               EXPERIENCE 8AM
             </Eyebrow>
             <h1 className="mb-5 max-w-xl font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
-              <WordReveal text="See How 8am Works for Your School." delay={0.1} />
+              <WordReveal text="See How 8am Works for Your Institution." delay={0.1} />
             </h1>
             <HeroEntrance delay={0.16}>
               <p className="mb-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
@@ -141,7 +141,7 @@ export default function DemoPageContent() {
           <HeroEntrance delay={0.16} className="group relative mx-auto w-full max-w-[32rem]">
             <div className="absolute -inset-3 -rotate-2 rounded-[2rem] bg-[#F3C844]/35" />
             <div className="relative overflow-hidden rounded-[1.75rem] border border-white bg-white p-3 shadow-[0_30px_90px_rgba(34,34,34,0.12)]">
-              <SchoolTechIllustration
+              <InstitutionTechIllustration
                 variant="demo-booking"
                 className="aspect-[3/2] rounded-[1.25rem] transition-transform duration-700 group-hover:scale-[1.025]"
               />
@@ -158,13 +158,13 @@ export default function DemoPageContent() {
           <ScrollReveal>
             <Eyebrow className="mb-3 text-[#927000]">YOUR FIRST STEP</Eyebrow>
             <h2 className="max-w-md font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-              <WordReveal text="Let's Make Your School's Digital Journey Simple." trigger="view" delay={0} />
+              <WordReveal text="Let's Make Your Institution's Digital Journey Simple." trigger="view" delay={0} />
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={0.08} className="border-l-2 border-[#E0B100] pl-5 text-sm leading-[1.9] text-[#57534E] sm:pl-7 sm:text-base">
             <p>
               Every institution has different priorities. We&apos;ll focus your
-              walkthrough on the 8am modules most relevant to your school and
+              walkthrough on the 8am modules most relevant to your institution and
               show how they work together.
             </p>
           </ScrollReveal>
@@ -332,10 +332,10 @@ export default function DemoPageContent() {
         />
         <ScrollReveal className="relative mx-auto max-w-6xl px-5 text-center md:px-8">
           <Eyebrow align="center" className="mb-3 text-[#F3C844]">
-            YOUR SCHOOL&apos;S NEXT STEP
+            YOUR INSTITUTION&apos;S NEXT STEP
           </Eyebrow>
           <h2 className="mb-4 font-serif text-3xl font-bold leading-tight sm:text-4xl">
-            <WordReveal text="Your School's Next Step Starts Here." trigger="view" delay={0} />
+            <WordReveal text="Your Institution's Next Step Starts Here." trigger="view" delay={0} />
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
             Let&apos;s explore how {FEATURE_MODULES_LIST} fit your

@@ -47,7 +47,7 @@ export function WordReveal({
         return (
           <m.span
             key={`${word}-${index}`}
-            className="inline-block overflow-hidden pb-[0.08em] align-bottom"
+            className="motion-word inline-block overflow-hidden pb-[0.08em] align-bottom"
             initial="hidden"
             {...(trigger === "view"
               ? {
@@ -57,7 +57,7 @@ export function WordReveal({
               : { animate: "visible" })}
           >
             <m.span
-              className="inline-block"
+              className="motion-enter inline-block"
               variants={wordMotion}
               transition={transition}
             >
@@ -98,7 +98,7 @@ export function Eyebrow({
     <m.p
       {...viewProps}
       transition={{ duration: 0.48, ease: EASE_OUT }}
-      className={`text-[10px] font-semibold tracking-[0.2em] sm:text-xs ${
+      className={`motion-enter text-[10px] font-semibold tracking-[0.2em] sm:text-xs ${
         align === "center" ? "text-center" : ""
       } ${className}`}
     >
@@ -146,7 +146,7 @@ export function HeroEntrance({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.48, delay, ease: EASE_OUT }}
-      className={className}
+      className={`motion-enter ${className}`}
     >
       {children}
     </m.div>
@@ -171,7 +171,7 @@ export function ScrollReveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: false, amount: 0.15 }}
       transition={{ duration: 0.48, delay, ease: EASE_OUT }}
-      className={className}
+      className={`motion-enter ${className}`}
     >
       {children}
     </m.div>
@@ -254,7 +254,7 @@ export function SlideReveal({
       whileInView="visible"
       viewport={{ once: false, amount: 0.15 }}
       variants={variants}
-      className={className}
+      className={`motion-enter ${className}`}
     >
       {children}
     </m.div>
@@ -298,7 +298,11 @@ export function StaggerItem({
   const resolved = useResolvedCardFrom(from);
 
   return (
-    <m.div key={resolved} variants={cardItemVariants(resolved)} className={className}>
+    <m.div
+      key={resolved}
+      variants={cardItemVariants(resolved)}
+      className={`motion-enter ${className}`}
+    >
       {children}
     </m.div>
   );
@@ -467,7 +471,7 @@ export function LayerReveal({
       whileInView={{ opacity: 1, scale: 1, x: 0 }}
       viewport={{ once: false, amount: 0.25 }}
       transition={{ duration: 0.55, delay, ease: EASE_OUT }}
-      className={className}
+      className={`motion-enter ${className}`}
       style={style}
     >
       {children}

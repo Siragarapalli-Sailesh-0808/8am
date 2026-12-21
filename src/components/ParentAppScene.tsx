@@ -86,7 +86,7 @@ export default function ParentAppScene() {
           fontSize="12.5"
           fontWeight="700"
         >
-          School update
+          Institution update
         </text>
         <text x="50" y="151" fill="#746A55" fontSize="10.5">
           Your child arrived safely
@@ -143,7 +143,7 @@ export default function ParentAppScene() {
           fontSize="12.5"
           fontWeight="700"
         >
-          Your school updates
+          Your institution updates
         </text>
 
         {/* Attendance card */}

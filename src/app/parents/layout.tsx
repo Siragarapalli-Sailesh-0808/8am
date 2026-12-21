@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "For Parents",
   description:
-    "Get school announcements, attendance, fee details, learning and grade updates, and transport information in the 8am parent app.",
+    "Get institution announcements, attendance, fee details, learning and grade updates, and transport information in the 8am parent app.",
   alternates: { canonical: "/parents" },
 };
 

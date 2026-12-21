@@ -12,26 +12,26 @@ By downloading, registering for or using the 8 AM mobile application, the websit
 ## 1. Definitions
 
 - **"Parent"** or **"you"** means the parent or lawful guardian who registers on the app for a Student.
-- **"Student"** means the child enrolled in a School whose RFID card is linked to your account.
-- **"School"** means the educational institution that has subscribed to the Service.
+- **"Student"** means the child enrolled in an Institution whose RFID card is linked to your account.
+- **"Institution"** means the organisation that has subscribed to the Service.
 - **"RFID Card"** means the card or tag issued to the Student for tapping on readers.
-- **"Tap"** means presenting the RFID Card to a reader installed on a bus, at school, or at another point.
+- **"Tap"** means presenting the RFID Card to a reader installed on a bus, at the institution, or at another point.
 - **"Notification"** means an alert sent to the Parent through the app, SMS or other channel.
 
 ## 2. The Service
 
-8 AM sends Notifications to Parents when a Student taps the RFID Card at designated points, such as boarding the bus, arriving at school, leaving school, and arriving at the drop-off stop. Additional features (for example, missed-tap alerts or live bus location) may be available depending on the School's plan.
+8 AM sends Notifications to Parents when a Student taps the RFID Card at designated points, such as boarding the bus, arriving at the institution, leaving the institution, and arriving at the drop-off stop. Additional features (for example, missed-tap alerts or live bus location) may be available depending on the Institution's plan.
 
 ## 3. IMPORTANT SAFETY NOTICE — PLEASE READ
 
-**8 AM is an information and convenience tool. It is NOT a guarantee of your child's safety, and it does NOT replace supervision by the Parent, the School or the transport staff.**
+**8 AM is an information and convenience tool. It is NOT a guarantee of your child's safety, and it does NOT replace supervision by the Parent, the Institution or the transport staff.**
 
 You understand and agree that:
 
 1. A Notification only shows that **the RFID Card was tapped** at a reader at a particular time. It does not confirm who tapped it, that the Student is physically safe, or where the Student is after the tap.
 2. Notifications may be **delayed, not delivered, or inaccurate** because of factors such as: the Student forgetting or refusing to tap; a lost, damaged, swapped or shared card; reader malfunction or power failure; poor mobile network; phone settings, battery saver or muted notifications; app not updated; or third-party service outages.
-3. **If you do not receive an expected Notification, or anything seems wrong, you must immediately contact the School or transport in-charge directly.** Do not wait for the app.
-4. The **School and its transport operator remain responsible** for the care, supervision and safe transport of Students. 8 AM does not operate buses, employ drivers or supervise Students.
+3. **If you do not receive an expected Notification, or anything seems wrong, you must immediately contact the Institution or transport in-charge directly.** Do not wait for the app.
+4. The **Institution and its transport operator remain responsible** for the care, supervision and safe transport of Students. 8 AM does not operate buses, employ drivers or supervise Students.
 5. You remain responsible for being present (or arranging an authorised adult) at the drop-off stop.
 
 ## 4. Eligibility and your account
@@ -42,15 +42,15 @@ You understand and agree that:
 4. You may add other authorised adults as secondary contacts only if they are trusted persons and you have their permission to share their details with us.
 5. Students may not create or operate accounts.
 
-## 5. Role of the School
+## 5. Role of the Institution
 
-The School decides whether to adopt the Service, which buses and points have readers, and how RFID Cards are issued. Matters relating to bus routes, timings, staff, discipline, and student supervision are the School's responsibility. Complaints about these should go to the School. We will cooperate with the School to resolve issues related to the Service.
+The Institution decides whether to adopt the Service, which buses and points have readers, and how RFID Cards are issued. Matters relating to bus routes, timings, staff, discipline, and student supervision are the Institution's responsibility. Complaints about these should go to the Institution. We will cooperate with the Institution to resolve issues related to the Service.
 
 ## 6. RFID Cards
 
 1. The RFID Card is for the **sole use of the Student** it is issued to. It must not be shared, lent, copied or tampered with.
 2. Please teach your child to tap the card every time at every point.
-3. Report a **lost, stolen or damaged card immediately** through the app or to the School so it can be blocked. Replacement cards are arranged through the School.
+3. Report a **lost, stolen or damaged card immediately** through the app or to the Institution so it can be blocked. Replacement cards are arranged through the Institution.
 4. We are not responsible for Notifications triggered by a card that was lost, shared or misused before it was reported.
 
 ## 7. Your responsibilities
@@ -58,13 +58,13 @@ The School decides whether to adopt the Service, which buses and points have rea
 You agree:
 
 - To keep app notifications switched on and the app updated;
-- To inform the School and us of any change in address, stop, phone number or guardianship;
+- To inform the Institution and us of any change in address, stop, phone number or guardianship;
 - Not to use the Service to track, harass or monitor any person other than your own child;
-- If there is a custody dispute or court order about your child, to inform the School immediately so access can be updated. We may act on instructions of the School or a court order regarding who may receive Notifications.
+- If there is a custody dispute or court order about your child, to inform the Institution immediately so access can be updated. We may act on instructions of the Institution or a court order regarding who may receive Notifications.
 
 ## 8. Fees
 
-The Service is **free of charge for Parents**. 8 AM does not collect any fees from Parents. The Service is paid for by the School under a separate agreement between 8 AM and the School.
+The Service is **free of charge for Parents**. 8 AM does not collect any fees from Parents. The Service is paid for by the Institution under a separate agreement between 8 AM and the Institution.
 
 ## 9. Acceptable use
 
@@ -76,11 +76,11 @@ Our collection and use of personal data, including children's data, is governed 
 
 ## 11. Intellectual property
 
-The app, software, designs, logos, the name "8 AM" and all related content belong to us or our licensors. We give you a limited, personal, non-transferable, revocable licence to use the app only for receiving the Service. RFID readers installed at the School remain the property of 8 AM or the School, as agreed between them.
+The app, software, designs, logos, the name "8 AM" and all related content belong to us or our licensors. We give you a limited, personal, non-transferable, revocable licence to use the app only for receiving the Service. RFID readers installed at the Institution remain the property of 8 AM or the Institution, as agreed between them.
 
 ## 12. Availability and changes to the Service
 
-We aim to keep the Service available during school transport hours but do not promise uninterrupted or error-free operation. We may carry out maintenance (normally outside transport hours), and may add, change or discontinue features with reasonable notice.
+We aim to keep the Service available during institution transport hours but do not promise uninterrupted or error-free operation. We may carry out maintenance (normally outside transport hours), and may add, change or discontinue features with reasonable notice.
 
 ## 13. Disclaimer
 
@@ -88,7 +88,7 @@ To the maximum extent permitted by law, the Service is provided on an "as is" an
 
 ## 14. Limitation of liability
 
-1. We are not liable for any loss or harm caused by: the acts or omissions of the School, bus operator, driver or other third parties; the Student not tapping or misusing a card; failure of mobile networks, phones, power supply or third-party services; or events beyond our reasonable control (force majeure), including natural disasters, strikes, riots, pandemics, or government action.
+1. We are not liable for any loss or harm caused by: the acts or omissions of the Institution, bus operator, driver or other third parties; the Student not tapping or misusing a card; failure of mobile networks, phones, power supply or third-party services; or events beyond our reasonable control (force majeure), including natural disasters, strikes, riots, pandemics, or government action.
 2. We are not liable for indirect, consequential or special losses, loss of profits, or loss of data.
 3. **Nothing in these Terms limits or excludes our liability for death or personal injury caused by our negligence, for fraud, for gross negligence or wilful misconduct, or any liability that cannot be limited under applicable law.**
 
@@ -99,7 +99,7 @@ You agree to compensate us for losses, claims or costs arising from your breach 
 ## 16. Suspension and termination
 
 1. You may stop using the Service and close your account at any time through the app or by emailing us.
-2. We may suspend or terminate your access if you breach these Terms, if the School ends its arrangement with us, if the Student leaves the School, or if required by law. Where reasonable, we will give prior notice.
+2. We may suspend or terminate your access if you breach these Terms, if the Institution ends its arrangement with us, if the Student leaves the Institution, or if required by law. Where reasonable, we will give prior notice.
 3. On termination, data will be handled as stated in the Privacy Policy. Clauses that by nature should survive (such as liability, indemnity and governing law) will continue.
 
 ## 17. Changes to these Terms

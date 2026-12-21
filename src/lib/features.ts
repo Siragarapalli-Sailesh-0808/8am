@@ -64,31 +64,31 @@ export const FEATURE_MODULES: FeatureModule[] = [
     title: "ERP",
     expandedTitle: "Enterprise Resource Planning (ERP)",
     description:
-      "Bring school setup, academics, student records, attendance, and daily administration together.",
+      "Bring institution setup, academics, student records, attendance, and daily administration together.",
     icon: "building",
-    heroTitle: "A Connected School, Every Day.",
+    heroTitle: "A Connected Institution, Every Day.",
     heroDescription:
-      "Keep school profiles, academic structures, student information, attendance, and timetables organized in one place.",
-    supportingText: "One school record. A clearer view of every day.",
-    introLabel: "SCHOOL ENTERPRISE RESOURCE PLANNING (ERP)",
-    introTitle: "One Connected Foundation for School Administration.",
+      "Keep institution profiles, academic structures, student information, attendance, and timetables organized in one place.",
+    supportingText: "One institution record. A clearer view of every day.",
+    introLabel: "INSTITUTION ENTERPRISE RESOURCE PLANNING (ERP)",
+    introTitle: "One Connected Foundation for Institution Administration.",
     introDescription:
       "Organize branches, academic calendars, student profiles, attendance, and timetables within one Enterprise Resource Planning (ERP) workspace.",
     features: [
       {
-        title: "School Profile and Branches",
+        title: "Institution Profile and Branches",
         description:
-          "Maintain each school profile and its branch information in a central workspace.",
+          "Maintain each institution profile and its branch information in a central workspace.",
         points: [
-          "Keep school and branch details together.",
+          "Keep institution and branch details together.",
           "Make institutional information easier to find.",
-          "Maintain a shared view across school locations.",
+          "Maintain a shared view across institution locations.",
         ],
       },
       {
         title: "Academic Years, Terms, and Holidays",
         description:
-          "Organize the school calendar and keep important academic dates accessible.",
+          "Organize the institution calendar and keep important academic dates accessible.",
         points: [
           "Set up academic years and terms.",
           "Record holidays and key dates.",
@@ -98,7 +98,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
       {
         title: "Classes, Sections, Subjects, and Teachers",
         description:
-          "Keep the academic structure clear for school teams and classroom planning.",
+          "Keep the academic structure clear for institution teams and classroom planning.",
         points: [
           "Organize classes and sections.",
           "Maintain subject information.",
@@ -130,9 +130,9 @@ export const FEATURE_MODULES: FeatureModule[] = [
         description:
           "Keep class timetables organized and make daily schedules easier to access.",
         points: [
-          "Organize school timetables.",
+          "Organize institution timetables.",
           "Connect schedules with classes, subjects, and teachers.",
-          "Make timetable details accessible to school teams.",
+          "Make timetable details accessible to institution teams.",
         ],
       },
     ],
@@ -143,14 +143,14 @@ export const FEATURE_MODULES: FeatureModule[] = [
     description:
       "Set up fee plans, record payments, follow dues, and keep collection information organized.",
     icon: "finance",
-    heroTitle: "School Fees, Made Clear.",
+    heroTitle: "Institution Fees, Made Clear.",
     heroDescription:
       "Manage fee plans, installments, payments, receipts, dues, reminders, and approved concessions through one organized finance workspace.",
     supportingText: "Clear fee plans. Organized payment records.",
-    introLabel: "SCHOOL FINANCE",
-    introTitle: "A Clearer Way to Manage School Fees.",
+    introLabel: "INSTITUTION FINANCE",
+    introTitle: "A Clearer Way to Manage Institution Fees.",
     introDescription:
-      "Bring fee setup, payment activity, outstanding dues, and collection reporting into one place for your school team.",
+      "Bring fee setup, payment activity, outstanding dues, and collection reporting into one place for your institution team.",
     features: [
       {
         title: "Fee Types and Plans",
@@ -216,14 +216,14 @@ export const FEATURE_MODULES: FeatureModule[] = [
       "Keep staff information and everyday Human Resources (HR) tasks together, from attendance and leave requests to substitute-teacher planning.",
     supportingText: "Staff records and daily coordination in one place.",
     introLabel: "HUMAN RESOURCES (HR)",
-    introTitle: "Support the People Who Run Your School.",
+    introTitle: "Support the People Who Run Your Institution.",
     introDescription:
-      "Give school teams an organized way to maintain staff profiles and coordinate attendance, leave, and classroom coverage.",
+      "Give institution teams an organized way to maintain staff profiles and coordinate attendance, leave, and classroom coverage.",
     features: [
       {
         title: "Staff Profiles",
         description:
-          "Maintain organized profiles for the people working across your school.",
+          "Maintain organized profiles for the people working across your institution.",
         points: [
           "Keep staff information together.",
           "Find profile details when needed.",
@@ -268,14 +268,14 @@ export const FEATURE_MODULES: FeatureModule[] = [
     description:
       "Coordinate buses, routes, live journeys, RFID activity, pickup, and transport safety alerts.",
     icon: "transport",
-    heroTitle: "Connected School Journeys.",
+    heroTitle: "Connected Institution Journeys.",
     heroDescription:
       "Bring buses, drivers, routes, student boarding, live tracking, and journey alerts into one transport workspace.",
     supportingText: "Organized transport. More visible journeys.",
-    introLabel: "SCHOOL TRANSPORT",
+    introLabel: "INSTITUTION TRANSPORT",
     introTitle: "Bring Transport Details Together.",
     introDescription:
-      "Help school teams keep vehicle and route information connected with student movement, journey status, and important safety notifications.",
+      "Help institution teams keep vehicle and route information connected with student movement, journey status, and important safety notifications.",
     features: [
       {
         title: "Buses, Drivers, Routes, and Stops",
@@ -323,23 +323,23 @@ export const FEATURE_MODULES: FeatureModule[] = [
     id: "communication",
     title: "Communication",
     description:
-      "Share notices, app notifications, SMS updates, and school calendar information.",
+      "Share notices, app notifications, SMS updates, and institution calendar information.",
     icon: "communication",
     heroTitle: "Keep Every Family Informed.",
     heroDescription:
-      "Share notices with the right school, class, or section and keep families informed through app notifications and SMS updates.",
+      "Share notices with the right institution, class, or section and keep families informed through app notifications and SMS updates.",
     supportingText: "Relevant updates. Clear communication.",
-    introLabel: "SCHOOL COMMUNICATION",
+    introLabel: "INSTITUTION COMMUNICATION",
     introTitle: "The Right Information, to the Right People.",
     introDescription:
-      "Organize school notices and time-sensitive updates so parents and school communities can stay informed about important events.",
+      "Organize institution notices and time-sensitive updates so parents and institution communities can stay informed about important events.",
     features: [
       {
-        title: "School, Class, and Section Notices",
+        title: "Institution, Class, and Section Notices",
         description:
-          "Share notices with the school community or target a particular class or section.",
+          "Share notices with the institution community or target a particular class or section.",
         points: [
-          "Publish notices for the whole school.",
+          "Publish notices for the whole institution.",
           "Share class-specific announcements.",
           "Send relevant updates to a section.",
         ],
@@ -347,11 +347,11 @@ export const FEATURE_MODULES: FeatureModule[] = [
       {
         title: "App Notifications",
         description:
-          "Make important school updates available through app notifications.",
+          "Make important institution updates available through app notifications.",
         points: [
-          "Notify families about school updates.",
+          "Notify families about institution updates.",
           "Share timely information in the app.",
-          "Keep notifications connected to school communication.",
+          "Keep notifications connected to institution communication.",
         ],
       },
       {
@@ -367,11 +367,11 @@ export const FEATURE_MODULES: FeatureModule[] = [
       {
         title: "Holiday and Exam Calendar",
         description:
-          "Keep holidays and examination dates visible to families and school teams.",
+          "Keep holidays and examination dates visible to families and institution teams.",
         points: [
           "Share the holiday calendar.",
           "Publish examination dates.",
-          "Keep key school dates easy to check.",
+          "Keep key institution dates easy to check.",
         ],
       },
     ],
@@ -395,7 +395,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
       {
         title: "Admission Enquiry Details",
         description:
-          "Capture the key information school teams need when a family makes an admission enquiry.",
+          "Capture the key information institution teams need when a family makes an admission enquiry.",
         points: [
           "Record the enquiry name and phone number.",
           "Note the class of interest.",
@@ -405,7 +405,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
       {
         title: "Enquiry Status",
         description:
-          "Track an enquiry as it moves through the school admission process.",
+          "Track an enquiry as it moves through the institution admission process.",
         points: [
           "Mark enquiries as new.",
           "Record when a family has been called or visited.",
@@ -552,7 +552,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
         description:
           "Use a defined grade scale and bring assessment information into report cards.",
         points: [
-          "Define the school's grade scale, such as A, B, and C.",
+          "Define the institution's grade scale, such as A, B, and C.",
           "Prepare student report cards.",
           "Include attendance in the report.",
         ],
@@ -564,7 +564,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
         points: [
           "Prepare class reports.",
           "Review class ranks.",
-          "Keep assessment summaries accessible to school teams.",
+          "Keep assessment summaries accessible to institution teams.",
         ],
       },
     ],
@@ -610,23 +610,23 @@ export const FEATURE_MODULES: FeatureModule[] = [
     id: "custom-forms",
     title: "Custom Forms",
     description:
-      "Create school-specific forms to collect and organize the information your team needs.",
+      "Create institution-specific forms to collect and organize the information your team needs.",
     icon: "forms",
-    heroTitle: "Forms for Your School.",
+    heroTitle: "Forms for Your Institution.",
     heroDescription:
-      "Use custom forms to collect school-specific information and keep responses organized for your team.",
-    supportingText: "Flexible information collection for school teams.",
-    introLabel: "SCHOOL FORMS",
-    introTitle: "Collect the Information Your School Needs.",
+      "Use custom forms to collect institution-specific information and keep responses organized for your team.",
+    supportingText: "Flexible information collection for institution teams.",
+    introLabel: "INSTITUTION FORMS",
+    introTitle: "Collect the Information Your Institution Needs.",
     introDescription:
-      "Give school teams a flexible way to gather and organize information for their own processes.",
+      "Give institution teams a flexible way to gather and organize information for their own processes.",
     features: [
       {
-        title: "School-Specific Forms",
+        title: "Institution-Specific Forms",
         description:
-          "Create forms that suit the information needs of your school.",
+          "Create forms that suit the information needs of your institution.",
         points: [
-          "Prepare forms for school processes.",
+          "Prepare forms for institution processes.",
           "Adapt information collection to your needs.",
           "Keep form content relevant to your team.",
         ],
@@ -634,7 +634,7 @@ export const FEATURE_MODULES: FeatureModule[] = [
       {
         title: "Organized Responses",
         description:
-          "Keep information submitted through forms easier for school teams to review.",
+          "Keep information submitted through forms easier for institution teams to review.",
         points: [
           "Collect submitted information.",
           "Keep responses organized.",

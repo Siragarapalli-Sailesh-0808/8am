@@ -339,7 +339,7 @@ export default function FeatureModulePage({
 
       <WalkthroughCtaSection
         eyebrow={`NEXT STEP · ${module.title.toUpperCase()}`}
-        heading={`Put ${module.title} to work at your school.`}
+        heading={`Put ${module.title} to work at your institution.`}
         description={module.description}
         linkHref="/features"
         linkLabel="Browse all platform modules"

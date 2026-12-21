@@ -4,7 +4,7 @@ import ParentsPageContent from "@/components/ParentsPageContent";
 
 export default function ParentsPage() {
   return (
-    <main className="w-full">
+    <main id="main-content" tabIndex={-1} className="w-full">
       <StickyHeader />
       <ParentsPageContent />
       <Footer />

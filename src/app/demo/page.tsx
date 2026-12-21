@@ -4,7 +4,7 @@ import DemoPageContent from "@/components/DemoPageContent";
 
 export default function DemoPage() {
   return (
-    <main className="w-full">
+    <main id="main-content" tabIndex={-1} className="w-full">
       <StickyHeader />
       <DemoPageContent />
       <Footer />

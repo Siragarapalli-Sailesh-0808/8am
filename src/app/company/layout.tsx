@@ -4,7 +4,7 @@ import { FEATURE_MODULES_LIST } from "@/lib/features";
 export const metadata: Metadata = {
   title: "About 8am",
   description:
-    `Learn how 8am connects ${FEATURE_MODULES_LIST} for schools and families.`,
+    `Learn how 8am connects ${FEATURE_MODULES_LIST} for institutions and families.`,
   alternates: { canonical: "/company" },
 };
 

@@ -29,7 +29,7 @@ import { FEATURE_MODULES_LIST } from "@/lib/features";
 
 const heroPillars = [
   {
-    title: "Built for Schools",
+    title: "Built for Institutions",
     detail:
       "Bring ERP, finance, HR, transport, and daily administration into one shared workspace.",
     Icon: ShieldCheck,
@@ -84,7 +84,7 @@ const values: { title: string; description: string; Icon: LucideIcon }[] = [
 const approach = [
   {
     title: "Understand",
-    description: "Listen to schools and learn what they need.",
+    description: "Listen to institutions and learn what they need.",
     Icon: Target,
   },
   {
@@ -94,7 +94,7 @@ const approach = [
   },
   {
     title: "Evolve",
-    description: "Improve as school needs change.",
+    description: "Improve as institution needs change.",
     Icon: RefreshCw,
   },
 ];
@@ -122,12 +122,12 @@ export default function CompanyPageContent() {
             <h1 className="font-serif text-3xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-4xl md:text-5xl">
               <WordReveal text="Technology for" delay={0.1} />{" "}
               <DrawUnderline delay={0.52}>
-                <WordReveal text="better school experiences." delay={0.28} />
+                <WordReveal text="better institution experiences." delay={0.28} />
               </DrawUnderline>
             </h1>
             <HeroEntrance delay={0.16}>
               <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-                8am connects {FEATURE_MODULES_LIST} for schools, families, and
+                8am connects {FEATURE_MODULES_LIST} for institutions, families, and
                 education teams.
               </p>
             </HeroEntrance>
@@ -189,7 +189,7 @@ export default function CompanyPageContent() {
           </ScrollReveal>
           <ScrollReveal delay={0.08} className="space-y-5 text-sm leading-[1.9] text-[#57534E] sm:text-base">
             <p>
-              Schools need clear tools for administration, finance, people,
+              Institutions need clear tools for administration, finance, people,
               transport, communication, learning, and assessment.
             </p>
             <p>
@@ -199,12 +199,12 @@ export default function CompanyPageContent() {
             </p>
             <div className="mt-8 border-l-2 border-[#E0B100] bg-[#FBF8F1] px-5 py-4 text-[#222222] sm:px-7">
               <p className="font-serif text-xl leading-snug sm:text-2xl">
-                Technology should make everyday school work easier.
+                Technology should make everyday institution work easier.
               </p>
             </div>
             <p>
-              We keep improving our tools based on what schools need and how
-              people use them, helping school communities stay connected.
+              We keep improving our tools based on what institutions need and how
+              people use them, helping institution communities stay connected.
             </p>
           </ScrollReveal>
         </div>
@@ -220,7 +220,7 @@ export default function CompanyPageContent() {
               OUR MISSION &amp; VISION
             </Eyebrow>
             <h2 className="font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
-              <WordReveal text="A clear purpose for better school experiences." trigger="view" delay={0} />
+              <WordReveal text="A clear purpose for better institution experiences." trigger="view" delay={0} />
             </h2>
           </ScrollReveal>
           <StaggerGrid className="grid gap-3 md:grid-cols-2 md:gap-4">
@@ -234,10 +234,10 @@ export default function CompanyPageContent() {
                 </span>
                 <Eyebrow className="mb-1.5 text-[#927000]">OUR MISSION</Eyebrow>
                 <h3 className="mb-2 font-serif text-xl font-bold leading-tight text-[#222222]">
-                  <WordReveal text="Make school technology easier to use." trigger="view" delay={0} />
+                  <WordReveal text="Make institution technology easier to use." trigger="view" delay={0} />
                 </h3>
                 <p className="text-sm leading-relaxed text-[#57534E]">
-                  We build simple tools that help schools and families work
+                  We build simple tools that help institutions and families work
                   better together.
                 </p>
               </article>
@@ -252,10 +252,10 @@ export default function CompanyPageContent() {
                 </span>
                 <Eyebrow className="mb-1.5 text-[#927000]">OUR VISION</Eyebrow>
                 <h3 className="mb-2 font-serif text-xl font-bold leading-tight text-[#222222]">
-                  <WordReveal text="A more connected future for schools." trigger="view" delay={0} />
+                  <WordReveal text="A more connected future for institutions." trigger="view" delay={0} />
                 </h3>
                 <p className="text-sm leading-relaxed text-[#57534E]">
-                  We want connected tools to make learning and everyday school
+                  We want connected tools to make learning and everyday institution
                   work easier.
                 </p>
               </article>
@@ -315,7 +315,7 @@ export default function CompanyPageContent() {
               HOW WE THINK
             </Eyebrow>
             <h2 className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-              <WordReveal text="Start with real school needs." trigger="view" delay={0} />
+              <WordReveal text="Start with real institution needs." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
               We listen to people and understand their daily challenges.
@@ -365,10 +365,10 @@ export default function CompanyPageContent() {
             EXPLORE 8AM
           </Eyebrow>
           <h2 className="mx-auto mb-5 max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
-            <WordReveal text="Let's make school work more connected." trigger="view" delay={0} />
+            <WordReveal text="Let's make institution work more connected." trigger="view" delay={0} />
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Explore how {FEATURE_MODULES_LIST} support schools and families.
+            Explore how {FEATURE_MODULES_LIST} support institutions and families.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Link

@@ -27,15 +27,15 @@ const faqs = [
   {
     question: "What is 8am?",
     answer:
-      `8am connects ${FEATURE_MODULES_LIST} for schools and their communities.`,
+      `8am connects ${FEATURE_MODULES_LIST} for institutions and their communities.`,
   },
   {
     question: "Who can use 8am?",
     answer:
-      "Schools, administrators, staff members, and parents can use the platform according to their assigned access.",
+      "Institutions, administrators, staff members, and parents can use the platform according to their assigned access.",
   },
   {
-    question: "How can our school get started?",
+    question: "How can our institution get started?",
     answer:
       "Contact our team or submit a demo request to learn more about the platform.",
   },
@@ -135,7 +135,7 @@ export default function ContactPageContent() {
                 </div>
                 <div className="space-y-3">
                   <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#F3F0E8] px-4 py-3 text-xs leading-relaxed text-[#57534E]">
-                    Looking for a more connected school experience?
+                    Looking for a more connected institution experience?
                   </div>
                   <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#222222] px-4 py-3 text-xs leading-relaxed text-white">
                     We&apos;re here to hear what your institution needs.
@@ -169,7 +169,7 @@ export default function ContactPageContent() {
             LET&apos;S CONNECT
           </Eyebrow>
           <h2 className="mx-auto mb-4 max-w-3xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-            <WordReveal text="Let's Talk About the Modules Your School Needs." trigger="view" delay={0} />
+            <WordReveal text="Let's Talk About the Modules Your Institution Needs." trigger="view" delay={0} />
           </h2>
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#57534E] sm:text-base">
             Ask us about any 8am module, from ERP and Finance to Transport,
@@ -312,7 +312,7 @@ export default function ContactPageContent() {
             <WordReveal text="Need Help Choosing the Right Modules?" trigger="view" delay={0} />
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Tell us about your school, and we&apos;ll help you explore the
+            Tell us about your institution, and we&apos;ll help you explore the
             relevant 8am features.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">

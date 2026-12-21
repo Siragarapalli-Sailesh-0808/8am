@@ -64,6 +64,29 @@ body {
   -ms-overflow-style: none;
 }
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3.5rem;
+  z-index: 200;
+  border-radius: 0.5rem;
+  background: #151515;
+  color: #ffffff;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 0.75rem;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+
 img,
 video,
 canvas,

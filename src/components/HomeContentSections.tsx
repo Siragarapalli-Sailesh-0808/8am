@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import SchoolTechIllustration from "@/components/SchoolTechIllustration";
+import InstitutionTechIllustration from "@/components/InstitutionTechIllustration";
 import {
   CountUp,
   CtaShine,
@@ -28,7 +28,7 @@ const INTRODUCTION_HIGHLIGHTS = [
   },
   {
     Icon: GraduationCap,
-    title: "Made for Schools",
+    title: "Made for Institutions",
     description: "Simple for daily work.",
   },
   {
@@ -52,15 +52,15 @@ const EXPERIENCE_HIGHLIGHTS = [
   {
     title: "Stay Connected",
     description:
-      "Connect LMS, Grade Book, and AI Paper Correction with school updates.",
+      "Connect LMS, Grade Book, and AI Paper Correction with institution updates.",
   },
 ];
 
 const WHY_8AM_HIGHLIGHTS = [
   {
-    title: "Built for School Work",
+    title: "Built for Institution Work",
     description:
-      "ERP, Finance, and HR support everyday school administration.",
+      "ERP, Finance, and HR support everyday institution administration.",
   },
   {
     title: "Simple to Understand",
@@ -94,10 +94,10 @@ export default function IntroductionSection() {
             className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            <WordReveal text="One place for every school task." trigger="view" delay={0} />
+            <WordReveal text="One place for every institution task." trigger="view" delay={0} />
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-            8am brings {FEATURE_MODULES_LIST} together in one school platform.
+            8am brings {FEATURE_MODULES_LIST} together in one institution platform.
           </p>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
             Your team gets one clear system. Parents get timely information.
@@ -159,10 +159,10 @@ export function Why8amSection() {
             className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            <WordReveal text="Made for daily school work." trigger="view" delay={0} />
+            <WordReveal text="Made for daily institution work." trigger="view" delay={0} />
           </h2>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-            8am keeps common school tasks in one easy-to-use platform.
+            8am keeps common institution tasks in one easy-to-use platform.
           </p>
           <h3
             className="mt-8 font-serif text-xl font-bold text-[#222222] sm:text-2xl"
@@ -330,7 +330,7 @@ export function VisionSection() {
             >
               <Image
                 src="/media/institutional-campus.webp"
-                alt="A school campus and its buses"
+                alt="An institution campus and its buses"
                 fill
                 sizes="(max-width: 1024px) 90vw, 40vw"
                 className="object-cover object-center"
@@ -345,21 +345,21 @@ export function VisionSection() {
             className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            <WordReveal text="A simpler school experience." trigger="view" delay={0} />
+            <WordReveal text="A simpler institution experience." trigger="view" delay={0} />
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
             From ERP and Finance to Transport, LMS, and assessment, 8am brings
-            useful tools into one connected school experience.
+            useful tools into one connected institution experience.
           </p>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-            8am connects your school team, students, parents, and daily work.
+            8am connects your institution team, students, parents, and daily work.
           </p>
           <div className="mt-6 border-l-4 border-[#F3C844] bg-[#FBF8F1] px-5 py-4">
             <p className="mb-2 text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs">
               VISION STATEMENT
             </p>
             <p className="font-serif text-base italic leading-relaxed text-[#222222] sm:text-lg">
-              A clear platform for a more connected school.
+              A clear platform for a more connected institution.
             </p>
           </div>
         </ScrollReveal>
@@ -389,10 +389,10 @@ export function GetStartedSection() {
             className="mb-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            <WordReveal text="Ready to simplify your school?" trigger="view" delay={0} />
+            <WordReveal text="Ready to simplify your institution?" trigger="view" delay={0} />
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-            Explore how {FEATURE_MODULES_LIST} work together for your school.
+            Explore how {FEATURE_MODULES_LIST} work together for your institution.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
@@ -410,20 +410,20 @@ export function GetStartedSection() {
             </Link>
           </div>
           <p className="mt-5 text-xs font-medium tracking-wide text-white/70 sm:text-sm">
-            Your school&apos;s digital journey starts here.
+            Your institution&apos;s digital journey starts here.
           </p>
         </ScrollReveal>
 
         <div className="group relative mx-auto w-full max-w-[34rem] overflow-hidden rounded-3xl border border-white/20 bg-white p-3 shadow-[0_24px_70px_rgba(0,0,0,0.25)] sm:p-5">
           <div className="overflow-hidden rounded-2xl">
-            <SchoolTechIllustration
+            <InstitutionTechIllustration
               variant="parent-app"
               className="aspect-[3/2] rounded-2xl transition-transform duration-700 group-hover:scale-105"
             />
           </div>
           <div className="mt-3 flex justify-center">
             <span className="inline-flex rounded-full border border-[#E8E2D3] bg-[#FBF8F1] px-3.5 py-1.5 text-[11px] font-medium text-[#222222] sm:text-xs">
-              One connected school experience
+              One connected institution experience
             </span>
           </div>
         </div>

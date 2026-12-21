@@ -15,7 +15,7 @@ export default function DemoRequestForm() {
       ["Full name", "name"],
       ["Work email", "email"],
       ["Phone number", "phone"],
-      ["School / Institution", "institution"],
+      ["Institution", "institution"],
       ["Designation", "designation"],
       ["Number of students", "students"],
       ["Number of branches", "branches"],
@@ -82,7 +82,7 @@ export default function DemoRequestForm() {
               autoComplete="email"
               className="mt-1 w-full rounded-lg border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20"
               name="email"
-              placeholder="you@school.com"
+              placeholder="you@institution.com"
               required
               type="email"
             />
@@ -99,7 +99,7 @@ export default function DemoRequestForm() {
             />
           </label>
           <label className="block text-xs font-medium text-[#222222]">
-            School / Institution Name{" "}
+            Institution Name{" "}
             <span className="text-[#927000]">*</span>
             <input
               autoComplete="organization"

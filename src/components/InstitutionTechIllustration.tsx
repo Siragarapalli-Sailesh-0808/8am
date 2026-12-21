@@ -13,15 +13,15 @@ import {
 } from "lucide-react";
 import ParentAppScene from "@/components/ParentAppScene";
 
-type IllustrationVariant = "demo-booking" | "school-dashboard" | "parent-app";
+type IllustrationVariant = "demo-booking" | "institution-dashboard" | "parent-app";
 
 const labels: Record<IllustrationVariant, string> = {
-  "demo-booking": "Illustration of booking a personalized 8am school demo",
-  "school-dashboard": "Illustration of a school administration dashboard",
-  "parent-app": "Illustration of a parent school app with updates",
+  "demo-booking": "Illustration of booking a personalized 8am institution demo",
+  "institution-dashboard": "Illustration of an institution administration dashboard",
+  "parent-app": "Illustration of a parent institution app with updates",
 };
 
-function SchoolDashboardScene() {
+function InstitutionDashboardScene() {
   const departments = [
     {
       title: "Administration",
@@ -133,7 +133,7 @@ function SchoolDashboardScene() {
         8AM CAMPUS HUB
       </text>
       <text x="90" y="70" fill="#FFFFFF" fontSize="13.5" fontWeight="700">
-        Connected school operations
+        Connected institution operations
       </text>
       <rect x="498" y="44" width="90" height="24" rx="12" fill="#F3C844" fillOpacity="0.18" />
       <m.circle
@@ -221,7 +221,7 @@ function SchoolDashboardScene() {
         aria-hidden="true"
       />
       <text x="86" y="374" fill="#57534E" fontSize="10.5" fontWeight="600">
-        All 10 school modules connected in one place
+        All 10 institution modules connected in one place
       </text>
       <text x="574" y="374" textAnchor="end" fill="#927000" fontSize="10" fontWeight="700">
         Updated now
@@ -330,7 +330,7 @@ function DemoBookingScene() {
         PERSONALIZED
       </text>
       <text x="88" y="170" fill="#746A55" fontSize="13">
-        A walkthrough made for your school.
+        A walkthrough made for your institution.
       </text>
 
       {/* Time slot container */}
@@ -446,14 +446,14 @@ function DemoBookingScene() {
           aria-hidden="true"
         />
         <text x="68" y="370" fill="#57534E" fontSize="11.5" fontWeight="700">
-          Made for your school
+          Made for your institution
         </text>
       </m.g>
     </svg>
   );
 }
 
-export default function SchoolTechIllustration({
+export default function InstitutionTechIllustration({
   variant,
   className = "",
 }: {
@@ -467,7 +467,7 @@ export default function SchoolTechIllustration({
       className={`relative isolate w-full overflow-hidden ${className}`}
     >
       {variant === "demo-booking" && <DemoBookingScene />}
-      {variant === "school-dashboard" && <SchoolDashboardScene />}
+      {variant === "institution-dashboard" && <InstitutionDashboardScene />}
       {variant === "parent-app" && <ParentAppScene />}
     </div>
   );

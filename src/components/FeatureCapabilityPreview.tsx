@@ -940,7 +940,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           pillClass: "bg-[#FDF2EC] text-[#B85D3B]",
         },
         {
-          title: "Arrived at School Gate",
+          title: "Arrived at the Institution Gate",
           body: "Journey update saved for parents & staff.",
           tag: arrivedLabel,
           time: "Synced",
@@ -1002,10 +1002,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
       );
     }
     case "message": {
-      const [schoolLabel, classLabel, sectionLabel] = scene.labels;
+      const [institutionLabel, classLabel, sectionLabel] = scene.labels;
       const audiences = [
         {
-          label: schoolLabel,
+          label: institutionLabel,
           scope: "All students & parents",
           count: "1,240",
           active: false,
@@ -1190,7 +1190,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#EEE8DC] pb-3">
             <div>
               <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
-                School Forms
+                Institution Forms
               </p>
               <p className="text-xs font-bold text-[#222222]">{scene.title}</p>
             </div>
@@ -1239,7 +1239,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
 
           <div className="mt-3.5 flex items-center justify-between gap-2">
             <span className="text-[8.5px] text-[#8C8372]">
-              Tailored for school processes
+              Tailored for institution processes
             </span>
             <span className="rounded-lg bg-[#222222] px-3.5 py-1.5 text-[8.5px] font-bold text-[#F3C844]">
               {submitLabel}

@@ -4,7 +4,7 @@ import CompanyPageContent from "@/components/CompanyPageContent";
 
 export default function CompanyPage() {
   return (
-    <main className="w-full">
+    <main id="main-content" tabIndex={-1} className="w-full">
       <StickyHeader />
       <CompanyPageContent />
       <Footer />

@@ -20,19 +20,19 @@ const josefinSans = Josefin_Sans({
   display: "swap",
 });
 
-const description = `8am connects ${FEATURE_MODULES_LIST} in one school platform.`;
+const description = `8am connects ${FEATURE_MODULES_LIST} in one institution platform.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "8AM | Connected School Platform",
+    default: "8AM | Connected Institution Platform",
     template: "%s | 8AM",
   },
   description,
   openGraph: {
     type: "website",
     siteName: "8AM",
-    title: "8AM | Connected School Platform",
+    title: "8AM | Connected Institution Platform",
     description,
     images: [{ url: "/media/hero-poster.jpg", width: 1280, height: 720 }],
   },
@@ -62,6 +62,17 @@ export default function RootLayout({
       className={`${poppins.variable} ${josefinSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
+        <noscript>
+          <style
+            dangerouslySetInnerHTML={{
+              __html:
+                ".motion-enter{opacity:1!important;transform:none!important}.motion-word{overflow:visible!important}",
+            }}
+          />
+        </noscript>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <MotionProvider>
           <HashScrollHandler />
           {children}

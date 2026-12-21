@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 
 export default function ContactPage() {
   return (
-    <main className="w-full">
+    <main id="main-content" tabIndex={-1} className="w-full">
       <StickyHeader />
       <ContactPageContent />
       <Footer />

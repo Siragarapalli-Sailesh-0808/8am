@@ -22,13 +22,13 @@ import {
   StaggerItem,
   WordReveal,
 } from "@/components/MotionPrimitives";
-import SchoolTechIllustration from "@/components/SchoolTechIllustration";
+import InstitutionTechIllustration from "@/components/InstitutionTechIllustration";
 
 const PARENT_HIGHLIGHTS = [
   {
     Icon: Bell,
-    title: "School Updates",
-    description: "Get announcements and reminders from school.",
+    title: "Institution Updates",
+    description: "Get announcements and reminders from the institution.",
   },
   {
     Icon: CalendarCheck,
@@ -38,7 +38,7 @@ const PARENT_HIGHLIGHTS = [
   {
     Icon: MessageCircle,
     title: "Stay in Touch",
-    description: "Get school notices, reminders, and calendar updates.",
+    description: "Get institution notices, reminders, and calendar updates.",
   },
 ];
 
@@ -46,7 +46,7 @@ const PARENT_INFO_AREAS = [
   {
     Icon: Users,
     title: "Child's Profile",
-    description: "View your child's details and school information.",
+    description: "View your child's details and institution information.",
   },
   {
     Icon: BookOpen,
@@ -61,7 +61,7 @@ const PARENT_INFO_AREAS = [
   {
     Icon: Megaphone,
     title: "Announcements",
-    description: "Read school notices and important updates.",
+    description: "Read institution notices and important updates.",
   },
   {
     Icon: CreditCard,
@@ -79,15 +79,15 @@ const PARENT_JOURNEY_HIGHLIGHTS = [
   "See learning progress.",
   "Check assignments and assessments.",
   "Get attendance updates.",
-  "Read school notices.",
+  "Read institution notices.",
 ];
 
-const SCHOOL_DAY_UPDATES = [
+const INSTITUTION_DAY_UPDATES = [
   {
     Icon: Bus,
     time: "8:05 AM",
     title: "Bus arrived",
-    description: "Your child is at school.",
+    description: "Your child is at the institution.",
   },
   {
     Icon: CalendarCheck,
@@ -99,11 +99,11 @@ const SCHOOL_DAY_UPDATES = [
     Icon: Bell,
     time: "10:30 AM",
     title: "Class update",
-    description: "A new update from school.",
+    description: "A new update from the institution.",
   },
 ];
 
-function SchoolDayVisual() {
+function InstitutionDayVisual() {
   return (
     <div
       role="img"
@@ -116,9 +116,9 @@ function SchoolDayVisual() {
       />
       <div className="relative flex items-start justify-between gap-4">
         <div>
-          <Eyebrow className="text-[#927000]">A SCHOOL DAY AT A GLANCE</Eyebrow>
+          <Eyebrow className="text-[#927000]">AN INSTITUTION DAY AT A GLANCE</Eyebrow>
           <h3 className="mt-2 font-serif text-2xl font-bold text-[#222222] sm:text-3xl">
-            <WordReveal text="See the school day" trigger="view" delay={0} />
+            <WordReveal text="See the institution day" trigger="view" delay={0} />
             <br />
             <WordReveal text="as it happens." trigger="view" delay={0.16} />
           </h3>
@@ -130,9 +130,9 @@ function SchoolDayVisual() {
       </div>
 
       <ol className="relative mt-8 space-y-5">
-        {SCHOOL_DAY_UPDATES.map(({ Icon, time, title, description }, index) => (
+        {INSTITUTION_DAY_UPDATES.map(({ Icon, time, title, description }, index) => (
           <li key={title} className="relative flex items-start gap-4">
-            {index < SCHOOL_DAY_UPDATES.length - 1 && (
+            {index < INSTITUTION_DAY_UPDATES.length - 1 && (
               <span
                 aria-hidden="true"
                 className="absolute left-[17px] top-10 h-[calc(100%+1.25rem)] w-px bg-[#D8D1C4]"
@@ -164,18 +164,18 @@ function SchoolDayVisual() {
 const PARENT_COMMUNICATION = [
   {
     Icon: Megaphone,
-    title: "School Announcements",
-    description: "Get notices and reminders from school.",
+    title: "Institution Announcements",
+    description: "Get notices and reminders from the institution.",
   },
   {
     Icon: PhoneCall,
-    title: "AI Voice Calls",
-    description: "Receive calls about important updates and reminders.",
+    title: "Feedback Calling",
+    description: "Receive feedback calls from the institution.",
   },
   {
     Icon: CalendarCheck,
-    title: "School Calendar",
-    description: "Check holidays, examination dates, and important school events.",
+    title: "Institution Calendar",
+    description: "Check holidays, examination dates, and important institution events.",
   },
   {
     Icon: Bus,
@@ -187,7 +187,7 @@ const PARENT_COMMUNICATION = [
 const PARENT_BENEFITS = [
   {
     title: "One Place",
-    description: "Find school information in the parent app.",
+    description: "Find institution information in the parent app.",
   },
   {
     title: "Timely Updates",
@@ -199,7 +199,7 @@ const PARENT_BENEFITS = [
   },
   {
     title: "Stay Involved",
-    description: "Keep up with your child's school life.",
+    description: "Keep up with your child's institution life.",
   },
 ];
 
@@ -220,7 +220,7 @@ export default function ParentsPageContent() {
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <WordReveal
-                text="Stay connected to your child's school."
+                text="Stay connected to your child's institution."
                 delay={0.1}
               />
             </h1>
@@ -248,7 +248,7 @@ export default function ParentsPageContent() {
           </div>
 
           <HeroEntrance delay={0.16} className="relative z-10 mx-auto w-full max-w-[32rem]">
-            <SchoolTechIllustration
+            <InstitutionTechIllustration
               variant="parent-app"
               className="aspect-[3/2] rounded-3xl"
             />
@@ -269,13 +269,13 @@ export default function ParentsPageContent() {
               className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              <WordReveal text="School updates, all in one place." trigger="view" delay={0} />
+              <WordReveal text="Institution updates, all in one place." trigger="view" delay={0} />
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-              See important school updates without checking multiple places.
+              See important institution updates without checking multiple places.
             </p>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              From attendance to learning, 8am makes your child&apos;s school
+              From attendance to learning, 8am makes your child&apos;s institution
               information easy to find.
             </p>
           </ScrollReveal>
@@ -325,7 +325,7 @@ export default function ParentsPageContent() {
               <WordReveal text="Find what you need quickly." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              See key information about your child and their school.
+              See key information about your child and their institution.
             </p>
           </ScrollReveal>
 
@@ -333,7 +333,7 @@ export default function ParentsPageContent() {
             className="mb-5 text-center font-serif text-xl font-bold text-[#222222] sm:text-2xl md:mb-7"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            <WordReveal text="School Information" trigger="view" delay={0} />
+            <WordReveal text="Institution Information" trigger="view" delay={0} />
           </h3>
           <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PARENT_INFO_AREAS.map(({ Icon, ...area }, index) => (
@@ -366,18 +366,18 @@ export default function ParentsPageContent() {
       >
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-2 md:gap-10 md:px-8">
           <ScrollReveal>
-            <SchoolDayVisual />
+            <InstitutionDayVisual />
           </ScrollReveal>
           <ScrollReveal delay={0.08}>
             <Eyebrow className="mb-3 text-[#927000]">
-              A SCHOOL DAY AT A GLANCE
+              AN INSTITUTION DAY AT A GLANCE
             </Eyebrow>
             <div>
               <h2
                 className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                <WordReveal text="Know what happens during the school day." trigger="view" delay={0} />
+                <WordReveal text="Know what happens during the institution day." trigger="view" delay={0} />
               </h2>
               <p className="mb-6 text-sm leading-relaxed text-[#57534E] sm:text-base">
                 Follow bus arrival, attendance, class updates, and learning
@@ -414,11 +414,11 @@ export default function ParentsPageContent() {
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              <WordReveal text="Get updates and contact your school." trigger="view" delay={0} />
+              <WordReveal text="Get updates and contact your institution." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Read school notices, receive reminders, and check important
-              school dates.
+              Read institution notices, receive reminders, and check important
+              institution dates.
             </p>
           </ScrollReveal>
           <StaggerGrid className="grid gap-x-12 gap-y-8 md:grid-cols-2">
@@ -462,7 +462,7 @@ export default function ParentsPageContent() {
               <WordReveal text="Stay informed with less effort." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Find school information in one place and follow updates as they
+              Find institution information in one place and follow updates as they
               come in.
             </p>
           </ScrollReveal>
@@ -513,10 +513,10 @@ export default function ParentsPageContent() {
               className="mb-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              <WordReveal text="Keep up with your child's school life." trigger="view" delay={0} />
+              <WordReveal text="Keep up with your child's institution life." trigger="view" delay={0} />
             </h2>
             <p className="mx-auto max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-              Ask us how the 8am parent app works at your school.
+              Ask us how the 8am parent app works at your institution.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link

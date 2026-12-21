@@ -1,26 +1,34 @@
 "use client";
 
 import { useEffect } from "react";
-
-function scrollToHash(hash: string) {
-  const id = decodeURIComponent(hash.replace(/^#/, ""));
-  if (!id) return false;
-
-  const target = document.getElementById(id);
-  if (!target) return false;
-
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  target.scrollIntoView({
-    behavior: reduceMotion ? "auto" : "smooth",
-    block: "start",
-  });
-  return true;
-}
+import { usePathname } from "next/navigation";
+import {
+  getHashTargetId,
+  scrollToHash,
+  scrollToHashWhenReady,
+} from "@/lib/hashScroll";
 
 export default function HashScrollHandler() {
+  const pathname = usePathname();
+
   useEffect(() => {
+    if (!window.location.hash) return;
+
+    scrollToHashWhenReady(window.location.hash);
+    const later = window.setTimeout(() => {
+      scrollToHash(window.location.hash, "auto");
+    }, 350);
+
+    return () => window.clearTimeout(later);
+  }, [pathname]);
+
+  useEffect(() => {
+    const restoreHashScroll = () => {
+      if (window.location.hash) {
+        scrollToHashWhenReady(window.location.hash);
+      }
+    };
+
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -52,10 +60,22 @@ export default function HashScrollHandler() {
       if (window.location.hash !== url.hash) {
         window.history.pushState(null, "", url.hash);
       }
+
+      const targetId = getHashTargetId(url.hash);
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (target instanceof HTMLElement && target.id === "main-content") {
+        target.focus({ preventScroll: true });
+      }
     };
 
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    window.addEventListener("hashchange", restoreHashScroll);
+    window.addEventListener("popstate", restoreHashScroll);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("hashchange", restoreHashScroll);
+      window.removeEventListener("popstate", restoreHashScroll);
+    };
   }, []);
 
   return null;

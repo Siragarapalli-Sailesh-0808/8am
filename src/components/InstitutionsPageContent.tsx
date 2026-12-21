@@ -17,18 +17,18 @@ import {
   StaggerItem,
   WordReveal,
 } from "@/components/MotionPrimitives";
-import SchoolTechIllustration from "@/components/SchoolTechIllustration";
+import InstitutionTechIllustration from "@/components/InstitutionTechIllustration";
 
-const SCHOOL_ROLES = [
+const INSTITUTION_ROLES = [
   {
     Icon: Building2,
-    title: "School Owners",
-    description: "Oversee schools, branches, and key activity.",
+    title: "Institution Owners",
+    description: "Oversee institutions, branches, and key activity.",
   },
   {
     Icon: GraduationCap,
     title: "Principals",
-    description: "Keep track of school activity and teams.",
+    description: "Keep track of institution activity and teams.",
   },
   {
     Icon: ClipboardList,
@@ -42,36 +42,36 @@ const SCHOOL_ROLES = [
   },
 ];
 
-export default function SchoolsPageContent() {
+export default function InstitutionsPageContent() {
   return (
     <>
       <section
-        id="school-hero"
+        id="institution-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
         <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-6 px-5 py-10 sm:min-h-[35rem] md:grid-cols-2 md:px-8 md:py-12">
           <div className="relative z-10 min-w-0">
             <Eyebrow immediate className="mb-4 text-[#927000]">
-              FOR SCHOOLS
+              FOR INSTITUTIONS
             </Eyebrow>
             <h1
               className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              <WordReveal text="A simpler way to manage your school." delay={0.1} />
+              <WordReveal text="A simpler way to manage your institution." delay={0.1} />
             </h1>
             <HeroEntrance delay={0.16}>
               <p className="mb-6 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
-                Bring school administration, staff, academic planning, and daily
+                Bring institution administration, staff, academic planning, and daily
                 operations together through one organized platform.
               </p>
             </HeroEntrance>
             <HeroEntrance delay={0.22} className="flex flex-col gap-3 sm:flex-row">
               <Link
-                href="#school-roles"
+                href="#institution-roles"
                 className="group inline-flex items-center justify-center gap-2 rounded-lg bg-[#151515] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#333333]"
               >
-                <SlideLabel text="Explore School Teams" />
+                <SlideLabel text="Explore Institution Teams" />
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
@@ -89,8 +89,8 @@ export default function SchoolsPageContent() {
           </div>
 
           <HeroEntrance delay={0.16} className="group relative z-10 mx-auto w-full max-w-[32rem] overflow-hidden rounded-3xl border border-white/80 bg-white shadow-[0_24px_70px_rgba(34,34,34,0.12)]">
-            <SchoolTechIllustration
-              variant="school-dashboard"
+            <InstitutionTechIllustration
+              variant="institution-dashboard"
               className="aspect-[3/2] transition-transform duration-700 group-hover:scale-[1.03]"
             />
           </HeroEntrance>
@@ -98,13 +98,13 @@ export default function SchoolsPageContent() {
       </section>
 
       <section
-        id="school-roles"
+        id="institution-roles"
         className="page-section-spacing scroll-mt-14 bg-white"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <ScrollReveal className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
             <Eyebrow align="center" className="mb-3 text-[#927000]">
-              SCHOOL TEAM ACCESS
+              INSTITUTION TEAM ACCESS
             </Eyebrow>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
@@ -123,7 +123,7 @@ export default function SchoolsPageContent() {
               delay={0.2}
               className="absolute left-[12.5%] right-[12.5%] top-[57px] hidden h-px bg-[#D8C78D] lg:block"
             />
-            {SCHOOL_ROLES.map(({ Icon, ...role }, index) => (
+            {INSTITUTION_ROLES.map(({ Icon, ...role }, index) => (
               <StaggerItem
                 key={role.title}
                 from={index % 2 === 0 ? "left" : "right"}
@@ -152,7 +152,7 @@ export default function SchoolsPageContent() {
       </section>
 
       <section
-        id="school-final-cta"
+        id="institution-final-cta"
         className="page-section-spacing relative isolate overflow-hidden bg-[#222222] text-white"
       >
         <div
@@ -170,10 +170,10 @@ export default function SchoolsPageContent() {
               className="mb-5 font-serif text-3xl font-bold leading-tight sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              <WordReveal text="See how 8am can help your school." trigger="view" delay={0} />
+              <WordReveal text="See how 8am can help your institution." trigger="view" delay={0} />
             </h2>
             <p className="mb-6 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-              See how 8am helps school leaders and staff keep essential
+              See how 8am helps institution leaders and staff keep essential
               information and everyday work connected.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -192,12 +192,12 @@ export default function SchoolsPageContent() {
               </Link>
             </div>
             <p className="mt-5 text-xs leading-relaxed text-white/75 sm:text-sm">
-              A clearer way to manage everyday school work.
+              A clearer way to manage everyday institution work.
             </p>
           </ScrollReveal>
 
           <div className="group mx-auto w-full max-w-[34rem] overflow-hidden rounded-3xl bg-[#FBF8F1] p-3 shadow-[0_24px_70px_rgba(0,0,0,0.2)] sm:p-5">
-            <SchoolTechIllustration
+            <InstitutionTechIllustration
               variant="parent-app"
               className="aspect-[3/2] rounded-2xl transition-transform duration-700 group-hover:scale-[1.03]"
             />

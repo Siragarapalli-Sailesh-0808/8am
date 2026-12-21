@@ -21,7 +21,7 @@ export default function ContactEnquiryForm() {
       `Name: ${name}`,
       `Email: ${email}`,
       `Phone: ${phone || "Not provided"}`,
-      `School / Organization: ${organization || "Not provided"}`,
+      `Institution / Organization: ${organization || "Not provided"}`,
       "",
       "Message:",
       message,
@@ -76,7 +76,7 @@ export default function ContactEnquiryForm() {
               autoComplete="email"
               className="mt-1 w-full rounded-xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20 sm:py-2.5"
               name="email"
-              placeholder="you@school.com"
+              placeholder="you@institution.com"
               required
               type="email"
             />
@@ -92,7 +92,7 @@ export default function ContactEnquiryForm() {
             />
           </label>
           <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
-            School / Organization Name
+            Institution / Organization Name
             <input
               autoComplete="organization"
               className="mt-1 w-full rounded-xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20 sm:py-2.5"

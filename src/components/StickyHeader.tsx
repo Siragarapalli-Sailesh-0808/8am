@@ -10,7 +10,7 @@ import { FEATURE_MODULES } from "@/lib/features";
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "Schools", href: "/schools" },
+  { name: "Institutions", href: "/institutions" },
   { name: "Parents", href: "/parents" },
   { name: "Features", href: "/features" },
   { name: "About Us", href: "/company" },
@@ -87,7 +87,7 @@ export default function StickyHeader() {
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 md:px-8"
+          className="motion-enter relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 md:px-8"
           onMouseLeave={() => setIsFeaturesMenuOpen(false)}
           onBlur={(event) => {
             const nextTarget = event.relatedTarget;

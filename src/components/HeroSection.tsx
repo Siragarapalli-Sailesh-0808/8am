@@ -35,7 +35,7 @@ export default function HeroSection() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute -left-8 bottom-3 h-24 w-24 rounded-full bg-[#F3C844] sm:-left-12 sm:bottom-4 sm:h-40 sm:w-40 lg:bottom-10 lg:left-[-5rem] lg:h-64 lg:w-64"
+          className="motion-enter absolute -left-8 bottom-3 h-24 w-24 rounded-full bg-[#F3C844] sm:-left-12 sm:bottom-4 sm:h-40 sm:w-40 lg:bottom-10 lg:left-[-5rem] lg:h-64 lg:w-64"
         >
           <m.span
             className="absolute inset-[-22%] rounded-full bg-[#F3C844] blur-2xl"
@@ -50,7 +50,7 @@ export default function HeroSection() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute -right-8 bottom-5 h-24 w-24 rounded-full bg-[#F3C844] sm:-right-12 sm:bottom-8 sm:h-40 sm:w-40 lg:bottom-16 lg:right-[-5rem] lg:h-64 lg:w-64"
+          className="motion-enter absolute -right-8 bottom-5 h-24 w-24 rounded-full bg-[#F3C844] sm:-right-12 sm:bottom-8 sm:h-40 sm:w-40 lg:bottom-16 lg:right-[-5rem] lg:h-64 lg:w-64"
         >
           <m.span
             className="absolute inset-[-22%] rounded-full bg-[#F3C844] blur-2xl"
@@ -69,7 +69,7 @@ export default function HeroSection() {
           className="absolute bottom-0 left-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]"
         >
           <m.div
-            className="relative h-full w-full"
+            className="motion-enter relative h-full w-full"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             whileHover={{ y: -6 }}
@@ -77,8 +77,8 @@ export default function HeroSection() {
             transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
-              src="/media/indian-admin.webp"
-              alt="School administrator working at a computer"
+              src="/media/indian-admin.png"
+              alt="Institution administrator working at a computer"
               fill
               priority
               sizes="(max-width: 640px) 24vw, (max-width: 1024px) 22vw, 220px"
@@ -92,7 +92,7 @@ export default function HeroSection() {
           className="absolute bottom-0 right-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]"
         >
           <m.div
-            className="relative h-full w-full"
+            className="motion-enter relative h-full w-full"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             whileHover={{ y: -6 }}
@@ -116,20 +116,20 @@ export default function HeroSection() {
             align="center"
             className="mb-4 uppercase text-[#74652F]"
           >
-            ONE PLATFORM FOR YOUR SCHOOL
+            ONE PLATFORM FOR YOUR INSTITUTION
           </Eyebrow>
           <h1
             className="mb-5 max-w-3xl font-serif text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            <WordReveal text="Run your school from" delay={0.1} />{" "}
+            <WordReveal text="Run your institution from" delay={0.1} />{" "}
             <DrawUnderline delay={0.58}>
               <WordReveal text="one simple place." delay={0.34} />
             </DrawUnderline>
           </h1>
           <HeroEntrance delay={0.16}>
             <p className="mb-6 max-w-2xl text-xs leading-relaxed text-[#57534E] sm:text-sm md:text-base">
-              {FEATURE_MODULES_LIST} in one connected platform for your school.
+              {FEATURE_MODULES_LIST} in one connected platform for your institution.
             </p>
           </HeroEntrance>
           <HeroEntrance
@@ -151,7 +151,7 @@ export default function HeroSection() {
           </HeroEntrance>
           <HeroEntrance delay={0.28}>
             <p className="mt-5 text-[10px] font-medium tracking-wide text-[#746A55] sm:text-xs">
-              One clear view for your whole school.
+              One clear view for your whole institution.
             </p>
           </HeroEntrance>
         </div>

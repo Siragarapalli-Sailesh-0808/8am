@@ -5,7 +5,7 @@ import { EMAIL, PHONE_NUMBER } from "@/lib/site";
 
 const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "Schools", href: "/schools" },
+  { label: "Institutions", href: "/institutions" },
   { label: "Parents", href: "/parents" },
   { label: "Features", href: "/features" },
   { label: "About Us", href: "/company" },

@@ -82,13 +82,13 @@ function splitModuleLabel(title: string): string[] {
 export default function FeatureGroupsSection({
   sectionId = "platform-features",
   eyebrow = "PLATFORM CAPABILITIES",
-  heading = "Ten connected modules. One school platform.",
+  heading = "Ten connected modules. One institution platform.",
   descriptions = [
     "Manage ERP, finance, HR, transport, communication, CRM, learning, assessments, AI paper correction, and custom forms in one connected platform.",
-    "Click any module on the wheel to explore how its tools support your school's daily work.",
+    "Click any module on the wheel to explore how its tools support your institution's daily work.",
   ],
   items = FEATURE_MODULES,
-  tags = ["Connected", "School-focused", "AI-assisted"],
+  tags = ["Connected", "Institution-focused", "AI-assisted"],
   linkModules = true,
   spacious = false,
 }: FeatureGroupsSectionProps) {
@@ -203,6 +203,7 @@ export default function FeatureGroupsSection({
               return (
                 <m.g
                   key={module.id}
+                  className="motion-enter"
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: false, amount: 0.2 }}

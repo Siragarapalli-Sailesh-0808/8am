@@ -155,7 +155,7 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
     design("split", "timeline", "map", "Route overview", [
       "Depot",
       "Central stop",
-      "School",
+      "Institution",
     ]),
     design("reverse", "cards", "tracking", "Live journey", [
       "Bus 03",
@@ -175,7 +175,7 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
   ],
   communication: [
     design("reverse", "cards", "message", "Notice composer", [
-      "Whole school",
+      "Whole institution",
       "Class",
       "Section",
     ]),
@@ -189,7 +189,7 @@ export const FEATURE_PAGE_DESIGNS: Record<string, FeatureSectionDesign[]> = {
       "Send",
       "Delivered",
     ]),
-    design("points-first", "grid", "calendar", "School dates", [
+    design("points-first", "grid", "calendar", "Institution dates", [
       "Holiday",
       "Exams",
       "Events",

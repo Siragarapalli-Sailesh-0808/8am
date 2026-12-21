@@ -31,6 +31,7 @@ export async function generateMetadata({
   return {
     title: featureModule.title,
     description: featureModule.description,
+    alternates: { canonical: `/features/${featureModule.id}` },
   };
 }
 
@@ -45,7 +46,7 @@ export default async function FeatureGroupPage({
   }
 
   return (
-    <main className="w-full">
+    <main id="main-content" tabIndex={-1} className="w-full">
       <StickyHeader />
       <article>
         <FeatureModulePage module={featureModule} />

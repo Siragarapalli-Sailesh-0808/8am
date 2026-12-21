@@ -16,10 +16,10 @@ export default function FeaturesPageContent() {
         <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
           <div className="mx-auto max-w-4xl text-center">
           <Eyebrow immediate align="center" className="mb-4 text-[#927000]">
-            THE 8AM SCHOOL PLATFORM
+            THE 8AM INSTITUTION PLATFORM
           </Eyebrow>
           <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
-            <WordReveal text="School work, organized in one place." delay={0.1} />
+            <WordReveal text="Institution work, organized in one place." delay={0.1} />
           </h1>
           <HeroEntrance delay={0.16}>
             <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-[#57534E] sm:text-base">
@@ -45,7 +45,7 @@ export default function FeaturesPageContent() {
           </HeroEntrance>
           <HeroEntrance delay={0.28}>
             <p className="mt-5 text-xs font-medium tracking-wide text-[#746A55] sm:text-sm">
-              Ten modules. One connected school platform.
+              Ten modules. One connected institution platform.
             </p>
           </HeroEntrance>
           </div>
@@ -56,7 +56,7 @@ export default function FeaturesPageContent() {
         spacious
         sectionId="feature-details"
         eyebrow="EXPLORE THE MODULES"
-        heading="The tools your school needs, clearly organized."
+        heading="The tools your institution needs, clearly organized."
         descriptions={[
           "Choose a module to explore its capabilities in detail.",
           "Each module brings related tasks and information into a focused workspace.",
@@ -71,12 +71,12 @@ export default function FeaturesPageContent() {
       <WalkthroughCtaSection
         id="features-cta"
         eyebrow="EXPERIENCE 8AM"
-        heading="See how 8am can support your school."
-        description="See how ERP, Finance, HR, Transport, Communication, CRM, LMS, Grade Book, AI Paper Correction, and Custom Forms work together for your school."
+        heading="See how 8am can support your institution."
+        description="See how ERP, Finance, HR, Transport, Communication, CRM, LMS, Grade Book, AI Paper Correction, and Custom Forms work together for your institution."
         linkHref="#feature-details"
         linkLabel="Explore all platform modules"
         cardHeading="See how 8am fits your campus"
-        cardDescription="Ten modules. One connected school platform."
+        cardDescription="Ten modules. One connected institution platform."
       />
     </>
   );

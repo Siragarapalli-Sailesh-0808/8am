@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import StickyHeader from "@/components/StickyHeader";
 import HeroSection from "@/components/HeroSection";
 import Footer from "@/components/Footer";
@@ -9,9 +10,13 @@ import IntroductionSection, {
   Why8amSection,
 } from "@/components/HomeContentSections";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function Home() {
   return (
-    <main className="w-full">
+    <main id="main-content" tabIndex={-1} className="w-full">
       <StickyHeader />
       <HeroSection />
       <IntroductionSection />
