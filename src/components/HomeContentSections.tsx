@@ -419,7 +419,7 @@ export function GetStartedSection() {
         <div className="group relative mx-auto w-full max-w-[34rem] overflow-hidden rounded-3xl border border-white/20 bg-white p-3 shadow-[0_24px_70px_rgba(0,0,0,0.25)] sm:p-5">
           <div className="overflow-hidden rounded-2xl">
             <InstitutionTechIllustration
-              variant="parent-app"
+              variant="demo-booking"
               className="aspect-[3/2] rounded-2xl transition-transform duration-700 group-hover:scale-105"
             />
           </div>
