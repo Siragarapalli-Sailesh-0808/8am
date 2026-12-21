@@ -55,7 +55,7 @@ export default function InstitutionsPageContent() {
               FOR INSTITUTIONS
             </Eyebrow>
             <h1
-              className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
+              className="text-4xl leading-[1.08] sm:text-5xl mb-5 font-serif font-bold tracking-tight text-[#222222]"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <WordReveal text="A simpler way to manage your institution." delay={0.1} />
@@ -107,7 +107,7 @@ export default function InstitutionsPageContent() {
               INSTITUTION TEAM ACCESS
             </Eyebrow>
             <h2
-              className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+              className="text-3xl leading-tight sm:text-4xl mb-4 font-serif font-bold text-[#222222]"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <WordReveal text="A role for everyone on your team." trigger="view" delay={0} />
@@ -167,7 +167,7 @@ export default function InstitutionsPageContent() {
           <ScrollReveal>
             <Eyebrow className="mb-4 text-[#F3C844]">GET STARTED</Eyebrow>
             <h2
-              className="mb-5 font-serif text-3xl font-bold leading-tight sm:text-4xl"
+              className="text-3xl leading-tight sm:text-4xl mb-5 font-serif font-bold"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <WordReveal text="See how 8am can help your institution." trigger="view" delay={0} />

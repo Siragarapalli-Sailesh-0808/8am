@@ -119,7 +119,7 @@ export default function CompanyPageContent() {
             <Eyebrow immediate align="center" className="mb-4 text-[#927000]">
               ABOUT 8AM
             </Eyebrow>
-            <h1 className="font-serif text-3xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-4xl md:text-5xl">
+            <h1 className="text-4xl leading-[1.08] sm:text-5xl font-serif font-bold tracking-tight text-[#222222]">
               <WordReveal text="Technology for" delay={0.1} />{" "}
               <DrawUnderline delay={0.52}>
                 <WordReveal text="better institution experiences." delay={0.28} />
@@ -165,7 +165,7 @@ export default function CompanyPageContent() {
                   <h2 className="relative mt-3.5 inline-block text-sm font-bold text-[#222222] after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#F3C844] after:transition-transform after:duration-300 group-hover:after:scale-x-100">
                     <WordReveal text={title} trigger="view" delay={0} />
                   </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#57534E]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
                     {detail}
                   </p>
                 </div>
@@ -182,7 +182,7 @@ export default function CompanyPageContent() {
         <div className="mx-auto grid page-shell gap-6 md:grid-cols-[0.78fr_1.22fr] md:gap-12">
           <ScrollReveal>
             <Eyebrow className="mb-3 text-[#927000]">WHO WE ARE</Eyebrow>
-            <h2 className="max-w-sm font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+            <h2 className="text-3xl leading-tight sm:text-4xl max-w-sm font-serif font-bold text-[#222222]">
               <WordReveal text="Why 8am was created." trigger="view" delay={0} />
             </h2>
             <div className="mt-7 h-px w-20 bg-[#E0B100]" />
@@ -217,7 +217,7 @@ export default function CompanyPageContent() {
             <Eyebrow align="center" className="mb-3 text-[#927000]">
               OUR MISSION &amp; VISION
             </Eyebrow>
-            <h2 className="font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
+            <h2 className="text-3xl leading-tight sm:text-4xl font-serif font-bold text-[#222222]">
               <WordReveal text="A clear purpose for better institution experiences." trigger="view" delay={0} />
             </h2>
           </ScrollReveal>
@@ -264,17 +264,17 @@ export default function CompanyPageContent() {
 
       <section
         id="core-values"
-        className="bg-white py-8 sm:py-10"
+        className="page-section-spacing bg-white"
       >
         <div className="mx-auto page-shell">
           <ScrollReveal className="mb-5 flex flex-col justify-between gap-2 md:mb-6 md:flex-row md:items-end">
             <div>
               <Eyebrow className="mb-2 text-[#927000]">WHAT GUIDES US</Eyebrow>
-              <h2 className="max-w-xl font-serif text-2xl font-bold leading-tight text-[#222222] sm:text-3xl">
+              <h2 className="text-3xl leading-tight sm:text-4xl max-w-xl font-serif font-bold text-[#222222]">
                 <WordReveal text="Values that guide our work." trigger="view" delay={0} />
               </h2>
             </div>
-            <p className="max-w-sm text-xs leading-relaxed text-[#57534E] sm:text-sm">
+            <p className="max-w-sm text-sm leading-relaxed text-[#57534E]">
               These values shape what we build and how we work.
             </p>
           </ScrollReveal>
@@ -293,7 +293,7 @@ export default function CompanyPageContent() {
                       <WordReveal text={title} trigger="view" delay={0} />
                     </h3>
                   </div>
-                  <p className="text-xs leading-relaxed text-[#57534E]">
+                  <p className="text-sm leading-relaxed text-[#57534E]">
                     {description}
                   </p>
                 </article>
@@ -312,7 +312,7 @@ export default function CompanyPageContent() {
             <Eyebrow align="center" className="mb-3 text-[#927000]">
               HOW WE THINK
             </Eyebrow>
-            <h2 className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+            <h2 className="text-3xl leading-tight sm:text-4xl mb-4 font-serif font-bold text-[#222222]">
               <WordReveal text="Start with real institution needs." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
@@ -362,7 +362,7 @@ export default function CompanyPageContent() {
           <Eyebrow align="center" className="mb-3 text-[#F3C844]">
             EXPLORE 8AM
           </Eyebrow>
-          <h2 className="mx-auto mb-5 max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
+          <h2 className="text-3xl leading-tight sm:text-4xl mx-auto mb-5 max-w-3xl font-serif font-bold">
             <WordReveal text="Let's make institution work more connected." trigger="view" delay={0} />
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">

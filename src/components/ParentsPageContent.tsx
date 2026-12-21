@@ -217,7 +217,7 @@ export default function ParentsPageContent() {
               FOR PARENTS
             </Eyebrow>
             <h1
-              className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
+              className="text-4xl leading-[1.08] sm:text-5xl mb-5 font-serif font-bold tracking-tight text-[#222222]"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <WordReveal
@@ -267,7 +267,7 @@ export default function ParentsPageContent() {
               THE PARENT APP
             </Eyebrow>
             <h2
-              className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+              className="text-3xl leading-tight sm:text-4xl mb-5 font-serif font-bold text-[#222222]"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <WordReveal text="Institution updates, all in one place." trigger="view" delay={0} />
@@ -320,7 +320,7 @@ export default function ParentsPageContent() {
               IN THE PARENT APP
             </Eyebrow>
             <h2
-              className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+              className="text-3xl leading-tight sm:text-4xl mb-4 font-serif font-bold text-[#222222]"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <WordReveal text="Find what you need quickly." trigger="view" delay={0} />
@@ -375,7 +375,7 @@ export default function ParentsPageContent() {
             </Eyebrow>
             <div>
               <h2
-                className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+                className="text-3xl leading-tight sm:text-4xl mb-5 font-serif font-bold text-[#222222]"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
                 <WordReveal text="Know what happens during the institution day." trigger="view" delay={0} />
@@ -412,7 +412,7 @@ export default function ParentsPageContent() {
               STAY IN TOUCH
             </Eyebrow>
             <h2
-              className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+              className="text-3xl leading-tight sm:text-4xl mb-4 font-serif font-bold text-[#222222]"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <WordReveal text="Get updates and contact your institution." trigger="view" delay={0} />
@@ -457,7 +457,7 @@ export default function ParentsPageContent() {
               WHY PARENTS USE 8AM
             </Eyebrow>
             <h2
-              className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+              className="text-3xl leading-tight sm:text-4xl mb-4 font-serif font-bold text-[#222222]"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <WordReveal text="Stay informed with less effort." trigger="view" delay={0} />
@@ -510,7 +510,7 @@ export default function ParentsPageContent() {
               GET STARTED
             </Eyebrow>
             <h2
-              className="mb-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl"
+              className="text-3xl leading-tight sm:text-4xl mb-5 font-serif font-bold text-white"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <WordReveal text="Ask how the parent app works at your institution." trigger="view" delay={0} />

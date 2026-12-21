@@ -60,7 +60,7 @@ export default function ContactEnquiryForm() {
 
       <form onSubmit={handleSubmit} className="space-y-2 sm:space-y-4">
         <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-4">
-          <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
+          <label className="block text-xs font-medium text-[#222222] sm:text-sm">
             Full Name <span className="text-[#927000]">*</span>
             <input
               autoComplete="name"
@@ -70,7 +70,7 @@ export default function ContactEnquiryForm() {
               required
             />
           </label>
-          <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
+          <label className="block text-xs font-medium text-[#222222] sm:text-sm">
             Email Address <span className="text-[#927000]">*</span>
             <input
               autoComplete="email"
@@ -81,7 +81,7 @@ export default function ContactEnquiryForm() {
               type="email"
             />
           </label>
-          <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
+          <label className="block text-xs font-medium text-[#222222] sm:text-sm">
             Phone Number
             <input
               autoComplete="tel"
@@ -91,7 +91,7 @@ export default function ContactEnquiryForm() {
               type="tel"
             />
           </label>
-          <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
+          <label className="block text-xs font-medium text-[#222222] sm:text-sm">
             Institution / Organization Name
             <input
               autoComplete="organization"
@@ -102,7 +102,7 @@ export default function ContactEnquiryForm() {
           </label>
         </div>
 
-        <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
+        <label className="block text-xs font-medium text-[#222222] sm:text-sm">
           Subject <span className="text-[#927000]">*</span>
           <input
             className="mt-1 w-full rounded-xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20 sm:py-2.5"
@@ -112,7 +112,7 @@ export default function ContactEnquiryForm() {
           />
         </label>
 
-        <label className="block text-[11px] font-medium text-[#222222] sm:text-sm">
+        <label className="block text-xs font-medium text-[#222222] sm:text-sm">
           Your Message <span className="text-[#927000]">*</span>
           <textarea
             className="mt-1 min-h-20 w-full resize-y rounded-xl border border-[#DDD6C8] bg-white px-3 py-2 text-sm leading-relaxed text-[#222222] outline-none transition focus:border-[#927000] focus:ring-2 focus:ring-[#E0B100]/20 sm:min-h-24 sm:py-2.5"
@@ -133,7 +133,7 @@ export default function ContactEnquiryForm() {
             className="h-4 w-4 transition-transform group-hover:translate-x-1"
           />
         </button>
-        <p className="text-[10px] leading-relaxed text-[#746A55] sm:text-xs">
+        <p className="text-xs leading-relaxed text-[#746A55]">
           Submitting opens a prefilled email draft. Your enquiry is sent only
           after you send that email.
         </p>

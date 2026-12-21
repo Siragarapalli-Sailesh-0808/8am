@@ -35,7 +35,7 @@ function FeatureDetails({
       <Eyebrow className="mb-4 break-words text-[#927000]">
         {displayTitle.toUpperCase()}
       </Eyebrow>
-      <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+      <h2 className="text-3xl leading-tight sm:text-4xl font-serif font-bold text-[#222222]">
         <WordReveal text={feature.title} trigger="view" delay={0} />
       </h2>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
@@ -57,7 +57,7 @@ function FeaturePoints({
       <ul className="relative space-y-4 border-l border-[#D9BF6E] pl-6">
         {points.map((point, index) => (
           <li key={point} className="relative text-sm leading-relaxed text-[#57534E]">
-            <span className="absolute -left-[1.55rem] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#F3C844] text-[9px] font-bold text-[#222222]">
+            <span className="absolute -left-[1.55rem] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#F3C844] text-[10px] font-bold text-[#222222]">
               {index + 1}
             </span>
             {point}
@@ -97,7 +97,7 @@ function FeaturePoints({
             from={index % 3 === 0 ? "left" : index % 3 === 2 ? "right" : "up"}
           >
             <div className="h-full rounded-xl bg-[#F8F6F0] p-4 text-sm leading-relaxed text-[#57534E] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_10px_24px_rgba(64,59,50,0.08)]">
-              <span className="mb-2 block text-[9px] font-bold tracking-widest text-[#927000]">
+              <span className="mb-2 block text-[10px] font-bold tracking-widest text-[#927000]">
                 0{index + 1}
               </span>
               {point}
@@ -153,12 +153,12 @@ export default function FeatureModulePage({
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
                   <ModuleIcon aria-hidden="true" className="h-3 w-3" />
                 </span>
-                <span className="min-w-0 text-[10px] font-semibold leading-snug tracking-[0.12em] text-[#927000] sm:text-xs sm:tracking-[0.18em]">
+                <span className="min-w-0 text-xs font-semibold leading-snug tracking-[0.12em] text-[#927000] sm:tracking-[0.18em]">
                   {displayTitle.toUpperCase()}
                 </span>
               </div>
             </HeroEntrance>
-            <h1 className="max-w-xl font-serif text-3xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-4xl">
+            <h1 className="text-4xl leading-[1.08] sm:text-5xl max-w-xl font-serif font-bold tracking-tight text-[#222222]">
               <WordReveal text={module.heroTitle} delay={0.1} />
             </h1>
             <HeroEntrance delay={0.16}>
@@ -200,7 +200,7 @@ export default function FeatureModulePage({
                     <ModuleIcon aria-hidden="true" className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#927000]">
                       Inside {module.title}
                     </p>
                     <p className="text-sm font-bold text-[#222222]">
@@ -208,7 +208,7 @@ export default function FeatureModulePage({
                     </p>
                   </div>
                 </div>
-                <span className="shrink-0 rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[10px] font-semibold text-[#927000]">
+                <span className="shrink-0 rounded-full bg-[#FFF4D6] px-2.5 py-1 text-xs font-semibold text-[#927000]">
                   {module.features.length} tools
                 </span>
               </div>
@@ -221,7 +221,7 @@ export default function FeatureModulePage({
                       className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#EEE8DC] bg-[#FBF8F1]/60 px-4 py-3 text-sm font-semibold text-[#222222] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#E0B100] hover:bg-[#FFFBF0] hover:shadow-[0_10px_24px_rgba(64,59,50,0.08)]"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[9px] font-bold text-[#927000]">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[10px] font-bold text-[#927000]">
                           0{idx + 1}
                         </span>
                         <span className="relative truncate after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[#F3C844] after:transition-transform after:duration-300 group-hover:after:scale-x-100">
@@ -246,12 +246,12 @@ export default function FeatureModulePage({
         className="scroll-mt-20 bg-white"
       >
         <div className="mx-auto page-shell">
-          <div className="border-t border-[#E8E2D3] py-10 md:py-12">
+          <div className="page-section-spacing border-t border-[#E8E2D3]">
             <ScrollReveal className="mx-auto max-w-4xl text-center">
               <Eyebrow align="center" className="mb-4 break-words text-[#927000]">
                 {module.introLabel}
               </Eyebrow>
-              <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+              <h2 className="text-3xl leading-tight sm:text-4xl font-serif font-bold text-[#222222]">
                 <WordReveal text={module.introTitle} trigger="view" delay={0} />
               </h2>
               <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-[#57534E] sm:text-base">
@@ -310,7 +310,7 @@ export default function FeatureModulePage({
               className={`scroll-mt-20 ${sectionBackground}`}
             >
               <div className="mx-auto page-shell">
-                <div className="border-t border-[#E8E2D3] py-10 md:py-12">
+                <div className="page-section-spacing border-t border-[#E8E2D3]">
               {design.layout === "points-first" ? (
                 <div className="grid items-center gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-14">
                   <div className="min-w-0">

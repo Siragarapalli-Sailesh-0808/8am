@@ -90,7 +90,7 @@ export default function IntroductionSection() {
             ONE PLATFORM
           </Eyebrow>
           <h2
-            className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+            className="text-3xl leading-tight sm:text-4xl mb-5 font-serif font-bold text-[#222222]"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             <WordReveal text="One place for every institution task." trigger="view" delay={0} />
@@ -127,7 +127,7 @@ export default function IntroductionSection() {
                 >
                   <WordReveal text={highlight.title} trigger="view" delay={0} />
                 </h3>
-                <p className="text-center text-[11px] leading-relaxed text-[#706A60] sm:text-xs">
+                <p className="text-center text-xs leading-relaxed text-[#706A60] sm:text-sm">
                   {highlight.description}
                 </p>
               </article>
@@ -157,7 +157,7 @@ export function Why8amSection() {
         <ScrollReveal>
           <Eyebrow className="mb-3 text-[#927000]">WHY 8AM</Eyebrow>
           <h2
-            className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+            className="text-3xl leading-tight sm:text-4xl mb-4 font-serif font-bold text-[#222222]"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             <WordReveal text="Made for daily institution work." trigger="view" delay={0} />
@@ -221,7 +221,7 @@ export function ExperienceSection() {
               WHAT 8AM HELPS YOU DO
             </Eyebrow>
             <h2
-              className="max-w-2xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+              className="text-3xl leading-tight sm:text-4xl max-w-2xl font-serif font-bold text-[#222222]"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <WordReveal text="Less switching. More clarity." trigger="view" delay={0} />
@@ -343,7 +343,7 @@ export function VisionSection() {
         <ScrollReveal delay={0.08} className="max-w-xl">
           <Eyebrow className="mb-3 text-[#927000]">OUR VISION</Eyebrow>
           <h2
-            className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
+            className="text-3xl leading-tight sm:text-4xl mb-5 font-serif font-bold text-[#222222]"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             <WordReveal text="A simpler institution experience." trigger="view" delay={0} />
@@ -357,7 +357,7 @@ export function VisionSection() {
             clearer follow-through.
           </p>
           <div className="mt-6 border-l-4 border-[#F3C844] bg-[#FBF8F1] px-5 py-4">
-            <p className="mb-2 text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs">
+            <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-[#927000]">
               VISION STATEMENT
             </p>
             <p className="font-serif text-base italic leading-relaxed text-[#222222] sm:text-lg">
@@ -388,7 +388,7 @@ export function GetStartedSection() {
         <ScrollReveal>
           <Eyebrow className="mb-4 text-[#F3C844]">GET STARTED</Eyebrow>
           <h2
-            className="mb-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl"
+            className="text-3xl leading-tight sm:text-4xl mb-5 font-serif font-bold text-white"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             <WordReveal text="Ready to simplify your institution?" trigger="view" delay={0} />
@@ -424,7 +424,7 @@ export function GetStartedSection() {
             />
           </div>
           <div className="mt-3 flex justify-center">
-            <span className="inline-flex rounded-full border border-[#E8E2D3] bg-[#FBF8F1] px-3.5 py-1.5 text-[11px] font-medium text-[#222222] sm:text-xs">
+            <span className="inline-flex rounded-full border border-[#E8E2D3] bg-[#FBF8F1] px-3.5 py-1.5 text-xs font-medium text-[#222222]">
               See 8am in a demo
             </span>
           </div>

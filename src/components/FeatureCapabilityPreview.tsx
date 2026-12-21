@@ -101,18 +101,18 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[20rem] p-1">
           <div className="mb-3 flex items-center justify-between">
             <span className="text-xs font-semibold text-[#403B32]">{scene.title}</span>
-            <span className="text-[9px] text-[#927000]">Academic year</span>
+            <span className="text-[10px] text-[#927000]">Academic year</span>
           </div>
           <div className="mb-2 grid grid-cols-7 gap-1">
             {["M", "T", "W", "T", "F", "S", "S"].map((day, index) => (
-              <span key={`${day}-${index}`} className="text-center text-[8px] font-semibold text-[#8C8372]">{day}</span>
+              <span key={`${day}-${index}`} className="text-center text-[10px] font-semibold text-[#8C8372]">{day}</span>
             ))}
           </div>
           <div className="grid grid-cols-7 gap-1">
             {Array.from({ length: 28 }, (_, index) => (
               <span
                 key={index}
-                className={`relative flex aspect-square items-center justify-center text-[9px] ${
+                className={`relative flex aspect-square items-center justify-center text-[10px] ${
                   [4, 12, 19, 25].includes(index)
                     ? "font-bold text-[#222222] after:absolute after:bottom-1 after:h-1 after:w-1 after:rounded-full after:bg-[#927000]"
                     : "text-[#746A55]"
@@ -124,7 +124,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {scene.labels.map((label) => (
-              <span key={label} className="rounded-full bg-[#FBF8F1] px-2 py-1 text-[8px] text-[#746A55]">{label}</span>
+              <span key={label} className="rounded-full bg-[#FBF8F1] px-2 py-1 text-[10px] text-[#746A55]">{label}</span>
             ))}
           </div>
         </div>
@@ -134,16 +134,16 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div>
           <div className="grid grid-cols-3 gap-2 border-b border-[#D8D1C4] px-3 py-3">
             {scene.labels.map((label) => (
-              <span key={label} className="truncate text-[9px] font-semibold text-[#746A55]">{label}</span>
+              <span key={label} className="truncate text-[10px] font-semibold text-[#746A55]">{label}</span>
             ))}
           </div>
           {["Record 01", "Record 02", "Record 03"].map((record, row) => (
             <div key={record} className="grid grid-cols-3 items-center gap-2 border-b border-[#EEE8DC] px-3 py-3 last:border-0">
-              <span className="text-[9px] font-medium text-[#403B32]">{record}</span>
+              <span className="text-[10px] font-medium text-[#403B32]">{record}</span>
               <span className="h-1.5 bg-[#F3F0E8]">
                 <span className="block h-full w-3/4 bg-[#D9BF6E]" />
               </span>
-              <span className={`justify-self-start rounded-full px-2 py-1 text-[8px] ${row === 1 ? "bg-[#FFF4D6] text-[#927000]" : "bg-[#F5F7F1] text-[#55724C]"}`}>
+              <span className={`justify-self-start rounded-full px-2 py-1 text-[10px] ${row === 1 ? "bg-[#FFF4D6] text-[#927000]" : "bg-[#F5F7F1] text-[#55724C]"}`}>
                 {row === 1 ? "Review" : "Ready"}
               </span>
             </div>
@@ -182,14 +182,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
       return (
         <div className="space-y-3 py-1">
           <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E8E2D3] bg-white px-3.5 py-2.5 shadow-[0_4px_12px_rgba(64,59,50,0.03)]">
-            <div className="flex items-center gap-2 text-[9.5px] text-[#746A55]">
+            <div className="flex items-center gap-2 text-[10px] text-[#746A55]">
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-[#927000]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
               </svg>
               <span>{scene.title} · Search by name or role</span>
             </div>
-            <span className="rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[8px] font-semibold text-[#927000]">
+            <span className="rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[10px] font-semibold text-[#927000]">
               48 staff
             </span>
           </div>
@@ -208,10 +208,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <p className="mt-2.5 truncate text-[10px] font-bold text-[#222222]">
                   {member.name}
                 </p>
-                <p className="mt-0.5 truncate text-[8px] text-[#746A55]">
+                <p className="mt-0.5 truncate text-[10px] text-[#746A55]">
                   {member.role}
                 </p>
-                <span className={`mt-2.5 rounded-full px-2 py-0.5 text-[7.5px] font-semibold ${member.pillClass}`}>
+                <span className={`mt-2.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${member.pillClass}`}>
                   {member.dept}
                 </span>
               </div>
@@ -237,7 +237,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               <span className="mt-4 text-xs font-semibold text-[#403B32] sm:text-sm">
                 {student}
               </span>
-              <span className="mt-1 text-[9px] text-[#8C8372]">Student record</span>
+              <span className="mt-1 text-[10px] text-[#8C8372]">Student record</span>
             </div>
             <span className="relative z-10 mt-5 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#927000] shadow-sm sm:mt-7">
               <Link2 aria-hidden="true" className="h-3.5 w-3.5" />
@@ -249,7 +249,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               <span className="mt-4 text-xs font-semibold text-[#403B32] sm:text-sm">
                 {guardian}
               </span>
-              <span className="mt-1 text-[9px] text-[#8C8372]">Family contact</span>
+              <span className="mt-1 text-[10px] text-[#8C8372]">Family contact</span>
             </div>
           </div>
           <div className="mt-7 flex justify-center">
@@ -266,18 +266,18 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[34rem] rounded-2xl border border-[#E8E2D3] bg-white/80 p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#EEE8DC] pb-4">
             <div>
-              <p className="text-[9px] font-semibold tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold tracking-[0.16em] text-[#927000]">
                 PLAN BUILDER
               </p>
               <p className="mt-1 text-sm font-bold text-[#403B32]">
                 {scene.title}
               </p>
             </div>
-            <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[8px] font-semibold text-[#55724C]">
+            <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[10px] font-semibold text-[#55724C]">
               Class-based
             </span>
           </div>
-          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,0.8fr)] gap-2 border-b border-[#D8D1C4] pb-2 text-[8px] font-semibold uppercase tracking-wide text-[#746A55] sm:grid-cols-[1.3fr_1fr_1fr] sm:gap-3">
+          <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,0.8fr)] gap-2 border-b border-[#D8D1C4] pb-2 text-[10px] font-semibold uppercase tracking-wide text-[#746A55] sm:grid-cols-[1.3fr_1fr_1fr] sm:gap-3">
             <span>Fee type</span>
             <span>Plan</span>
             <span>Academic year</span>
@@ -291,18 +291,18 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <span className="min-w-0 text-[10px] font-medium text-[#403B32] sm:text-xs">
                   {label}
                 </span>
-                <span className="flex items-center gap-1 text-[8px] text-[#55724C] sm:text-[9px]">
+                <span className="flex items-center gap-1 text-[10px] text-[#55724C] sm:text-[10px]">
                   <Check aria-hidden="true" className="h-3 w-3 shrink-0" />
                   Assigned
                 </span>
-                <span className="flex items-center gap-1 text-[8px] text-[#55724C] sm:text-[9px]">
+                <span className="flex items-center gap-1 text-[10px] text-[#55724C] sm:text-[10px]">
                   <Check aria-hidden="true" className="h-3 w-3 shrink-0" />
                   Linked
                 </span>
               </div>
             ))}
           </div>
-          <div className="mt-3 border-t border-[#D8D1C4] pt-3 text-center text-[9px] text-[#746A55]">
+          <div className="mt-3 border-t border-[#D8D1C4] pt-3 text-center text-[10px] text-[#746A55]">
             Fee types organized by class and academic year
           </div>
         </div>
@@ -331,14 +331,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[34rem] rounded-2xl border border-[#E8E2D3] bg-white p-4 shadow-[0_6px_18px_rgba(64,59,50,0.04)] sm:p-5">
           <div className="flex items-center justify-between gap-2 border-b border-[#EEE8DC] pb-3.5">
             <div>
-              <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 {scene.title}
               </p>
               <p className="mt-0.5 text-xs font-bold text-[#222222]">
                 Sibling Concession · 15% Tuition Waiver
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[8px] font-semibold text-[#55724C]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[10px] font-semibold text-[#55724C]">
               <Check aria-hidden="true" className="h-3 w-3" />
               {approvedLabel}
             </span>
@@ -355,7 +355,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 className="relative flex flex-col items-center text-center"
               >
                 <span
-                  className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white text-[9px] font-bold shadow-xs ${stage.badgeClass}`}
+                  className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white text-[10px] font-bold shadow-xs ${stage.badgeClass}`}
                 >
                   {index === 2 ? (
                     <Check aria-hidden="true" className="h-3.5 w-3.5" />
@@ -366,16 +366,16 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <p className="mt-2 text-[10px] font-bold text-[#222222]">
                   {stage.label}
                 </p>
-                <p className="text-[8px] text-[#746A55]">{stage.detail}</p>
+                <p className="text-[10px] text-[#746A55]">{stage.detail}</p>
               </div>
             ))}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8D79E] bg-[#FFFBF0] px-3.5 py-2.5">
-            <span className="text-[9.5px] font-semibold text-[#403B32]">
+            <span className="text-[10px] font-semibold text-[#403B32]">
               Approved concession linked to student fee record
             </span>
-            <span className="rounded-full bg-white px-2.5 py-0.5 text-[8px] font-bold text-[#927000]">
+            <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#927000]">
               Term 2 updated
             </span>
           </div>
@@ -395,14 +395,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[34rem] rounded-2xl border border-[#E8E2D3] bg-white/80 p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#EEE8DC] pb-4">
             <div>
-              <p className="text-[9px] font-semibold tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold tracking-[0.16em] text-[#927000]">
                 STAFF ATTENDANCE
               </p>
               <p className="mt-1 text-sm font-bold text-[#403B32]">
                 {scene.title}
               </p>
             </div>
-            <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[8px] font-semibold text-[#55724C]">
+            <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[10px] font-semibold text-[#55724C]">
               Today
             </span>
           </div>
@@ -412,13 +412,13 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               { label: "Check-out", time: "04:10 PM" },
             ].map(({ label, time }) => (
               <div key={label} className="rounded-xl bg-[#F8F6F0] p-3">
-                <p className="text-[8px] font-semibold uppercase tracking-wide text-[#746A55]">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#746A55]">
                   {label}
                 </p>
                 <p className="mt-2 text-base font-semibold text-[#403B32] sm:text-lg">
                   {time}
                 </p>
-                <p className="mt-1 text-[8px] text-[#55724C]">Recorded</p>
+                <p className="mt-1 text-[10px] text-[#55724C]">Recorded</p>
               </div>
             ))}
           </div>
@@ -427,7 +427,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               <p className="text-[10px] font-semibold text-[#403B32]">
                 Monthly attendance
               </p>
-              <span className="text-[8px] text-[#8C8372]">This month</span>
+              <span className="text-[10px] text-[#8C8372]">This month</span>
             </div>
             <div className="grid grid-cols-7 gap-2">
               {weekdays.map((day, index) => (
@@ -435,7 +435,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   key={`${day}-${index}`}
                   className="flex flex-col items-center gap-1.5"
                 >
-                  <span className="text-[8px] text-[#8C8372]">{day}</span>
+                  <span className="text-[10px] text-[#8C8372]">{day}</span>
                   <span
                     className={`h-2.5 w-2.5 rounded-full ${
                       attendance[index] === 3
@@ -450,7 +450,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               {scene.labels.map((label, index) => (
                 <span
                   key={label}
-                  className="inline-flex items-center gap-1.5 text-[8px] text-[#746A55]"
+                  className="inline-flex items-center gap-1.5 text-[10px] text-[#746A55]"
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${statusColors[index]}`}
@@ -472,19 +472,19 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[34rem] rounded-2xl border border-[#E8E2D3] bg-white p-4 shadow-[0_6px_18px_rgba(64,59,50,0.04)] sm:p-5">
           <div className="mb-3.5 flex items-center justify-between gap-2 border-b border-[#EEE8DC] pb-3">
             <div>
-              <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 Daily Register
               </p>
               <p className="text-xs font-bold text-[#222222]">{scene.title}</p>
             </div>
-            <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[8px] font-semibold text-[#55724C]">
+            <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[10px] font-semibold text-[#55724C]">
               Class 8A · Today
             </span>
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-xl bg-[#F5F7F1] px-3 py-2.5">
-              <p className="text-[8px] font-semibold text-[#55724C]">
+              <p className="text-[10px] font-semibold text-[#55724C]">
                 {presentLabel}
               </p>
               <p className="mt-0.5 text-sm font-bold text-[#222222]">
@@ -492,7 +492,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               </p>
             </div>
             <div className="rounded-xl bg-[#FDF2EC] px-3 py-2.5">
-              <p className="text-[8px] font-semibold text-[#B85D3B]">
+              <p className="text-[10px] font-semibold text-[#B85D3B]">
                 {absentLabel}
               </p>
               <p className="mt-0.5 text-sm font-bold text-[#B85D3B]">
@@ -500,7 +500,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               </p>
             </div>
             <div className="rounded-xl bg-[#FFF4D6] px-3 py-2.5">
-              <p className="truncate text-[8px] font-semibold text-[#927000]">
+              <p className="truncate text-[10px] font-semibold text-[#927000]">
                 {trendLabel}
               </p>
               <p className="mt-0.5 text-sm font-bold text-[#222222]">
@@ -510,7 +510,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           </div>
 
           <div className="mt-3 rounded-xl bg-[#F8F6F0] px-3 py-2.5">
-            <div className="mb-2 flex items-center justify-between text-[8px]">
+            <div className="mb-2 flex items-center justify-between text-[10px]">
               <span className="font-semibold uppercase tracking-wide text-[#746A55]">
                 2-week pattern
               </span>
@@ -519,7 +519,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
             <div className="grid grid-cols-10 gap-1.5">
               {days.map((day, index) => (
                 <div key={`${day}-${index}`} className="flex flex-col items-center gap-1">
-                  <span className="text-[7.5px] text-[#8C8372]">{day}</span>
+                  <span className="text-[10px] text-[#8C8372]">{day}</span>
                   <m.span
                     initial={{ scale: 0, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
@@ -540,14 +540,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
 
           <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[#F3D3C4] bg-[#FDF7F4] px-3 py-2.5">
             <div className="min-w-0">
-              <p className="text-[8.5px] font-bold text-[#B85D3B]">
+              <p className="text-[10px] font-bold text-[#B85D3B]">
                 Absence alert &amp; note saved
               </p>
-              <p className="truncate text-[9px] text-[#57534E]">
+              <p className="truncate text-[10px] text-[#57534E]">
                 Parent notified · Medical leave note attached
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[7.5px] font-semibold text-[#B85D3B]">
+            <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#B85D3B]">
               2 notes
             </span>
           </div>
@@ -579,14 +579,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="py-1">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 {scene.title}
               </p>
               <p className="text-xs font-bold text-[#222222]">
                 <CountUp to={86} suffix="%" durationMs={900} /> {collectedLabel} · 14% {pendingLabel}
               </p>
             </div>
-            <div className="flex items-center gap-3 text-[8.5px] text-[#746A55]">
+            <div className="flex items-center gap-3 text-[10px] text-[#746A55]">
               <span className="inline-flex items-center gap-1">
                 <span className="h-2 w-2 rounded-full bg-[#E0B100]" />
                 {collectedLabel}
@@ -662,13 +662,13 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
             {reminders.map((row) => (
               <div
                 key={row.item}
-                className="flex items-center justify-between gap-2 text-[9.5px]"
+                className="flex items-center justify-between gap-2 text-[10px]"
               >
                 <span className="inline-flex items-center gap-2 font-medium text-[#403B32]">
                   <Bell aria-hidden="true" className="h-3.5 w-3.5 text-[#927000]" />
                   {row.item}
                 </span>
-                <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[8px] font-semibold ${row.badgeClass}`}>
+                <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${row.badgeClass}`}>
                   {row.badge}
                 </span>
               </div>
@@ -681,14 +681,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
       return (
         <div>
           <div className="grid grid-cols-4 border-b border-[#D8D1C4]">
-            <span className="p-2 text-[8px] text-[#8C8372]">TIME</span>
-            {scene.labels.map((label) => <span key={label} className="truncate p-2 text-[8px] font-semibold text-[#746A55]">{label}</span>)}
+            <span className="p-2 text-[10px] text-[#8C8372]">TIME</span>
+            {scene.labels.map((label) => <span key={label} className="truncate p-2 text-[10px] font-semibold text-[#746A55]">{label}</span>)}
           </div>
           {["09:00", "10:00", "11:00", "12:00"].map((time, row) => (
             <div key={time} className="grid grid-cols-4 border-b border-[#EEE8DC] last:border-0">
-              <span className="p-2 text-[8px] text-[#8C8372]">{time}</span>
+              <span className="p-2 text-[10px] text-[#8C8372]">{time}</span>
               {scene.labels.map((label, column) => (
-                <span key={`${label}-${time}`} className={`m-1 border-l-2 p-2 text-[7px] ${row === column ? "border-[#D9BF6E] bg-[#FFF4D6]" : "border-transparent text-[#8C8372]"}`}>
+                <span key={`${label}-${time}`} className={`m-1 border-l-2 p-2 text-[10px] ${row === column ? "border-[#D9BF6E] bg-[#FFF4D6]" : "border-transparent text-[#8C8372]"}`}>
                   {row === column ? label : ""}
                 </span>
               ))}
@@ -704,14 +704,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
             <span aria-hidden="true" className="absolute left-4 right-4 top-4 h-px bg-[#D8C78D]" />
             {scene.labels.map((label, index) => (
               <div key={label} className="relative flex w-1/3 flex-col items-center text-center">
-                <span className={`flex h-8 w-8 items-center justify-center rounded-full border-2 text-[9px] font-bold ${index === 2 ? "border-[#D8D1C4] bg-white text-[#8C8372]" : "border-[#E0B100] bg-[#FFF4D6] text-[#927000]"}`}>
+                <span className={`flex h-8 w-8 items-center justify-center rounded-full border-2 text-[10px] font-bold ${index === 2 ? "border-[#D8D1C4] bg-white text-[#8C8372]" : "border-[#E0B100] bg-[#FFF4D6] text-[#927000]"}`}>
                   {index === 2 ? "03" : "0" + (index + 1)}
                 </span>
-                <span className="mt-3 text-[9px] font-medium text-[#57534E]">{label}</span>
+                <span className="mt-3 text-[10px] font-medium text-[#57534E]">{label}</span>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-center text-[9px] font-medium tracking-wide text-[#746A55]">A clear path from request to completion</p>
+          <p className="mt-6 text-center text-[10px] font-medium tracking-wide text-[#746A55]">A clear path from request to completion</p>
         </div>
       );
     case "map": {
@@ -725,10 +725,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="space-y-6 py-1">
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 {scene.title}
               </span>
-              <span className="text-[8px] font-medium text-[#746A55]">
+              <span className="text-[10px] font-medium text-[#746A55]">
                 3 stops · Daily route
               </span>
             </div>
@@ -772,7 +772,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           </div>
 
           <div className="border-t border-[#D8D1C4] pt-4">
-            <div className="grid grid-cols-[0.9fr_1.1fr_1fr] gap-2 border-b border-[#D8D1C4] pb-2 text-[8px] font-semibold uppercase tracking-wider text-[#746A55]">
+            <div className="grid grid-cols-[0.9fr_1.1fr_1fr] gap-2 border-b border-[#D8D1C4] pb-2 text-[10px] font-semibold uppercase tracking-wider text-[#746A55]">
               <span>Bus</span>
               <span>Driver</span>
               <span>Stop focus</span>
@@ -789,7 +789,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <span className="truncate text-[10px] text-[#57534E] sm:text-xs">
                   {row.driver}
                 </span>
-                <span className="truncate text-[9px] font-medium text-[#927000] sm:text-[10px]">
+                <span className="truncate text-[10px] font-medium text-[#927000] sm:text-[10px]">
                   {row.route}
                 </span>
               </div>
@@ -806,7 +806,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           <div className="flex flex-col justify-between rounded-2xl border border-[#E2CFA0] bg-gradient-to-br from-[#FFFBF0] via-[#FFF6DC] to-[#FCEED0] p-4">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[#927000]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#927000]">
                   RFID Smart Card
                 </p>
                 <p className="mt-0.5 text-xs font-bold text-[#403B32]">
@@ -832,24 +832,24 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <p className="text-[10px] font-semibold text-[#403B32]">
                   Student Pass #204
                 </p>
-                <p className="text-[8px] text-[#746A55]">
+                <p className="text-[10px] text-[#746A55]">
                   RFID tag verified
                 </p>
               </div>
-              <span className="rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[8px] font-semibold text-[#55724C]">
+              <span className="rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[10px] font-semibold text-[#55724C]">
                 Synced
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-xl bg-white/70 px-2.5 py-2">
-                <p className="text-[8px] font-medium text-[#8C8372]">Boarded</p>
+                <p className="text-[10px] font-medium text-[#8C8372]">Boarded</p>
                 <p className="mt-0.5 text-[10px] font-bold text-[#927000]">
                   07:52 AM
                 </p>
               </div>
               <div className="rounded-xl bg-white/70 px-2.5 py-2">
-                <p className="text-[8px] font-medium text-[#8C8372]">Dropped</p>
+                <p className="text-[10px] font-medium text-[#8C8372]">Dropped</p>
                 <p className="mt-0.5 text-[10px] font-bold text-[#55724C]">
                   08:26 AM
                 </p>
@@ -864,13 +864,13 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   <BusGlyph />
                 </span>
                 <div>
-                  <p className="text-[11px] font-bold text-[#403B32]">
+                  <p className="text-xs font-bold text-[#403B32]">
                     {vehicleLabel}
                   </p>
-                  <p className="text-[8px] text-[#746A55]">{statusLabel}</p>
+                  <p className="text-[10px] text-[#746A55]">{statusLabel}</p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[8px] font-semibold text-[#55724C]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[10px] font-semibold text-[#55724C]">
                 <m.span
                   animate={{ scale: [1, 1.35, 1], opacity: [1, 0.45, 1] }}
                   transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
@@ -881,7 +881,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
             </div>
 
             <div className="rounded-xl bg-white p-3">
-              <div className="flex items-center justify-between text-[9px]">
+              <div className="flex items-center justify-between text-[10px]">
                 <span className="font-medium text-[#746A55]">{nextStopLabel}</span>
                 <span className="font-bold text-[#927000]">4 min</span>
               </div>
@@ -895,7 +895,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   className="h-full w-2/3 rounded-full bg-[#E0B100]"
                 />
               </div>
-              <div className="mt-1.5 flex justify-between text-[8px] text-[#8C8372]">
+              <div className="mt-1.5 flex justify-between text-[10px] text-[#8C8372]">
                 <span>Departed 07:30</span>
                 <span>ETA 08:05</span>
               </div>
@@ -903,14 +903,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
 
             <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2.5">
               <div>
-                <p className="text-[8px] uppercase tracking-wide text-[#8C8372]">
+                <p className="text-[10px] uppercase tracking-wide text-[#8C8372]">
                   Onboard count
                 </p>
-                <p className="text-[11px] font-bold text-[#403B32]">
+                <p className="text-xs font-bold text-[#403B32]">
                   18 / 20 students
                 </p>
               </div>
-              <span className="rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[8px] font-semibold text-[#927000]">
+              <span className="rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[10px] font-semibold text-[#927000]">
                 RFID active
               </span>
             </div>
@@ -955,14 +955,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           <div className="overflow-hidden rounded-[1.25rem] bg-[#FBF8F1] p-3">
             <div className="mb-3 flex items-center justify-between border-b border-[#E8E2D3] pb-2">
               <div className="flex items-center gap-1.5">
-                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#222222] text-[8px] font-bold text-[#F3C844]">
+                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#222222] text-[10px] font-bold text-[#F3C844]">
                   8am
                 </span>
-                <span className="text-[9px] font-bold tracking-wide text-[#222222]">
+                <span className="text-[10px] font-bold tracking-wide text-[#222222]">
                   {scene.title}
                 </span>
               </div>
-              <span className="text-[8px] font-semibold text-[#746A55]">
+              <span className="text-[10px] font-semibold text-[#746A55]">
                 07:56 AM
               </span>
             </div>
@@ -980,18 +980,18 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                       >
                         <Bell aria-hidden="true" className="h-2.5 w-2.5" />
                       </span>
-                      <span className={`rounded-full px-1.5 py-0.5 text-[7px] font-semibold ${item.pillClass}`}>
+                      <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${item.pillClass}`}>
                         {item.tag}
                       </span>
                     </div>
-                    <span className="text-[7.5px] font-medium text-[#8C8372]">
+                    <span className="text-[10px] font-medium text-[#8C8372]">
                       {item.time}
                     </span>
                   </div>
                   <p className="mt-1.5 text-[10px] font-bold text-[#222222]">
                     {item.title}
                   </p>
-                  <p className="mt-0.5 text-[8.5px] leading-snug text-[#57534E]">
+                  <p className="mt-0.5 text-[10px] leading-snug text-[#57534E]">
                     {item.body}
                   </p>
                 </div>
@@ -1029,10 +1029,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           <div className="flex flex-col justify-between rounded-2xl border border-[#E8E2D3] bg-white/90 p-3">
             <div className="flex items-center justify-between border-b border-[#EEE8DC] pb-2">
               <div>
-                <p className="text-[8px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                   Audience
                 </p>
-                <p className="text-[11px] font-bold text-[#403B32]">
+                <p className="text-xs font-bold text-[#403B32]">
                   Select scope
                 </p>
               </div>
@@ -1062,15 +1062,15 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                     }`}
                   />
                   <div className="min-w-0">
-                    <p className="text-[9.5px] font-bold text-[#403B32]">
+                    <p className="text-[10px] font-bold text-[#403B32]">
                       {item.label}
                     </p>
-                    <p className="truncate text-[7.5px] text-[#746A55]">
+                    <p className="truncate text-[10px] text-[#746A55]">
                       {item.scope}
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 rounded-full px-1.5 py-0.5 text-[7.5px] font-semibold ${
+                    className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
                       item.active
                         ? "bg-[#FFF4D6] text-[#927000]"
                         : "bg-white text-[#746A55]"
@@ -1087,38 +1087,38 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
             <div>
               <div className="flex items-center justify-between gap-2 border-b border-[#EEE8DC] pb-2">
                 <div className="min-w-0">
-                  <p className="text-[8px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                     {scene.title}
                   </p>
-                  <p className="truncate text-[11px] font-bold text-[#403B32]">
+                  <p className="truncate text-xs font-bold text-[#403B32]">
                     Science Exhibition Notice
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[7.5px] font-semibold text-[#55724C]">
+                <span className="shrink-0 rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[10px] font-semibold text-[#55724C]">
                   Ready
                 </span>
               </div>
 
               <div className="mt-2.5 rounded-xl bg-[#F8F6F0] p-2.5">
                 <div className="mb-1.5 flex flex-wrap items-center gap-1">
-                  <span className="rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[7.5px] font-semibold text-[#927000]">
+                  <span className="rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[10px] font-semibold text-[#927000]">
                     To: {classLabel}
                   </span>
-                  <span className="rounded-full bg-white px-2 py-0.5 text-[7.5px] text-[#746A55]">
+                  <span className="rounded-full bg-white px-2 py-0.5 text-[10px] text-[#746A55]">
                     App + Board
                   </span>
                 </div>
-                <p className="text-[9px] leading-snug text-[#57534E]">
+                <p className="text-[10px] leading-snug text-[#57534E]">
                   Submissions open Monday at 9:00 AM in the main hall. Parents are invited from 2:00 PM.
                 </p>
               </div>
             </div>
 
             <div className="mt-2.5 flex items-center justify-between gap-2">
-              <span className="text-[7.5px] font-medium text-[#8C8372]">
+              <span className="text-[10px] font-medium text-[#8C8372]">
                 180 families
               </span>
-              <span className="inline-flex items-center gap-1 rounded-lg bg-[#F3C844] px-2.5 py-1 text-[8.5px] font-bold text-[#222222]">
+              <span className="inline-flex items-center gap-1 rounded-lg bg-[#F3C844] px-2.5 py-1 text-[10px] font-bold text-[#222222]">
                 <Send aria-hidden="true" className="h-2.5 w-2.5" />
                 Publish
               </span>
@@ -1132,16 +1132,16 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="space-y-2 py-2">
           <div className="mb-3 flex items-center justify-between">
             <span className="text-[10px] font-semibold text-[#403B32]">{scene.title}</span>
-            <span className="text-[8px] text-[#8C8372]">Recent</span>
+            <span className="text-[10px] text-[#8C8372]">Recent</span>
           </div>
           {scene.labels.map((label, index) => (
             <div key={label} className="flex items-center gap-3 border-b border-[#EEE8DC] py-3 last:border-0">
               <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${index === 2 ? "bg-[#A8C19A]" : "bg-[#E0B100]"}`} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[9px] font-semibold text-[#403B32]">{label}</span>
+                <span className="block truncate text-[10px] font-semibold text-[#403B32]">{label}</span>
                 <span className="mt-1 block h-1 w-3/4 rounded-full bg-[#EEE8DC]" />
               </span>
-              <span className="text-[8px] text-[#8C8372]">{["Now", "1m", "3m"][index]}</span>
+              <span className="text-[10px] text-[#8C8372]">{["Now", "1m", "3m"][index]}</span>
             </div>
           ))}
         </div>
@@ -1151,12 +1151,12 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto w-full max-w-[19rem] rounded-[1.5rem] border-[5px] border-[#302D29] bg-white p-2 shadow-lg">
           <div className="overflow-hidden rounded-[1.1rem] bg-[#F8F6F0]">
             <div className="flex items-center justify-between bg-white px-3 py-2.5">
-              <span className="text-[9px] font-bold text-[#403B32]">8am SMS</span>
+              <span className="text-[10px] font-bold text-[#403B32]">8am SMS</span>
               <span className="h-2 w-2 rounded-full bg-[#A8C19A]" />
             </div>
             <div className="space-y-2 p-3">
               {scene.labels.map((label, index) => (
-                <div key={label} className={`max-w-[85%] rounded-xl px-3 py-2 text-[8px] leading-relaxed ${index === 1 ? "ml-auto bg-[#E3EEDC] text-[#3F5C36]" : "bg-white text-[#57534E]"}`}>
+                <div key={label} className={`max-w-[85%] rounded-xl px-3 py-2 text-[10px] leading-relaxed ${index === 1 ? "ml-auto bg-[#E3EEDC] text-[#3F5C36]" : "bg-white text-[#57534E]"}`}>
                   {label}
                 </div>
               ))}
@@ -1189,7 +1189,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[34rem] rounded-2xl border border-[#E8E2D3] bg-white p-4 shadow-[0_6px_18px_rgba(64,59,50,0.04)] sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#EEE8DC] pb-3">
             <div>
-              <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 Institution Forms
               </p>
               <p className="text-xs font-bold text-[#222222]">{scene.title}</p>
@@ -1198,7 +1198,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               {["Text", "Choice", "Consent"].map((type) => (
                 <span
                   key={type}
-                  className="rounded-full bg-[#F8F6F0] px-2 py-0.5 text-[7.5px] font-medium text-[#746A55]"
+                  className="rounded-full bg-[#F8F6F0] px-2 py-0.5 text-[10px] font-medium text-[#746A55]"
                 >
                   {type}
                 </span>
@@ -1217,11 +1217,11 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[8.5px] font-semibold uppercase tracking-wide text-[#746A55]">
+                  <span className="text-[10px] font-semibold uppercase tracking-wide text-[#746A55]">
                     {field.label}
                   </span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[7.5px] font-semibold ${
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                       field.required
                         ? "bg-[#FFF4D6] text-[#927000]"
                         : "bg-white text-[#8C8372]"
@@ -1238,10 +1238,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           </div>
 
           <div className="mt-3.5 flex items-center justify-between gap-2">
-            <span className="text-[8.5px] text-[#8C8372]">
+            <span className="text-[10px] text-[#8C8372]">
               Tailored for institution processes
             </span>
-            <span className="rounded-lg bg-[#222222] px-3.5 py-1.5 text-[8.5px] font-bold text-[#F3C844]">
+            <span className="rounded-lg bg-[#222222] px-3.5 py-1.5 text-[10px] font-bold text-[#F3C844]">
               {submitLabel}
             </span>
           </div>
@@ -1281,7 +1281,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="py-1">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 {scene.title}
               </p>
               <p className="text-xs font-bold text-[#222222]">
@@ -1289,13 +1289,13 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1">
-              <span className="rounded-full bg-[#222222] px-2.5 py-1 text-[8px] font-semibold text-[#F3C844]">
+              <span className="rounded-full bg-[#222222] px-2.5 py-1 text-[10px] font-semibold text-[#F3C844]">
                 All
               </span>
               {scene.labels.map((label) => (
                 <span
                   key={label}
-                  className="rounded-full bg-[#F8F6F0] px-2 py-1 text-[8px] font-medium text-[#746A55]"
+                  className="rounded-full bg-[#F8F6F0] px-2 py-1 text-[10px] font-medium text-[#746A55]"
                 >
                   {label}
                 </span>
@@ -1304,7 +1304,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           </div>
 
           <div className="border-t border-[#D8D1C4]">
-            <div className="grid grid-cols-[1.2fr_1fr_auto] gap-2 border-b border-[#D8D1C4] py-2 text-[8px] font-semibold uppercase tracking-wider text-[#8C8372]">
+            <div className="grid grid-cols-[1.2fr_1fr_auto] gap-2 border-b border-[#D8D1C4] py-2 text-[10px] font-semibold uppercase tracking-wider text-[#8C8372]">
               <span>Form</span>
               <span>Respondent</span>
               <span>Status</span>
@@ -1317,10 +1317,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <span className="truncate text-[10px] font-semibold text-[#222222]">
                   {item.form}
                 </span>
-                <span className="truncate text-[9px] text-[#746A55]">
+                <span className="truncate text-[10px] text-[#746A55]">
                   {item.sender}
                 </span>
-                <span className={`rounded-full px-2 py-0.5 text-[8px] font-semibold ${item.pillClass}`}>
+                <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${item.pillClass}`}>
                   {item.status}
                 </span>
               </div>
@@ -1341,14 +1341,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[34rem] rounded-2xl border border-[#E8E2D3] bg-white p-4 shadow-[0_6px_18px_rgba(64,59,50,0.04)] sm:p-5">
           <div className="mb-3.5 flex items-center justify-between gap-2 border-b border-[#EEE8DC] pb-3">
             <div>
-              <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 Admission Enquiry
               </p>
               <p className="mt-0.5 text-sm font-bold text-[#403B32]">
                 {scene.title}
               </p>
             </div>
-            <span className="rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[8px] font-semibold text-[#927000]">
+            <span className="rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[10px] font-semibold text-[#927000]">
               New lead
             </span>
           </div>
@@ -1360,7 +1360,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 className="flex items-center justify-between gap-3 rounded-xl border border-[#EEE8DC] bg-[#FBF8F1]/70 px-3 py-2.5"
               >
                 <div className="min-w-0">
-                  <p className="text-[8px] font-semibold uppercase tracking-wide text-[#8C8372]">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8C8372]">
                     {field.label}
                   </p>
                   <p className="mt-0.5 truncate text-[10.5px] font-semibold text-[#403B32]">
@@ -1368,7 +1368,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   </p>
                 </div>
                 {index === 2 && (
-                  <span className="shrink-0 rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[8px] font-semibold text-[#927000]">
+                  <span className="shrink-0 rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[10px] font-semibold text-[#927000]">
                     Class selected
                   </span>
                 )}
@@ -1377,10 +1377,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           </div>
 
           <div className="mt-3.5 flex items-center justify-between gap-2 pt-1">
-            <span className="text-[8.5px] font-medium text-[#746A55]">
+            <span className="text-[10px] font-medium text-[#746A55]">
               Contact details linked to admissions
             </span>
-            <span className="rounded-lg bg-[#F3C844] px-3.5 py-1.5 text-[9px] font-bold text-[#222222]">
+            <span className="rounded-lg bg-[#F3C844] px-3.5 py-1.5 text-[10px] font-bold text-[#222222]">
               Save enquiry
             </span>
           </div>
@@ -1404,23 +1404,23 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               </span>
               <div>
                 <p className="text-xs font-bold text-[#222222]">Aanya Nair</p>
-                <p className="text-[8.5px] text-[#746A55]">
+                <p className="text-[10px] text-[#746A55]">
                   {scene.title} · #2026-114
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#222222] px-2.5 py-1 text-[8px] font-semibold text-[#F3C844]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#222222] px-2.5 py-1 text-[10px] font-semibold text-[#F3C844]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#F3C844]" />
               {joinedLabel}
             </span>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8D79E] bg-[#FFFBF0] px-3 py-2">
-            <span className="inline-flex items-center gap-1.5 text-[9px] font-semibold text-[#927000]">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#927000]">
               <Link2 aria-hidden="true" className="h-3.5 w-3.5" />
               Linked from Enquiry #ENQ-042
             </span>
-            <span className="text-[8px] font-medium text-[#746A55]">
+            <span className="text-[10px] font-medium text-[#746A55]">
               Converted in 4 days
             </span>
           </div>
@@ -1434,7 +1434,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 }`}
               >
                 <div>
-                  <p className="text-[8px] font-semibold uppercase tracking-wide text-[#8C8372]">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8C8372]">
                     {item.label}
                   </p>
                   <p className="mt-0.5 text-[10.5px] font-semibold text-[#403B32]">
@@ -1442,7 +1442,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   </p>
                 </div>
                 {index === 2 && (
-                  <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[8px] font-semibold text-[#927000]">
+                  <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#927000]">
                     Follow-up ready
                   </span>
                 )}
@@ -1464,13 +1464,13 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <PhoneCall aria-hidden="true" className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                   AI Voice Call
                 </p>
                 <p className="text-xs font-bold text-[#222222]">{scene.title}</p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[8px] font-semibold text-[#927000]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[10px] font-semibold text-[#927000]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#E0B100]" />
               {callPlacedLabel} · 09:15 AM
             </span>
@@ -1482,11 +1482,11 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <p className="text-[10px] font-bold text-[#222222]">
                   Absentee Enquiry · Grade 4
                 </p>
-                <p className="text-[8.5px] text-[#746A55]">
+                <p className="text-[10px] text-[#746A55]">
                   Automated call with guardian
                 </p>
               </div>
-              <span className="rounded-full bg-[#F8F6F0] px-2 py-0.5 text-[8px] font-semibold text-[#57534E]">
+              <span className="rounded-full bg-[#F8F6F0] px-2 py-0.5 text-[10px] font-semibold text-[#57534E]">
                 01:12
               </span>
             </div>
@@ -1500,14 +1500,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               className="my-3 h-9 w-full"
             />
 
-            <p className="rounded-lg bg-[#FFFBF0] px-3 py-2 text-[9px] italic text-[#57534E]">
+            <p className="rounded-lg bg-[#FFFBF0] px-3 py-2 text-[10px] italic text-[#57534E]">
               &ldquo;Parent confirmed student has a mild fever and will return Thursday.&rdquo;
             </p>
           </div>
 
           <div className="mt-3 grid grid-cols-2 gap-2.5">
             <div className="rounded-xl border border-[#EEE8DC] bg-white px-3 py-2.5">
-              <p className="text-[8px] font-semibold uppercase tracking-wide text-[#8C8372]">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8C8372]">
                 {feedbackLabel}
               </p>
               <p className="mt-0.5 text-[10px] font-bold text-[#55724C]">
@@ -1515,7 +1515,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               </p>
             </div>
             <div className="rounded-xl border border-[#EEE8DC] bg-white px-3 py-2.5">
-              <p className="text-[8px] font-semibold uppercase tracking-wide text-[#8C8372]">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8C8372]">
                 {followUpLabel}
               </p>
               <p className="mt-0.5 inline-flex items-center gap-1 text-[10px] font-bold text-[#222222]">
@@ -1567,14 +1567,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="py-1">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 Enquiry Status
               </p>
               <p className="mt-0.5 text-xs font-bold text-[#222222]">
                 {scene.title}
               </p>
             </div>
-            <span className="rounded-full border border-[#E8DEC0] bg-[#FFFDF7] px-2.5 py-0.5 text-[8px] font-semibold text-[#927000]">
+            <span className="rounded-full border border-[#E8DEC0] bg-[#FFFDF7] px-2.5 py-0.5 text-[10px] font-semibold text-[#927000]">
               28 enquiries
             </span>
           </div>
@@ -1594,7 +1594,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 className="relative flex flex-col items-center text-center"
               >
                 <span
-                  className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 text-[9.5px] font-bold ${step.nodeClass}`}
+                  className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 text-[10px] font-bold ${step.nodeClass}`}
                 >
                   {index === 3 ? (
                     <Check aria-hidden="true" className="h-3.5 w-3.5" />
@@ -1605,9 +1605,9 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <p className="mt-2 text-[10px] font-bold text-[#222222]">
                   {step.label}
                 </p>
-                <p className="mt-0.5 text-[8px] text-[#746A55]">{step.note}</p>
+                <p className="mt-0.5 text-[10px] text-[#746A55]">{step.note}</p>
                 {step.active && (
-                  <span className="mt-1.5 rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[7.5px] font-semibold text-[#927000]">
+                  <span className="mt-1.5 rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[10px] font-semibold text-[#927000]">
                     In progress
                   </span>
                 )}
@@ -1615,11 +1615,11 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
             ))}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EEE8DC] pt-3 text-[8.5px]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EEE8DC] pt-3 text-[10px]">
             <span className="text-[#746A55]">
               Latest: <strong className="font-semibold text-[#222222]">Nair Family · Grade 2</strong> → <strong className="font-semibold text-[#927000]">Joined</strong>
             </span>
-            <span className="rounded-full bg-[#FBF8F1] px-2 py-0.5 text-[8px] font-semibold text-[#403B32]">
+            <span className="rounded-full bg-[#FBF8F1] px-2 py-0.5 text-[10px] font-semibold text-[#403B32]">
               Synced
             </span>
           </div>
@@ -1659,13 +1659,13 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <BookOpen aria-hidden="true" className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                   Syllabus &amp; Chapters
                 </p>
                 <p className="text-xs font-bold text-[#222222]">{scene.title}</p>
               </div>
             </div>
-            <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[8px] font-semibold text-[#55724C]">
+            <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[10px] font-semibold text-[#55724C]">
               Grade 7 · Science
             </span>
           </div>
@@ -1688,10 +1688,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                     <p className="truncate text-[10px] font-bold text-[#222222]">
                       {chapter.unit}: {chapter.topic}
                     </p>
-                    <p className="text-[8px] text-[#746A55]">{chapter.meta}</p>
+                    <p className="text-[10px] text-[#746A55]">{chapter.meta}</p>
                   </div>
                 </div>
-                <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[8px] font-semibold text-[#927000]">
+                <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#927000]">
                   {chapter.badge}
                 </span>
               </div>
@@ -1729,14 +1729,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="py-1">
           <div className="mb-3.5 flex items-center justify-between gap-2">
             <div>
-              <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 {scene.title}
               </p>
               <p className="text-xs font-bold text-[#222222]">
                 Week 06 · Ecosystems Unit
               </p>
             </div>
-            <span className="rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[8px] font-semibold text-[#927000]">
+            <span className="rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[10px] font-semibold text-[#927000]">
               45 min session
             </span>
           </div>
@@ -1761,9 +1761,9 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   <p className="text-[10.5px] font-bold text-[#222222]">
                     {stage.step} · {stage.title}
                   </p>
-                  <p className="text-[8.5px] text-[#746A55]">{stage.detail}</p>
+                  <p className="text-[10px] text-[#746A55]">{stage.detail}</p>
                 </div>
-                <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[8px] font-semibold text-[#57534E]">
+                <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#57534E]">
                   {stage.time}
                 </span>
               </div>
@@ -1799,12 +1799,12 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[34rem] rounded-2xl border border-[#E8E2D3] bg-white p-4 shadow-[0_6px_18px_rgba(64,59,50,0.04)] sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 Digital Assignment
               </p>
               <p className="text-xs font-bold text-[#222222]">{scene.title}</p>
             </div>
-            <span className="rounded-full bg-[#222222] px-2.5 py-1 text-[8px] font-semibold text-[#F3C844]">
+            <span className="rounded-full bg-[#222222] px-2.5 py-1 text-[10px] font-semibold text-[#F3C844]">
               26 / 30 {submittedLabel}
             </span>
           </div>
@@ -1823,11 +1823,11 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   <p className="truncate text-[10px] font-bold text-[#222222]">
                     {item.student}
                   </p>
-                  <p className="truncate text-[8px] text-[#746A55]">
+                  <p className="truncate text-[10px] text-[#746A55]">
                     {item.file}
                   </p>
                 </div>
-                <span className={`shrink-0 rounded-full px-2 py-0.5 text-[8px] font-semibold ${item.pillClass}`}>
+                <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${item.pillClass}`}>
                   {item.status}
                 </span>
               </div>
@@ -1848,12 +1848,12 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[34rem] rounded-2xl border border-[#E8E2D3] bg-[#FBF8F1]/80 p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2 border-b border-[#E8E2D3] pb-3">
             <div>
-              <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 Worksheet &amp; Quiz
               </p>
               <p className="text-xs font-bold text-[#222222]">{scene.title}</p>
             </div>
-            <span className="rounded-full bg-white px-2.5 py-1 text-[8px] font-semibold text-[#746A55]">
+            <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[#746A55]">
               {questionLabel} 2 of 5
             </span>
           </div>
@@ -1872,7 +1872,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                       : "border-[#EEE8DC] bg-[#FCFBF8]"
                   }`}
                 >
-                  <span className="text-[9.5px] font-medium text-[#403B32]">
+                  <span className="text-[10px] font-medium text-[#403B32]">
                     {opt.text}
                   </span>
                   {opt.selected ? (
@@ -1889,13 +1889,13 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
 
           <div className="mt-3 grid grid-cols-2 gap-2">
             <div className="rounded-xl bg-white px-3 py-2">
-              <p className="text-[8px] text-[#8C8372]">{responseLabel}</p>
+              <p className="text-[10px] text-[#8C8372]">{responseLabel}</p>
               <p className="text-[10px] font-bold text-[#55724C]">
                 Recorded automatically
               </p>
             </div>
             <div className="rounded-xl bg-white px-3 py-2">
-              <p className="text-[8px] text-[#8C8372]">{scoreLabel}</p>
+              <p className="text-[10px] text-[#8C8372]">{scoreLabel}</p>
               <p className="text-[10px] font-bold text-[#927000]">
                 4 / 5 · 80%
               </p>
@@ -1912,10 +1912,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="grid items-stretch gap-3 sm:grid-cols-2">
           <div className="flex flex-col justify-between rounded-2xl border border-[#E8E2D3] bg-white p-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 Syllabus
               </p>
-              <span className="rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[8px] font-semibold text-[#55724C]">
+              <span className="rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[10px] font-semibold text-[#55724C]">
                 {completedLabel}
               </span>
             </div>
@@ -1944,23 +1944,23 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               </svg>
               <div>
                 <p className="text-xs font-bold text-[#222222]">11 of 14</p>
-                <p className="text-[8.5px] text-[#746A55]">
+                <p className="text-[10px] text-[#746A55]">
                   {chaptersLabel} finished
                 </p>
               </div>
             </div>
 
-            <div className="rounded-lg bg-[#F8F6F0] px-2.5 py-1.5 text-[8px] font-medium text-[#57534E]">
+            <div className="rounded-lg bg-[#F8F6F0] px-2.5 py-1.5 text-[10px] font-medium text-[#57534E]">
               Term 2 syllabus on schedule
             </div>
           </div>
 
           <div className="flex flex-col justify-between rounded-2xl border border-[#E2CFA0] bg-gradient-to-br from-[#FFFBF0] to-[#FFF4D6] p-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 English {practiceLabel}
               </p>
-              <span className="rounded-full bg-white px-2 py-0.5 text-[8px] font-semibold text-[#927000]">
+              <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#927000]">
                 Daily session
               </span>
             </div>
@@ -1977,14 +1977,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 highlightRange={[3, 6]}
                 className="my-2 h-7 w-full"
               />
-              <p className="text-[8px] text-[#746A55]">
+              <p className="text-[10px] text-[#746A55]">
                 Pronunciation &amp; fluency check
               </p>
             </div>
 
-            <div className="flex items-center justify-between text-[8.5px] font-semibold text-[#403B32]">
+            <div className="flex items-center justify-between text-[10px] font-semibold text-[#403B32]">
               <span>15 min session</span>
-              <span className="rounded-full bg-[#222222] px-2 py-0.5 text-[7.5px] text-[#F3C844]">
+              <span className="rounded-full bg-[#222222] px-2 py-0.5 text-[10px] text-[#F3C844]">
                 5-day streak
               </span>
             </div>
@@ -2004,17 +2004,17 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[34rem] rounded-2xl border border-[#E8E2D3] bg-white p-4 shadow-[0_6px_18px_rgba(64,59,50,0.04)] sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#EEE8DC] pb-3">
             <div>
-              <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 Exam Configuration
               </p>
               <p className="text-xs font-bold text-[#222222]">{scene.title}</p>
             </div>
-            <span className="rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[8px] font-semibold text-[#927000]">
+            <span className="rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[10px] font-semibold text-[#927000]">
               Term 1
             </span>
           </div>
 
-          <div className="grid grid-cols-[1.2fr_1fr_0.6fr_0.6fr] gap-2 border-b border-[#D8D1C4] pb-2 text-[8px] font-semibold uppercase tracking-wide text-[#746A55]">
+          <div className="grid grid-cols-[1.2fr_1fr_0.6fr_0.6fr] gap-2 border-b border-[#D8D1C4] pb-2 text-[10px] font-semibold uppercase tracking-wide text-[#746A55]">
             <span>{subjectLabel}</span>
             <span>{examLabel}</span>
             <span>Max {marksLabel}</span>
@@ -2030,13 +2030,13 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <span className="truncate text-[10px] font-bold text-[#222222]">
                   {row.subject}
                 </span>
-                <span className="truncate text-[9px] text-[#746A55]">
+                <span className="truncate text-[10px] text-[#746A55]">
                   {row.exam}
                 </span>
-                <span className="text-[9.5px] font-semibold text-[#403B32]">
+                <span className="text-[10px] font-semibold text-[#403B32]">
                   {row.max}
                 </span>
-                <span className="inline-flex w-fit rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[8px] font-semibold text-[#55724C]">
+                <span className="inline-flex w-fit rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[10px] font-semibold text-[#55724C]">
                   {row.pass}
                 </span>
               </div>
@@ -2077,14 +2077,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[34rem] rounded-2xl border border-[#E8E2D3] bg-[#FBF8F1]/80 p-4 sm:p-5">
           <div className="mb-3.5 flex items-center justify-between gap-2">
             <div>
-              <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 {scene.title}
               </p>
               <p className="text-xs font-bold text-[#222222]">
                 Physics · Mid-Term Exam
               </p>
             </div>
-            <span className="rounded-full bg-white px-2.5 py-1 text-[8px] font-semibold text-[#746A55]">
+            <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[#746A55]">
               100 Max Marks
             </span>
           </div>
@@ -2095,24 +2095,24 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 key={comp.label}
                 className={`rounded-xl border border-[#EEE8DC] border-t-[3px] ${comp.topBorder} bg-white p-3`}
               >
-                <p className="truncate text-[9px] font-bold text-[#222222]">
+                <p className="truncate text-[10px] font-bold text-[#222222]">
                   {comp.label}
                 </p>
                 <p className="mt-2 flex items-baseline gap-0.5">
                   <span className={`text-lg font-bold leading-none ${comp.scoreColor}`}>
                     {comp.scored}
                   </span>
-                  <span className="text-[9px] font-medium text-[#8C8372]">
+                  <span className="text-[10px] font-medium text-[#8C8372]">
                     /{comp.max}
                   </span>
                 </p>
-                <p className="mt-2 text-[8px] text-[#746A55]">{comp.weight}</p>
+                <p className="mt-2 text-[10px] text-[#746A55]">{comp.weight}</p>
               </div>
             ))}
           </div>
 
           <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-[#222222] px-3.5 py-2.5 text-white">
-            <span className="text-[9px] font-medium text-white/80">
+            <span className="text-[10px] font-medium text-white/80">
               Combined components (62 + 14 + 13)
             </span>
             <span className="text-[10px] font-bold text-[#F3C844]">
@@ -2159,10 +2159,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 </text>
               </svg>
               <div className="mt-2 flex items-center gap-1.5">
-                <span className="rounded-full bg-[#222222] px-2.5 py-0.5 text-[8px] font-bold text-[#F3C844]">
+                <span className="rounded-full bg-[#222222] px-2.5 py-0.5 text-[10px] font-bold text-[#F3C844]">
                   {gradeLabel}: A
                 </span>
-                <span className="rounded-full bg-white px-2 py-0.5 text-[8px] font-semibold text-[#57534E]">
+                <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#57534E]">
                   {totalLabel}: <CountUp to={446} durationMs={950} useLocale={false} />
                 </span>
               </div>
@@ -2170,10 +2170,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                   {scene.title}
                 </p>
-                <span className="text-[8px] font-semibold text-[#55724C]">
+                <span className="text-[10px] font-semibold text-[#55724C]">
                   All subjects cleared
                 </span>
               </div>
@@ -2182,14 +2182,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                   key={row.subject}
                   className="flex items-center justify-between rounded-lg bg-[#F8F6F0] px-3 py-2"
                 >
-                  <span className="text-[9.5px] font-semibold text-[#222222]">
+                  <span className="text-[10px] font-semibold text-[#222222]">
                     {row.subject}
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] font-medium text-[#746A55]">
+                    <span className="text-[10px] font-medium text-[#746A55]">
                       {row.marks}
                     </span>
-                    <span className="rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[8px] font-bold text-[#927000]">
+                    <span className="rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[10px] font-bold text-[#927000]">
                       {row.grade}
                     </span>
                   </div>
@@ -2199,10 +2199,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           </div>
 
           <div className="mt-3.5 border-l-2 border-[#E0B100] pl-3">
-            <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-[#927000]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#927000]">
               Remark
             </p>
-            <p className="mt-0.5 text-[9.5px] italic leading-relaxed text-[#57534E]">
+            <p className="mt-0.5 text-[10px] italic leading-relaxed text-[#57534E]">
               &ldquo;Consistent performance across theory and practical work.&rdquo;
             </p>
           </div>
@@ -2221,12 +2221,12 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[31rem] overflow-hidden rounded-2xl border border-[#E8E2D3] bg-white shadow-[0_10px_26px_rgba(64,59,50,0.06)]">
           <div className="flex items-center justify-between gap-2 bg-[#222222] px-4 py-3 text-white">
             <div>
-              <p className="text-[8px] font-semibold uppercase tracking-[0.18em] text-[#F3C844]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F3C844]">
                 {termLabel} 1 · Official
               </p>
               <p className="text-xs font-bold text-white">{scene.title}</p>
             </div>
-            <span className="rounded-full bg-[#F3C844] px-2.5 py-1 text-[8px] font-bold text-[#222222]">
+            <span className="rounded-full bg-[#F3C844] px-2.5 py-1 text-[10px] font-bold text-[#222222]">
               Overall: Grade A
             </span>
           </div>
@@ -2234,20 +2234,20 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           <div className="space-y-3 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEE8DC] pb-3">
               <div>
-                <p className="text-[11px] font-bold text-[#222222]">
+                <p className="text-xs font-bold text-[#222222]">
                   Aanya Nair · Class 8A
                 </p>
-                <p className="text-[8.5px] text-[#746A55]">
+                <p className="text-[10px] text-[#746A55]">
                   Roll No. 04 · Academic Year 2026–27
                 </p>
               </div>
-              <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[8px] font-semibold text-[#55724C]">
+              <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[10px] font-semibold text-[#55724C]">
                 Attendance: 96%
               </span>
             </div>
 
             <div>
-              <p className="mb-1.5 text-[8px] font-semibold uppercase tracking-[0.14em] text-[#8C8372]">
+              <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8C8372]">
                 {scaleLabel}
               </p>
               <div className="grid grid-cols-3 gap-2">
@@ -2263,7 +2263,7 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                     <p className="text-[10px] font-bold text-[#222222]">
                       {band.grade}
                     </p>
-                    <p className="text-[7.5px] text-[#746A55]">{band.range}</p>
+                    <p className="text-[10px] text-[#746A55]">{band.range}</p>
                   </div>
                 ))}
               </div>
@@ -2271,10 +2271,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
 
             <div className="flex items-center justify-between gap-2 rounded-xl bg-[#F8F6F0] px-3 py-2.5">
               <div className="min-w-0">
-                <p className="text-[8px] font-semibold uppercase tracking-wide text-[#8C8372]">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8C8372]">
                   {remarksLabel}
                 </p>
-                <p className="truncate text-[9.5px] font-semibold text-[#403B32]">
+                <p className="truncate text-[10px] font-semibold text-[#403B32]">
                   All 5 subjects cleared with distinction
                 </p>
               </div>
@@ -2319,12 +2319,12 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="py-1">
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
-              <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 {topLabel}
               </p>
               <p className="text-xs font-bold text-[#222222]">{scene.title}</p>
             </div>
-            <span className="rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[8px] font-semibold text-[#927000]">
+            <span className="rounded-full bg-[#FFF4D6] px-2.5 py-1 text-[10px] font-semibold text-[#927000]">
               Class 8A · Term 1
             </span>
           </div>
@@ -2335,18 +2335,18 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 <span className="text-[10px] font-bold text-[#222222]">
                   {entry.name}
                 </span>
-                <span className="mb-2 text-[8.5px] font-semibold text-[#927000]">
+                <span className="mb-2 text-[10px] font-semibold text-[#927000]">
                   {entry.score}
                 </span>
                 <div
                   className={`flex w-full flex-col items-center justify-between rounded-t-2xl p-2.5 ${entry.heightClass} ${entry.blockClass}`}
                 >
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[8px] font-bold ${entry.badgeClass}`}
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${entry.badgeClass}`}
                   >
                     {entry.rank}
                   </span>
-                  <span className="text-[7.5px] uppercase tracking-wider opacity-70">
+                  <span className="text-[10px] uppercase tracking-wider opacity-70">
                     {posLabel}
                   </span>
                 </div>
@@ -2356,13 +2356,13 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
 
           <div className="grid grid-cols-2 gap-2.5 border-t border-[#D8D1C4] pt-3">
             <div className="rounded-xl bg-white/90 px-3 py-2">
-              <p className="text-[8px] uppercase tracking-wide text-[#8C8372]">
+              <p className="text-[10px] uppercase tracking-wide text-[#8C8372]">
                 {avgLabel}
               </p>
               <p className="mt-0.5 text-xs font-bold text-[#222222]">82.4%</p>
             </div>
             <div className="rounded-xl bg-white/90 px-3 py-2">
-              <p className="text-[8px] uppercase tracking-wide text-[#8C8372]">
+              <p className="text-[10px] uppercase tracking-wide text-[#8C8372]">
                 Pass rate
               </p>
               <p className="mt-0.5 text-xs font-bold text-[#55724C]">
@@ -2380,19 +2380,19 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="mx-auto max-w-[34rem] rounded-2xl border border-[#E8E2D3] bg-white p-4 shadow-[0_6px_18px_rgba(64,59,50,0.04)] sm:p-5">
           <div className="mb-3.5 flex items-center justify-between gap-2 border-b border-[#EEE8DC] pb-3">
             <div>
-              <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 AI Paper Correction
               </p>
               <p className="text-xs font-bold text-[#222222]">{scene.title}</p>
             </div>
-            <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[8px] font-semibold text-[#55724C]">
+            <span className="rounded-full bg-[#F5F7F1] px-2.5 py-1 text-[10px] font-semibold text-[#55724C]">
               Educator review
             </span>
           </div>
 
           <div className="space-y-2.5 rounded-xl bg-[#F8F6F0] p-3.5">
             <div>
-              <p className="text-[8px] font-semibold uppercase tracking-wide text-[#8C8372]">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8C8372]">
                 {questionLabel} 03
               </p>
               <p className="mt-0.5 text-[10px] font-bold text-[#222222]">
@@ -2400,10 +2400,10 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               </p>
             </div>
             <div className="rounded-lg border border-[#EEE8DC] bg-white p-2.5">
-              <p className="text-[8px] font-semibold uppercase tracking-wide text-[#8C8372]">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8C8372]">
                 Student {answerLabel}
               </p>
-              <p className="mt-0.5 text-[9.5px] leading-relaxed text-[#57534E]">
+              <p className="mt-0.5 text-[10px] leading-relaxed text-[#57534E]">
                 Chlorophyll absorbs sunlight to convert water and carbon dioxide into glucose.
               </p>
             </div>
@@ -2411,14 +2411,14 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
 
           <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-[#E8D79E] bg-[#FFFBF0] px-3.5 py-2.5">
             <div className="min-w-0">
-              <p className="text-[8px] font-semibold uppercase tracking-wide text-[#927000]">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#927000]">
                 AI {reviewLabel}
               </p>
-              <p className="truncate text-[9.5px] font-semibold text-[#403B32]">
+              <p className="truncate text-[10px] font-semibold text-[#403B32]">
                 Key concepts present · Suggested 4 / 4
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#222222] px-2.5 py-1 text-[8px] font-bold text-[#F3C844]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#222222] px-2.5 py-1 text-[10px] font-bold text-[#F3C844]">
               <Check aria-hidden="true" className="h-3 w-3" />
               Approve
             </span>
@@ -2433,15 +2433,15 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         <div className="grid items-stretch gap-3 sm:grid-cols-2">
           <div className="flex flex-col justify-between rounded-2xl border border-[#E8DEC0] bg-[#FFFDF7] p-4">
             <div className="flex items-center justify-between border-b border-dashed border-[#D8C78D] pb-2.5">
-              <span className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#927000]">
                 Invoice
               </span>
-              <span className="text-[8.5px] font-bold text-[#403B32]">
+              <span className="text-[10px] font-bold text-[#403B32]">
                 #INV-1042
               </span>
             </div>
 
-            <div className="my-3 space-y-2 text-[9.5px]">
+            <div className="my-3 space-y-2 text-[10px]">
               <div className="flex items-center justify-between">
                 <span className="text-[#57534E]">Tuition Fee</span>
                 <span className="font-semibold text-[#222222]">Term 2</span>
@@ -2452,23 +2452,23 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
               </div>
               <div className="flex items-center justify-between border-t border-[#EEE8DC] pt-2">
                 <span className="font-semibold text-[#403B32]">Status</span>
-                <span className="rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[8px] font-bold text-[#927000]">
+                <span className="rounded-full bg-[#FFF4D6] px-2 py-0.5 text-[10px] font-bold text-[#927000]">
                   Settled
                 </span>
               </div>
             </div>
 
-            <p className="text-[8px] text-[#8C8372]">
+            <p className="text-[10px] text-[#8C8372]">
               Billed to parent account · Class 8A
             </p>
           </div>
 
           <div className="flex flex-col justify-between rounded-2xl border border-[#E8E2D3] bg-white p-4 shadow-[0_8px_20px_rgba(64,59,50,0.05)]">
             <div className="flex items-center justify-between border-b border-dashed border-[#D8D1C4] pb-2.5">
-              <span className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#55724C]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#55724C]">
                 {receiptLabel}
               </span>
-              <span className="rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[8px] font-bold text-[#55724C]">
+              <span className="rounded-full bg-[#F5F7F1] px-2 py-0.5 text-[10px] font-bold text-[#55724C]">
                 #RCPT-884
               </span>
             </div>
@@ -2481,16 +2481,16 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
                 {scene.title}
               </p>
               <div className="mt-2 flex items-center gap-1.5">
-                <span className="rounded-full bg-[#FFF4D6] px-2.5 py-0.5 text-[8px] font-semibold text-[#927000]">
+                <span className="rounded-full bg-[#FFF4D6] px-2.5 py-0.5 text-[10px] font-semibold text-[#927000]">
                   {upiLabel}
                 </span>
-                <span className="rounded-full bg-[#F8F6F0] px-2.5 py-0.5 text-[8px] font-semibold text-[#57534E]">
+                <span className="rounded-full bg-[#F8F6F0] px-2.5 py-0.5 text-[10px] font-semibold text-[#57534E]">
                   {cashLabel}
                 </span>
               </div>
             </div>
 
-            <p className="text-center text-[8px] font-medium text-[#8C8372]">
+            <p className="text-center text-[10px] font-medium text-[#8C8372]">
               Payment trail recorded · 14 Oct
             </p>
           </div>

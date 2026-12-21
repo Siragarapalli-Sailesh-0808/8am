@@ -33,7 +33,7 @@ export default function WalkthroughCtaSection({
   return (
     <section
       id={id}
-      className="relative isolate overflow-hidden bg-[#222222] py-10 text-white md:py-12"
+      className="page-section-spacing relative isolate overflow-hidden bg-[#222222] text-white"
     >
       <div
         aria-hidden="true"
@@ -46,7 +46,7 @@ export default function WalkthroughCtaSection({
       <div className="page-shell relative grid items-center gap-8 md:grid-cols-[1.15fr_0.85fr] md:gap-12">
         <ScrollReveal className="min-w-0">
           <Eyebrow className="mb-3 text-[#F3C844]">{eyebrow}</Eyebrow>
-          <h2 className="font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
+          <h2 className="text-3xl leading-tight sm:text-4xl font-serif font-bold text-white">
             <WordReveal text={heading} trigger="view" delay={0} />
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">

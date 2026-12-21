@@ -78,16 +78,16 @@ export default function ContactPageContent() {
         id="contact-hero"
         className="relative isolate overflow-hidden bg-[#FBF8F1] home-warm-background"
       >
-        <div className="page-hero relative mx-auto grid page-shell items-center gap-6 py-10 md:grid-cols-[1fr_0.85fr] md:py-12">
+        <div className="page-hero relative mx-auto grid page-shell items-center gap-2 py-4 md:grid-cols-[1fr_0.85fr] md:gap-6 md:py-12">
           <div className="relative z-10 min-w-0">
             <Eyebrow immediate className="mb-4 text-[#927000]">
               GET IN TOUCH
             </Eyebrow>
-            <h1 className="mb-5 max-w-xl font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
+            <h1 className="text-4xl leading-[1.08] sm:text-5xl mb-4 max-w-xl font-serif font-bold tracking-tight text-[#222222] md:mb-5">
               <WordReveal text="We'd Love to Hear From You." delay={0.1} />
             </h1>
             <HeroEntrance delay={0.16}>
-              <p className="mb-7 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
+              <p className="mb-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:mb-7 sm:text-base">
                 Have questions about {FEATURE_MODULES_LIST}? Our team can help
                 you find the right information or arrange a focused walkthrough.
               </p>
@@ -115,7 +115,7 @@ export default function ContactPageContent() {
 
           <HeroEntrance
             delay={0.16}
-            className="relative mx-auto w-full max-w-[28rem] py-6"
+            className="relative mx-auto w-full max-w-[20rem] py-0 md:max-w-[28rem] md:py-6"
           >
             <div aria-hidden="true" className="contents">
               <div className="absolute inset-4 rounded-[2.5rem] bg-[#F3C844]/25 blur-xl" />
@@ -146,7 +146,7 @@ export default function ContactPageContent() {
                 </div>
                 <div className="mt-6 flex items-center gap-2 border-t border-[#EEE8DC] pt-5">
                   <span className="h-2 w-2 rounded-full bg-[#E0B100]" />
-                  <span className="text-[11px] text-[#746A55]">
+                  <span className="text-xs text-[#746A55]">
                     Ready to help you get started
                   </span>
                 </div>
@@ -168,7 +168,7 @@ export default function ContactPageContent() {
           <Eyebrow align="center" className="mb-3 text-[#927000]">
             LET&apos;S CONNECT
           </Eyebrow>
-          <h2 className="mx-auto mb-4 max-w-3xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+          <h2 className="text-3xl leading-tight sm:text-4xl mx-auto mb-4 max-w-3xl font-serif font-bold text-[#222222]">
             <WordReveal text="Let's Talk About the Modules Your Institution Needs." trigger="view" delay={0} />
           </h2>
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#57534E] sm:text-base">
@@ -187,7 +187,7 @@ export default function ContactPageContent() {
           <ScrollReveal className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
             <div>
               <Eyebrow className="mb-3 text-[#927000]">REACH OUT TO US</Eyebrow>
-              <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+              <h2 className="text-3xl leading-tight sm:text-4xl font-serif font-bold text-[#222222]">
                 <WordReveal text="We're Just a Message Away." trigger="view" delay={0} />
               </h2>
             </div>
@@ -235,10 +235,10 @@ export default function ContactPageContent() {
         <div className="mx-auto grid page-shell gap-3 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10">
           <ScrollReveal>
             <Eyebrow className="mb-3 text-[#927000]">SEND US AN ENQUIRY</Eyebrow>
-            <h2 className="mb-2 max-w-md font-serif text-xl font-bold leading-tight text-[#222222] sm:mb-3 sm:text-3xl">
+            <h2 className="text-3xl leading-tight sm:text-4xl mb-2 max-w-md font-serif font-bold text-[#222222] sm:mb-3">
               <WordReveal text="Tell Us How We Can Help." trigger="view" delay={0} />
             </h2>
-            <p className="text-xs leading-relaxed text-[#57534E] sm:text-base">
+            <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
               Please share your details and message. Our team will get in touch
               with you.
             </p>
@@ -268,7 +268,7 @@ export default function ContactPageContent() {
         <div className="mx-auto page-shell">
           <ScrollReveal className="mb-9 max-w-2xl">
             <Eyebrow className="mb-3 text-[#927000]">NEED HELP?</Eyebrow>
-            <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+            <h2 className="text-3xl leading-tight sm:text-4xl font-serif font-bold text-[#222222]">
               <WordReveal text="Common Questions, Clear Answers." trigger="view" delay={0} />
             </h2>
           </ScrollReveal>
@@ -308,7 +308,7 @@ export default function ContactPageContent() {
           <Eyebrow align="center" className="mb-3 text-[#F3C844]">
             HERE WHEN YOU&apos;RE READY
           </Eyebrow>
-          <h2 className="mb-4 font-serif text-3xl font-bold leading-tight sm:text-4xl">
+          <h2 className="text-3xl leading-tight sm:text-4xl mb-4 font-serif font-bold">
             <WordReveal text="Need Help Choosing the Right Modules?" trigger="view" delay={0} />
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">

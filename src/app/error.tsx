@@ -18,7 +18,7 @@ export default function ErrorPage({
           <p className="text-xs font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
             SOMETHING WENT WRONG
           </p>
-          <h1 className="mt-4 max-w-2xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+          <h1 className="text-3xl leading-tight sm:text-4xl mt-4 max-w-2xl font-serif font-bold text-[#222222]">
             This page could not be loaded.
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">

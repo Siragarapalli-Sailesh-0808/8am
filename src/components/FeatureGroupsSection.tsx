@@ -102,7 +102,7 @@ export default function FeatureGroupsSection({
       id={sectionId}
       className={`${
         spacious
-          ? "scroll-mt-20"
+          ? "page-section-spacing scroll-mt-20"
           : "page-section-spacing scroll-mt-14"
       } bg-white`}
     >
@@ -110,16 +110,14 @@ export default function FeatureGroupsSection({
       <div
         className={`grid items-center border-t border-[#E8E2D3] md:grid-cols-[1.05fr_0.95fr] ${
           spacious
-            ? "gap-10 py-10 md:gap-14 md:py-12"
+            ? "gap-10 pt-8 md:gap-14 md:pt-10"
             : "gap-8 pt-8 md:gap-10 md:pt-10"
         }`}
       >
         <ScrollReveal>
           <Eyebrow className="mb-3 text-[#927000]">{eyebrow}</Eyebrow>
           <h2
-            className={`font-serif font-bold leading-tight text-[#222222] ${
-              spacious ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"
-            }`}
+            className="text-3xl leading-tight sm:text-4xl font-serif font-bold text-[#222222]"
           >
             <WordReveal text={heading} trigger="view" delay={0} />
           </h2>
@@ -127,7 +125,7 @@ export default function FeatureGroupsSection({
             <p
               key={description}
               className={`max-w-lg leading-relaxed text-[#57534E] ${
-                spacious ? "text-sm sm:text-base" : "text-sm"
+                "text-sm sm:text-base"
               } ${index === 0 ? (spacious ? "mt-5" : "mt-3.5") : spacious ? "mt-3.5" : "mt-2.5"}`}
             >
               {description}
@@ -138,7 +136,7 @@ export default function FeatureGroupsSection({
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-[#E8E2D3] bg-[#FBF8F1] px-3 py-1 text-[11px] font-semibold text-[#74652F]"
+                  className="rounded-full border border-[#E8E2D3] bg-[#FBF8F1] px-3 py-1 text-xs font-semibold text-[#74652F]"
                 >
                   {tag}
                 </span>

@@ -18,7 +18,7 @@ export default function FeaturesPageContent() {
           <Eyebrow immediate align="center" className="mb-4 text-[#927000]">
             THE 8AM INSTITUTION PLATFORM
           </Eyebrow>
-          <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
+          <h1 className="text-4xl leading-[1.08] sm:text-5xl font-serif font-bold tracking-tight text-[#222222]">
             <WordReveal text="Institution work, organized in one place." delay={0.1} />
           </h1>
           <HeroEntrance delay={0.16}>

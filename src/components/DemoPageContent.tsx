@@ -110,7 +110,7 @@ export default function DemoPageContent() {
             <Eyebrow immediate className="mb-4 text-[#927000]">
               EXPERIENCE 8AM
             </Eyebrow>
-            <h1 className="mb-5 max-w-xl font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
+            <h1 className="text-4xl leading-[1.08] sm:text-5xl mb-5 max-w-xl font-serif font-bold tracking-tight text-[#222222]">
               <WordReveal text="See How 8am Works for Your Institution." delay={0.1} />
             </h1>
             <HeroEntrance delay={0.16}>
@@ -157,7 +157,7 @@ export default function DemoPageContent() {
         <div className="mx-auto grid page-shell gap-6 md:grid-cols-[0.8fr_1.2fr] md:items-start md:gap-12">
           <ScrollReveal>
             <Eyebrow className="mb-3 text-[#927000]">YOUR FIRST STEP</Eyebrow>
-            <h2 className="max-w-md font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+            <h2 className="text-3xl leading-tight sm:text-4xl max-w-xl font-serif font-bold text-[#222222]">
               <WordReveal text="Let's Make Your Institution's Digital Journey Simple." trigger="view" delay={0} />
             </h2>
           </ScrollReveal>
@@ -178,7 +178,7 @@ export default function DemoPageContent() {
         <div className="mx-auto grid page-shell gap-8 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10">
           <ScrollReveal className="max-w-2xl">
             <Eyebrow className="mb-3 text-[#F3C844]">WHAT TO EXPECT</Eyebrow>
-            <h2 className="mb-4 font-serif text-3xl font-bold leading-tight sm:text-4xl">
+            <h2 className="text-3xl leading-tight sm:text-4xl mb-4 font-serif font-bold">
               <WordReveal text="Get a Closer Look Before You Decide." trigger="view" delay={0} />
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
@@ -198,7 +198,7 @@ export default function DemoPageContent() {
                   </div>
                   <div className="min-w-0">
                     <div className="mb-1.5 flex items-center gap-2">
-                      <span className="text-[9px] font-bold tracking-[0.16em] text-[#927000]">
+                      <span className="text-[10px] font-bold tracking-[0.16em] text-[#927000]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span aria-hidden="true" className="h-px flex-1 bg-[#E8E2D3]" />
@@ -206,7 +206,7 @@ export default function DemoPageContent() {
                     <h3 className="mb-1 text-sm font-semibold text-[#222222]">
                       <WordReveal text={title} trigger="view" delay={0} />
                     </h3>
-                    <p className="text-xs leading-snug text-[#57534E]">
+                    <p className="text-sm leading-snug text-[#57534E]">
                       {description}
                     </p>
                   </div>
@@ -224,7 +224,7 @@ export default function DemoPageContent() {
         <div className="mx-auto grid page-shell gap-5 md:grid-cols-[0.72fr_1.28fr] md:items-center md:gap-12">
           <ScrollReveal>
             <Eyebrow className="mb-3 text-[#927000]">REQUEST YOUR DEMO</Eyebrow>
-            <h2 className="mb-4 max-w-md font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+            <h2 className="text-3xl leading-tight sm:text-4xl mb-4 max-w-xl font-serif font-bold text-[#222222]">
               <WordReveal text="Tell Us About Your Institution." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
@@ -235,7 +235,7 @@ export default function DemoPageContent() {
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[#927000]">
                 <GraduationCap aria-hidden="true" className="h-5 w-5" />
               </span>
-              <p className="text-xs leading-relaxed text-[#746A55]">
+              <p className="text-sm leading-relaxed text-[#746A55]">
                 Share what you can. Your preferences help shape the
                 conversation.
               </p>
@@ -256,7 +256,7 @@ export default function DemoPageContent() {
             <Eyebrow align="center" className="mb-3 text-[#927000]">
               AFTER YOUR REQUEST
             </Eyebrow>
-            <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+            <h2 className="text-3xl leading-tight sm:text-4xl font-serif font-bold text-[#222222]">
               <WordReveal text="Three Simple Steps to Get Started." trigger="view" delay={0} />
             </h2>
           </ScrollReveal>
@@ -294,7 +294,7 @@ export default function DemoPageContent() {
         <div className="mx-auto page-shell">
           <ScrollReveal className="mb-9 max-w-2xl">
             <Eyebrow className="mb-3 text-[#927000]">DEMO FAQS</Eyebrow>
-            <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
+            <h2 className="text-3xl leading-tight sm:text-4xl font-serif font-bold text-[#222222]">
               <WordReveal text="Questions About the Demo?" trigger="view" delay={0} />
             </h2>
           </ScrollReveal>
@@ -334,7 +334,7 @@ export default function DemoPageContent() {
           <Eyebrow align="center" className="mb-3 text-[#F3C844]">
             YOUR INSTITUTION&apos;S NEXT STEP
           </Eyebrow>
-          <h2 className="mb-4 font-serif text-3xl font-bold leading-tight sm:text-4xl">
+          <h2 className="text-3xl leading-tight sm:text-4xl mb-4 font-serif font-bold">
             <WordReveal text="Your Institution's Next Step Starts Here." trigger="view" delay={0} />
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">

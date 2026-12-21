@@ -93,7 +93,7 @@ export default function LegalDocument({ markdown }: { markdown: string }) {
       blocks.push(
         <h1
           key={`h1-${key}`}
-          className="font-serif text-3xl font-bold leading-tight tracking-tight text-[#222222] sm:text-4xl"
+          className="text-3xl leading-tight sm:text-4xl font-serif font-bold tracking-tight text-[#222222]"
         >
           <WordReveal text={trimmed.slice(2)} trigger="view" delay={0} />
         </h1>,
