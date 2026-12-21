@@ -270,7 +270,6 @@ export default function FeatureModulePage({
             <FeatureCapabilityPreview
               label={displayTitle}
               scene={scene}
-              className={design.layout === "showcase" ? "max-w-[48rem]" : ""}
             />
           );
           const sectionBackground =
@@ -278,13 +277,11 @@ export default function FeatureModulePage({
               ? "bg-[#F3F0E8] home-warm-background"
               : design.scene.kind === "pipeline"
                 ? "bg-white"
-                : design.layout === "showcase"
-                  ? "bg-[#F3F0E8] home-warm-background"
-                  : design.layout === "points-first"
-                    ? "bg-white"
-                    : index % 2 === 0
-                      ? "bg-[#FBF8F1] home-warm-background"
-                      : "bg-white";
+                : design.layout === "points-first"
+                  ? "bg-white"
+                  : index % 2 === 0
+                    ? "bg-[#FBF8F1] home-warm-background"
+                    : "bg-white";
 
           return (
             <section
@@ -295,24 +292,7 @@ export default function FeatureModulePage({
             >
               <div className="mx-auto max-w-6xl px-5 md:px-8">
                 <div className="border-t border-[#E8E2D3] py-10 md:py-12">
-              {design.layout === "showcase" ? (
-                <div>
-                  <div className="grid items-end gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
-                    <div className="min-w-0">
-                      <FeatureDetails module={module} feature={feature} />
-                    </div>
-                    <div className="min-w-0">
-                      <FeaturePoints
-                        points={feature.points}
-                        style={design.pointsStyle}
-                      />
-                    </div>
-                  </div>
-                  <div className="mt-10 border-t border-[#D8D1C4] pt-10 sm:pt-12">
-                    {preview}
-                  </div>
-                </div>
-              ) : design.layout === "points-first" ? (
+              {design.layout === "points-first" ? (
                 <div className="grid items-center gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-14">
                   <div className="min-w-0">
                     {details}

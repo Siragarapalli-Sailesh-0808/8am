@@ -1,8 +1,4 @@
-export type FeatureSectionLayout =
-  | "split"
-  | "reverse"
-  | "showcase"
-  | "points-first";
+export type FeatureSectionLayout = "split" | "reverse" | "points-first";
 
 export type FeaturePointsStyle =
   | "checklist"
@@ -11,7 +7,6 @@ export type FeaturePointsStyle =
   | "grid";
 
 export type FeatureVisualKind =
-  | "overview"
   | "network"
   | "calendar"
   | "table"
@@ -28,7 +23,6 @@ export type FeatureVisualKind =
   | "map"
   | "tracking"
   | "route-alerts"
-  | "timeline"
   | "message"
   | "notification"
   | "sms"

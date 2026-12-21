@@ -29,11 +29,19 @@ export default function HeroSection() {
         <m.div
           aria-hidden="true"
           style={{ y: circleLeftY }}
+          initial={{ opacity: 0, scale: 0.72 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="absolute -left-8 bottom-3 h-24 w-24 rounded-full bg-[#F3C844] sm:-left-12 sm:bottom-4 sm:h-40 sm:w-40 lg:bottom-10 lg:left-[-5rem] lg:h-64 lg:w-64"
         />
         <m.div
           aria-hidden="true"
           style={{ y: circleRightY }}
+          initial={{ opacity: 0, scale: 0.72 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="absolute -right-8 bottom-5 h-24 w-24 rounded-full bg-[#F3C844] sm:-right-12 sm:bottom-8 sm:h-40 sm:w-40 lg:bottom-16 lg:right-[-5rem] lg:h-64 lg:w-64"
         />
 
@@ -41,28 +49,44 @@ export default function HeroSection() {
           style={{ y: photoY }}
           className="absolute bottom-0 left-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]"
         >
-          <Image
-            src="/media/indian-admin.webp"
-            alt="School administrator working at a computer"
-            fill
-            priority
-            sizes="(max-width: 640px) 24vw, (max-width: 1024px) 22vw, 220px"
-            className="rounded-t-[999px] object-cover object-[60%_center] grayscale"
-          />
+          <m.div
+            className="relative h-full w-full"
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Image
+              src="/media/indian-admin.webp"
+              alt="School administrator working at a computer"
+              fill
+              priority
+              sizes="(max-width: 640px) 24vw, (max-width: 1024px) 22vw, 220px"
+              className="rounded-t-[999px] object-cover object-[60%_center] grayscale"
+            />
+          </m.div>
         </m.figure>
 
         <m.figure
           style={{ y: photoY }}
           className="absolute bottom-0 right-0 z-0 h-24 w-[24vw] min-w-[76px] max-w-[104px] sm:h-32 sm:w-[22vw] sm:max-w-[180px] lg:h-48 lg:w-[18vw] lg:max-w-[220px]"
         >
-          <Image
-            src="/media/parent.webp"
-            alt="A parent and child sharing a moment"
-            fill
-            priority
-            sizes="(max-width: 640px) 24vw, (max-width: 1024px) 22vw, 220px"
-            className="rounded-t-[999px] object-cover object-center grayscale"
-          />
+          <m.div
+            className="relative h-full w-full"
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Image
+              src="/media/parent.webp"
+              alt="A parent and child sharing a moment"
+              fill
+              priority
+              sizes="(max-width: 640px) 24vw, (max-width: 1024px) 22vw, 220px"
+              className="rounded-t-[999px] object-cover object-center grayscale"
+            />
+          </m.div>
         </m.figure>
 
         <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-36 pt-8 text-center md:px-8 sm:pb-40 sm:pt-10 lg:py-16">
@@ -108,20 +132,25 @@ export default function HeroSection() {
             </p>
           </HeroEntrance>
         </div>
-        <Link
-          href="#what-is-8am"
-          className="absolute bottom-8 left-0 right-0 z-10 mx-auto inline-flex w-fit items-center gap-1 rounded-full border border-[#D8D1C4] bg-[#FBF8F1]/95 px-3 py-1.5 text-[8.5px] font-semibold tracking-[0.1em] text-[#74652F] shadow-sm transition-colors hover:border-[#927000] hover:text-[#927000] sm:bottom-10 sm:gap-2 sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.16em] lg:bottom-12"
+        <HeroEntrance
+          delay={0.34}
+          className="absolute bottom-8 left-0 right-0 z-10 mx-auto w-fit sm:bottom-10 lg:bottom-12"
         >
-          SWIPE TO EXPLORE
-          <m.span
-            aria-hidden="true"
-            animate={{ y: [0, 3, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="inline-flex"
+          <Link
+            href="#what-is-8am"
+            className="inline-flex items-center gap-1 rounded-full border border-[#D8D1C4] bg-[#FBF8F1]/95 px-3 py-1.5 text-[8.5px] font-semibold tracking-[0.1em] text-[#74652F] shadow-sm transition-colors hover:border-[#927000] hover:text-[#927000] sm:gap-2 sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.16em]"
           >
-            <ChevronDown className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-          </m.span>
-        </Link>
+            SWIPE TO EXPLORE
+            <m.span
+              aria-hidden="true"
+              animate={{ y: [0, 3, 0] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+              className="inline-flex"
+            >
+              <ChevronDown className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            </m.span>
+          </Link>
+        </HeroEntrance>
       </div>
     </section>
   );

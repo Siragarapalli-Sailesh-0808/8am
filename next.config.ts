@@ -20,7 +20,6 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Compressed videos/images never change name-for-content, cache them for a long time
         source: "/media/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
@@ -32,6 +31,11 @@ const nextConfig: NextConfig = {
       { source: "/terms-and-conditions", destination: "/terms", permanent: true },
       { source: "/privacy-policy", destination: "/privacy", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
+      {
+        source: "/features/school-operations",
+        destination: "/features/erp",
+        permanent: true,
+      },
     ];
   },
 };

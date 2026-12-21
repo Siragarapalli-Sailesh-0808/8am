@@ -191,12 +191,13 @@ export function CountUp({
 
   useEffect(() => {
     if (!hasMounted || prefersReducedMotion) return;
-    if (!isInView) {
-      setCurrent(0);
-      return;
-    }
 
     let frameId = 0;
+    if (!isInView) {
+      frameId = requestAnimationFrame(() => setCurrent(0));
+      return () => cancelAnimationFrame(frameId);
+    }
+
     let startTime = 0;
 
     const tick = (now: number) => {

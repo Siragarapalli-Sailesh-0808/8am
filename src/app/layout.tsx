@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Josefin_Sans, Poppins } from "next/font/google";
+import HashScrollHandler from "@/components/HashScrollHandler";
 import MotionProvider from "@/components/MotionProvider";
 import { FEATURE_MODULES_LIST } from "@/lib/features";
 import { SITE_URL } from "@/lib/site";
@@ -61,7 +62,10 @@ export default function RootLayout({
       className={`${poppins.variable} ${josefinSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <HashScrollHandler />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

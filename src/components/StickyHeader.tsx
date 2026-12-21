@@ -4,7 +4,7 @@ import { m, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motio
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { EMAIL, PHONE_DISPLAY, PHONE_NUMBER, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 import { FEATURE_MODULES } from "@/lib/features";
 
@@ -25,6 +25,7 @@ const featureMenuColumns = [
 export default function StickyHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isFeaturesMenuOpen, setIsFeaturesMenuOpen] = useState(false);
+  const [isMobileFeaturesOpen, setIsMobileFeaturesOpen] = useState(false);
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const pathname = usePathname();
   const { scrollY } = useScroll();
@@ -52,7 +53,12 @@ export default function StickyHeader() {
     if (!isMenuOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+        setIsMobileFeaturesOpen(false);
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
@@ -77,7 +83,10 @@ export default function StickyHeader() {
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
         className="sticky top-0 z-[100] w-full bg-[#FBF8F1]/95 backdrop-blur-md"
       >
-        <div
+        <m.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 md:px-8"
           onMouseLeave={() => setIsFeaturesMenuOpen(false)}
           onBlur={(event) => {
@@ -230,26 +239,44 @@ export default function StickyHeader() {
 
           <button
             type="button"
-            onClick={() => setIsMenuOpen((o) => !o)}
+            onClick={() => {
+              setIsMenuOpen((open) => {
+                if (open) setIsMobileFeaturesOpen(false);
+                return !open;
+              });
+            }}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
-            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-lg border border-[#D8D1C4] bg-white/60 md:hidden"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D8D1C4] bg-white/60 md:hidden"
           >
-            <m.span
-              animate={isMenuOpen ? { rotate: 45, y: 5 } : { rotate: 0, y: 0 }}
-              className="block h-[2px] w-4 bg-[#222222]"
-            />
-            <m.span
-              animate={isMenuOpen ? { opacity: 0 } : { opacity: 1 }}
-              className="block h-[2px] w-4 bg-[#222222]"
-            />
-            <m.span
-              animate={isMenuOpen ? { rotate: -45, y: -5 } : { rotate: 0, y: 0 }}
-              className="block h-[2px] w-4 bg-[#222222]"
-            />
+            <span className="relative block h-4 w-4" aria-hidden="true">
+              <m.span
+                animate={
+                  isMenuOpen
+                    ? { y: 7, rotate: 45 }
+                    : { y: 0, rotate: 0 }
+                }
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute left-0 top-0 block h-[2px] w-4 origin-center rounded-full bg-[#222222]"
+              />
+              <m.span
+                animate={isMenuOpen ? { opacity: 0 } : { opacity: 1 }}
+                transition={{ duration: 0.16 }}
+                className="absolute left-0 top-[7px] block h-[2px] w-4 rounded-full bg-[#222222]"
+              />
+              <m.span
+                animate={
+                  isMenuOpen
+                    ? { y: -7, rotate: -45 }
+                    : { y: 0, rotate: 0 }
+                }
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute bottom-0 left-0 block h-[2px] w-4 origin-center rounded-full bg-[#222222]"
+              />
+            </span>
           </button>
-        </div>
+        </m.div>
       </m.header>
 
       <AnimatePresence>
@@ -263,25 +290,107 @@ export default function StickyHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#FBF8F1] md:hidden"
+            className="fixed inset-0 z-[95] overflow-y-auto bg-[#FBF8F1] md:hidden"
           >
-            <nav className="flex flex-col items-center gap-5 text-center px-6">
-              {[...navLinks, contactLink].map((link, i) => (
+            <nav className="mx-auto flex min-h-full w-full max-w-sm flex-col items-center justify-center gap-5 px-6 pb-10 pt-20 text-center">
+              {[...navLinks, contactLink].map((link, i) => {
+                const isFeatureLink = link.name === "Features";
+                return (
                 <m.div
                   key={link.name}
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04 }}
+                  className="w-full"
                 >
+                  {isFeatureLink ? (
+                    <div className="w-full">
+                      <div className="flex items-center justify-center gap-2">
+                        <Link
+                          href={link.href}
+                          onClick={() => {
+                            setIsMenuOpen(false);
+                            setIsMobileFeaturesOpen(false);
+                          }}
+                          className="font-serif text-3xl font-bold tracking-tight text-[#222222] transition-colors hover:text-[#927000]"
+                        >
+                          {link.name}
+                        </Link>
+                        <button
+                          type="button"
+                          aria-label={
+                            isMobileFeaturesOpen
+                              ? "Hide feature modules"
+                              : "Show feature modules"
+                          }
+                          aria-expanded={isMobileFeaturesOpen}
+                          aria-controls="mobile-features-list"
+                          onClick={() =>
+                            setIsMobileFeaturesOpen((open) => !open)
+                          }
+                          className="flex h-9 w-9 items-center justify-center rounded-full text-[#222222] transition-colors hover:bg-[#F3C844]/30 hover:text-[#927000]"
+                        >
+                          <ChevronDown
+                            aria-hidden="true"
+                            className={`h-5 w-5 transition-transform duration-200 ${
+                              isMobileFeaturesOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                      </div>
+                      <AnimatePresence initial={false}>
+                        {isMobileFeaturesOpen && (
+                          <m.div
+                            id="mobile-features-list"
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="overflow-hidden"
+                          >
+                            <ul className="mt-3 flex flex-col gap-1 border-y border-[#E8E2D3] py-3">
+                              {featureMenuItems.map((feature) => {
+                                const href = `/features/${feature.id}`;
+                                const isActive = pathname === href;
+                                return (
+                                  <li key={feature.id}>
+                                    <Link
+                                      href={href}
+                                      onClick={() => {
+                                        setIsMenuOpen(false);
+                                        setIsMobileFeaturesOpen(false);
+                                      }}
+                                      className={`block rounded-lg px-3 py-2 text-base font-semibold transition-colors ${
+                                        isActive
+                                          ? "bg-[#FFF4D6] text-[#927000]"
+                                          : "text-[#3F3A31] hover:bg-white hover:text-[#927000]"
+                                      }`}
+                                    >
+                                      {feature.title}
+                                    </Link>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </m.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  ) : (
                   <Link
                     href={link.href}
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      setIsMobileFeaturesOpen(false);
+                    }}
                     className="font-serif text-3xl font-bold tracking-tight text-[#222222] transition-colors hover:text-[#927000]"
                   >
                     {link.name}
                   </Link>
+                  )}
                 </m.div>
-              ))}
+                );
+              })}
 
               <div className="pt-5 border-t border-stone-100 flex flex-col items-center gap-2.5 text-sm font-bold text-stone-600">
                 <a href={`mailto:${EMAIL}`} className="hover:text-[#B48200]">

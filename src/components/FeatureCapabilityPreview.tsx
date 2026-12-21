@@ -71,30 +71,6 @@ function WaveformBars({
 
 function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
   switch (scene.kind) {
-    case "overview":
-      return (
-        <div className="grid gap-x-5 gap-y-5 sm:grid-cols-3">
-          {scene.labels.map((label, index) => (
-            <div
-              key={label}
-              className="flex min-h-36 flex-col justify-between border-b border-[#D8D1C4] pb-4 sm:min-h-48"
-            >
-              <span className="font-serif text-4xl font-light tracking-tight text-[#D8C78D] sm:text-5xl">
-                0{index + 1}
-              </span>
-              <div className="my-4 h-2 bg-[#E8E2D3]">
-                <span
-                  className="block h-full bg-[#E0B100]"
-                  style={{ width: `${72 - index * 14}%` }}
-                />
-              </div>
-              <p className="max-w-40 text-sm font-semibold leading-snug text-[#403B32]">
-                {label}
-              </p>
-            </div>
-          ))}
-        </div>
-      );
     case "network":
       return (
         <svg viewBox="0 0 480 190" className="h-48 w-full" aria-hidden="true">
@@ -1025,18 +1001,6 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
         </div>
       );
     }
-    case "timeline":
-      return (
-        <div className="relative space-y-3 border-l border-[#D8C78D] py-2 pl-5">
-          {scene.labels.map((label, index) => (
-            <div key={label} className="relative flex items-center gap-3 py-2">
-              <span className={`absolute -left-[1.65rem] h-3 w-3 shrink-0 rounded-full border-2 border-[#FBF8F1] ${index === 1 ? "bg-[#E0B100]" : "bg-[#D8C78D]"}`} />
-              <span className="flex-1 text-[10px] font-medium text-[#403B32]">{label}</span>
-              <span className="text-[8px] text-[#8C8372]">{["09:00", "10:30", "12:00"][index]}</span>
-            </div>
-          ))}
-        </div>
-      );
     case "message": {
       const [schoolLabel, classLabel, sectionLabel] = scene.labels;
       const audiences = [
