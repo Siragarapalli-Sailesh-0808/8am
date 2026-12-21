@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -13,6 +14,122 @@ const subscribeToNothing = () => () => {};
 import { m, useInView, useReducedMotion } from "framer-motion";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+/** Word-by-word headline reveal, matching the hero heading. */
+export function WordReveal({
+  text,
+  delay = 0.1,
+  stagger = 0.055,
+  className = "",
+  trigger = "load",
+}: {
+  text: string;
+  delay?: number;
+  stagger?: number;
+  className?: string;
+  trigger?: "load" | "view";
+}) {
+  const words = text.split(" ").filter(Boolean);
+
+  return (
+    <span className={className}>
+      {words.map((word, index) => {
+        const transition = {
+          duration: 0.5,
+          delay: delay + index * stagger,
+          ease: EASE_OUT,
+        };
+        const wordMotion = {
+          hidden: { y: "110%", opacity: 0 },
+          visible: { y: "0%", opacity: 1 },
+        };
+
+        return (
+          <m.span
+            key={`${word}-${index}`}
+            className="inline-block overflow-hidden pb-[0.08em] align-bottom"
+            initial="hidden"
+            {...(trigger === "view"
+              ? {
+                  whileInView: "visible",
+                  viewport: { once: false, amount: 0.4 },
+                }
+              : { animate: "visible" })}
+          >
+            <m.span
+              className="inline-block"
+              variants={wordMotion}
+              transition={transition}
+            >
+              {word}
+            </m.span>
+            {index < words.length - 1 ? "\u00A0" : null}
+          </m.span>
+        );
+      })}
+    </span>
+  );
+}
+
+/** Section label that slides in on entry. */
+export function Eyebrow({
+  children,
+  className = "",
+  immediate = false,
+  align = "start",
+}: {
+  children: ReactNode;
+  className?: string;
+  immediate?: boolean;
+  align?: "start" | "center";
+}) {
+  const viewProps = immediate
+    ? {
+        initial: { opacity: 0, x: -10 },
+        animate: { opacity: 1, x: 0 },
+      }
+    : {
+        initial: { opacity: 0, x: -10 },
+        whileInView: { opacity: 1, x: 0 },
+        viewport: { once: false, amount: 0.4 },
+      };
+
+  return (
+    <m.p
+      {...viewProps}
+      transition={{ duration: 0.48, ease: EASE_OUT }}
+      className={`text-[10px] font-semibold tracking-[0.2em] sm:text-xs ${
+        align === "center" ? "text-center" : ""
+      } ${className}`}
+    >
+      {children}
+    </m.p>
+  );
+}
+
+/** One-pass gold highlight across a CTA button when it enters view. */
+export function CtaShine() {
+  return (
+    <m.span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.7 }}
+    >
+      <m.span
+        variants={{
+          hidden: { x: "-130%" },
+          show: {
+            x: "230%",
+            transition: { duration: 0.95, delay: 0.2, ease: EASE_OUT },
+          },
+        }}
+        className="absolute inset-y-[-30%] left-0 w-1/2 rotate-12 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+      />
+    </m.span>
+  );
+}
 
 /** Immediate entrance fade-up for above-the-fold hero content. */
 export function HeroEntrance({
@@ -65,19 +182,84 @@ const staggerContainerVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08,
+      staggerChildren: 0.1,
     },
   },
 };
 
-const staggerItemVariants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: EASE_OUT },
-  },
-};
+export type CardFrom = "left" | "right" | "up";
+
+const CARD_SLIDE = 32;
+const MOBILE_CARD_QUERY = "(max-width: 767px)";
+
+function cardItemVariants(from: CardFrom) {
+  const hidden =
+    from === "left"
+      ? { opacity: 0, x: -CARD_SLIDE, y: 0 }
+      : from === "right"
+        ? { opacity: 0, x: CARD_SLIDE, y: 0 }
+        : { opacity: 0, x: 0, y: 20 };
+
+  return {
+    hidden,
+    visible: {
+      opacity: 1,
+      x: 0,
+      y: 0,
+      transition: { duration: 0.52, ease: EASE_OUT },
+    },
+  };
+}
+
+function useResolvedCardFrom(from: CardFrom): CardFrom {
+  const [isMobile, setIsMobile] = useState(true);
+
+  useLayoutEffect(() => {
+    const media = window.matchMedia(MOBILE_CARD_QUERY);
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  return isMobile ? "up" : from;
+}
+
+/** Scroll-triggered slide-in for a single block, such as feature text or a preview. */
+export function SlideReveal({
+  children,
+  from = "up",
+  delay = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  from?: CardFrom;
+  delay?: number;
+  className?: string;
+}) {
+  const resolved = useResolvedCardFrom(from);
+  const base = cardItemVariants(resolved);
+  const variants = {
+    hidden: base.hidden,
+    visible: {
+      ...base.visible,
+      transition: { duration: 0.52, ease: EASE_OUT, delay },
+    },
+  };
+
+  return (
+    <m.div
+      key={resolved}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: false, amount: 0.15 }}
+      variants={variants}
+      className={className}
+    >
+      {children}
+    </m.div>
+  );
+}
 
 /** Staggered container for grids and lists revealed on scroll. */
 export function StaggerGrid({
@@ -107,12 +289,16 @@ export function StaggerGrid({
 export function StaggerItem({
   children,
   className = "",
+  from = "up",
 }: {
   children: ReactNode;
   className?: string;
+  from?: CardFrom;
 }) {
+  const resolved = useResolvedCardFrom(from);
+
   return (
-    <m.div variants={staggerItemVariants} className={className}>
+    <m.div key={resolved} variants={cardItemVariants(resolved)} className={className}>
       {children}
     </m.div>
   );

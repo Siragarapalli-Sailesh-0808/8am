@@ -1,9 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { ScrollReveal, SlideLabel } from "@/components/MotionPrimitives";
+import { useRouter } from "next/navigation";
+import {
+  Eyebrow,
+  ScrollReveal,
+  SlideLabel,
+  WordReveal,
+} from "@/components/MotionPrimitives";
 import {
   FEATURE_ICON_COMPONENTS,
   FEATURE_MODULES,
@@ -85,6 +92,9 @@ export default function FeatureGroupsSection({
   linkModules = true,
   spacious = false,
 }: FeatureGroupsSectionProps) {
+  const router = useRouter();
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [pressedId, setPressedId] = useState<string | null>(null);
   const count = items.length;
   const stepDeg = 360 / count;
 
@@ -106,15 +116,13 @@ export default function FeatureGroupsSection({
         }`}
       >
         <ScrollReveal>
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-            {eyebrow}
-          </p>
+          <Eyebrow className="mb-3 text-[#927000]">{eyebrow}</Eyebrow>
           <h2
             className={`font-serif font-bold leading-tight text-[#222222] ${
               spacious ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"
             }`}
           >
-            {heading}
+            <WordReveal text={heading} trigger="view" delay={0} />
           </h2>
           {descriptions.map((description, index) => (
             <p
@@ -188,6 +196,9 @@ export default function FeatureGroupsSection({
               const numberLabel = String(index + 1).padStart(2, "0");
               const lines = splitModuleLabel(module.title);
               const numY = labelPos.y - (lines.length === 1 ? 14 : 20);
+              const isPressed = pressedId === module.id;
+              const isHovered = hoveredId === module.id;
+              const petalScale = isPressed ? 0.94 : isHovered ? 1.035 : 1;
 
               return (
                 <m.g
@@ -202,6 +213,11 @@ export default function FeatureGroupsSection({
                   }}
                   style={{ transformOrigin: "380px 380px" }}
                 >
+                  <m.g
+                    animate={{ scale: petalScale }}
+                    transition={{ type: "spring", stiffness: 460, damping: 28 }}
+                    style={{ transformOrigin: `${iconPos.x}px ${iconPos.y}px` }}
+                  >
                   <g filter="url(#wheel-shadow)">
                     <path
                       d={sectorPath(380, 380, 102, 358, startDeg, endDeg)}
@@ -271,6 +287,7 @@ export default function FeatureGroupsSection({
                       {line}
                     </text>
                   ))}
+                  </m.g>
                 </m.g>
               );
             })}
@@ -335,8 +352,44 @@ export default function FeatureGroupsSection({
                   href={`/features/${module.id}`}
                   aria-label={`${numberLabel} ${module.title}`}
                   title={module.title}
-                  className="absolute h-[23%] w-[23%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-[#927000]"
+                  className="absolute h-[23%] w-[23%] -translate-x-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#927000]"
                   style={{ left: `${hitLeft}%`, top: `${hitTop}%` }}
+                  onMouseEnter={() => setHoveredId(module.id)}
+                  onMouseLeave={() => {
+                    setHoveredId((current) =>
+                      current === module.id ? null : current,
+                    );
+                    setPressedId((current) =>
+                      current === module.id ? null : current,
+                    );
+                  }}
+                  onFocus={() => setHoveredId(module.id)}
+                  onBlur={() => {
+                    setHoveredId((current) =>
+                      current === module.id ? null : current,
+                    );
+                    setPressedId((current) =>
+                      current === module.id ? null : current,
+                    );
+                  }}
+                  onPointerDown={() => setPressedId(module.id)}
+                  onPointerUp={() => setPressedId(null)}
+                  onClick={(event) => {
+                    if (
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey ||
+                      event.altKey ||
+                      event.button !== 0
+                    ) {
+                      return;
+                    }
+                    event.preventDefault();
+                    setPressedId(module.id);
+                    window.setTimeout(() => {
+                      router.push(`/features/${module.id}`);
+                    }, 160);
+                  }}
                 />
               );
             })}

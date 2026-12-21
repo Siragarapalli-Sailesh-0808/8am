@@ -13,11 +13,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import {
+  CtaShine,
+  Eyebrow,
   HeroEntrance,
   ScrollReveal,
   SlideLabel,
   StaggerGrid,
   StaggerItem,
+  WordReveal,
 } from "@/components/MotionPrimitives";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 
@@ -113,13 +116,11 @@ function SchoolDayVisual() {
       />
       <div className="relative flex items-start justify-between gap-4">
         <div>
-          <p className="text-[10px] font-semibold tracking-[0.2em] text-[#927000]">
-            A SCHOOL DAY AT A GLANCE
-          </p>
+          <Eyebrow className="text-[#927000]">A SCHOOL DAY AT A GLANCE</Eyebrow>
           <h3 className="mt-2 font-serif text-2xl font-bold text-[#222222] sm:text-3xl">
-            See the school day
+            <WordReveal text="See the school day" trigger="view" delay={0} />
             <br />
-            as it happens.
+            <WordReveal text="as it happens." trigger="view" delay={0.16} />
           </h3>
         </div>
         <span className="mt-1 flex shrink-0 items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1.5 text-[10px] font-semibold text-[#3F3A31]">
@@ -211,19 +212,18 @@ export default function ParentsPageContent() {
       >
         <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-6 px-5 py-10 sm:min-h-[35rem] md:grid-cols-2 md:px-8 md:py-12">
           <div className="relative z-10 min-w-0">
-            <HeroEntrance delay={0.04}>
-              <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-                FOR PARENTS
-              </p>
-            </HeroEntrance>
-            <HeroEntrance delay={0.1}>
-              <h1
-                className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                Stay connected to your child&apos;s school.
-              </h1>
-            </HeroEntrance>
+            <Eyebrow immediate className="mb-4 text-[#927000]">
+              FOR PARENTS
+            </Eyebrow>
+            <h1
+              className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
+              style={{ fontFamily: "var(--font-serif)" }}
+            >
+              <WordReveal
+                text="Stay connected to your child's school."
+                delay={0.1}
+              />
+            </h1>
             <HeroEntrance delay={0.16}>
               <p className="mb-6 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
                 Get notices, attendance, fee details, learning progress, grades,
@@ -262,14 +262,14 @@ export default function ParentsPageContent() {
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <ScrollReveal className="mx-auto max-w-3xl text-center">
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+            <Eyebrow align="center" className="mb-3 text-[#927000]">
               THE PARENT APP
-            </p>
+            </Eyebrow>
             <h2
               className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              School updates, all in one place.
+              <WordReveal text="School updates, all in one place." trigger="view" delay={0} />
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
               See important school updates without checking multiple places.
@@ -281,9 +281,12 @@ export default function ParentsPageContent() {
           </ScrollReveal>
 
           <StaggerGrid className="mt-8 grid gap-6 sm:grid-cols-3 md:mt-10 md:gap-8">
-            {PARENT_HIGHLIGHTS.map(({ Icon, title, description }) => (
-              <StaggerItem key={title}>
-                <article className="h-full rounded-xl bg-[#FBF8F1] p-4 text-left sm:p-5">
+            {PARENT_HIGHLIGHTS.map(({ Icon, title, description }, index) => (
+              <StaggerItem
+                key={title}
+                from={index % 3 === 0 ? "left" : index % 3 === 2 ? "right" : "up"}
+              >
+                <article className="h-full rounded-xl bg-[#FBF8F1] p-4 text-left transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_10px_24px_rgba(64,59,50,0.08)] sm:p-5">
                   <div className="flex items-center gap-3">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F3C844] text-[#222222]">
                       <Icon
@@ -293,7 +296,7 @@ export default function ParentsPageContent() {
                       />
                     </span>
                     <h3 className="flex-1 font-serif text-base font-bold text-[#222222] sm:text-lg">
-                      {title}
+                      <WordReveal text={title} trigger="view" delay={0} />
                     </h3>
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-[#57534E]">
@@ -312,14 +315,14 @@ export default function ParentsPageContent() {
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <ScrollReveal className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+            <Eyebrow align="center" className="mb-3 text-[#927000]">
               IN THE PARENT APP
-            </p>
+            </Eyebrow>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Find what you need quickly.
+              <WordReveal text="Find what you need quickly." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
               See key information about your child and their school.
@@ -330,18 +333,21 @@ export default function ParentsPageContent() {
             className="mb-5 text-center font-serif text-xl font-bold text-[#222222] sm:text-2xl md:mb-7"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            School Information
+            <WordReveal text="School Information" trigger="view" delay={0} />
           </h3>
           <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PARENT_INFO_AREAS.map(({ Icon, ...area }) => (
-              <StaggerItem key={area.title}>
+            {PARENT_INFO_AREAS.map(({ Icon, ...area }, index) => (
+              <StaggerItem
+                key={area.title}
+                from={index % 3 === 0 ? "left" : index % 3 === 2 ? "right" : "up"}
+              >
                 <article className="flex items-start gap-4 border-b border-[#E8E2D3] py-5">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#927000]">
                     <Icon aria-hidden="true" className="h-5 w-5" />
                   </span>
                   <div>
                     <h4 className="font-serif text-base font-bold leading-snug text-[#222222]">
-                      {area.title}
+                      <WordReveal text={area.title} trigger="view" delay={0} />
                     </h4>
                     <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
                       {area.description}
@@ -363,15 +369,15 @@ export default function ParentsPageContent() {
             <SchoolDayVisual />
           </ScrollReveal>
           <ScrollReveal delay={0.08}>
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+            <Eyebrow className="mb-3 text-[#927000]">
               A SCHOOL DAY AT A GLANCE
-            </p>
+            </Eyebrow>
             <div>
               <h2
                 className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
-                Know what happens during the school day.
+                <WordReveal text="Know what happens during the school day." trigger="view" delay={0} />
               </h2>
               <p className="mb-6 text-sm leading-relaxed text-[#57534E] sm:text-base">
                 Follow bus arrival, attendance, class updates, and learning
@@ -401,14 +407,14 @@ export default function ParentsPageContent() {
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <ScrollReveal className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+            <Eyebrow align="center" className="mb-3 text-[#927000]">
               STAY IN TOUCH
-            </p>
+            </Eyebrow>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Get updates and contact your school.
+              <WordReveal text="Get updates and contact your school." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
               Read school notices, receive reminders, and check important
@@ -416,15 +422,18 @@ export default function ParentsPageContent() {
             </p>
           </ScrollReveal>
           <StaggerGrid className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {PARENT_COMMUNICATION.map(({ Icon, title, description }) => (
-              <StaggerItem key={title}>
+            {PARENT_COMMUNICATION.map(({ Icon, title, description }, index) => (
+              <StaggerItem
+                key={title}
+                from={index % 2 === 0 ? "left" : "right"}
+              >
                 <article className="flex items-start gap-4 border-l-2 border-[#F3C844] py-3 pl-5">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#927000]">
                     <Icon aria-hidden="true" className="h-5 w-5" />
                   </span>
                   <div>
                     <h3 className="font-serif text-base font-bold leading-snug text-[#222222]">
-                      {title}
+                      <WordReveal text={title} trigger="view" delay={0} />
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
                       {description}
@@ -443,14 +452,14 @@ export default function ParentsPageContent() {
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <ScrollReveal className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+            <Eyebrow align="center" className="mb-3 text-[#927000]">
               WHY PARENTS USE 8AM
-            </p>
+            </Eyebrow>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Stay informed with less effort.
+              <WordReveal text="Stay informed with less effort." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
               Find school information in one place and follow updates as they
@@ -459,14 +468,18 @@ export default function ParentsPageContent() {
           </ScrollReveal>
           <StaggerGrid className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {PARENT_BENEFITS.map((benefit, index) => (
-              <StaggerItem key={benefit.title} className="min-w-0">
+              <StaggerItem
+                key={benefit.title}
+                from={index % 2 === 0 ? "left" : "right"}
+                className="min-w-0"
+              >
                 <article>
-                  <p className="mb-3 text-xs font-bold tracking-[0.18em] text-[#927000]">
+                  <Eyebrow className="mb-3 text-xs text-[#927000]">
                     {String(index + 1).padStart(2, "0")}
-                  </p>
+                  </Eyebrow>
                   <div className="border-t border-[#D8D1C4] pt-4">
                     <h3 className="mb-2 font-serif text-base font-bold text-[#222222]">
-                      {benefit.title}
+                      <WordReveal text={benefit.title} trigger="view" delay={0} />
                     </h3>
                     <p className="text-sm leading-relaxed text-[#57534E]">
                       {benefit.description}
@@ -493,14 +506,14 @@ export default function ParentsPageContent() {
         />
         <div className="relative z-10 mx-auto max-w-6xl px-5 text-center md:px-8">
           <ScrollReveal className="mx-auto max-w-3xl">
-            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
+            <Eyebrow align="center" className="mb-4 text-[#F3C844]">
               GET STARTED
-            </p>
+            </Eyebrow>
             <h2
               className="mb-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Keep up with your child&apos;s school life.
+              <WordReveal text="Keep up with your child's school life." trigger="view" delay={0} />
             </h2>
             <p className="mx-auto max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
               Ask us how the 8am parent app works at your school.
@@ -508,8 +521,9 @@ export default function ParentsPageContent() {
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
                 href="#parent-information"
-                className="group inline-flex items-center justify-center rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-colors hover:bg-[#F7D66B]"
+                className="group relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-colors hover:bg-[#F7D66B]"
               >
+                <CtaShine />
                 <SlideLabel text="See Parent Features" />
               </Link>
               <Link

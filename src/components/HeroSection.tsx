@@ -7,8 +7,10 @@ import { m, useScroll, useTransform } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import {
   DrawUnderline,
+  Eyebrow,
   HeroEntrance,
   SlideLabel,
+  WordReveal,
 } from "@/components/MotionPrimitives";
 import { FEATURE_MODULES_LIST } from "@/lib/features";
 
@@ -34,7 +36,13 @@ export default function HeroSection() {
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="absolute -left-8 bottom-3 h-24 w-24 rounded-full bg-[#F3C844] sm:-left-12 sm:bottom-4 sm:h-40 sm:w-40 lg:bottom-10 lg:left-[-5rem] lg:h-64 lg:w-64"
-        />
+        >
+          <m.span
+            className="absolute inset-[-22%] rounded-full bg-[#F3C844] blur-2xl"
+            animate={{ opacity: [0.22, 0.5, 0.22] }}
+            transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </m.div>
         <m.div
           aria-hidden="true"
           style={{ y: circleRightY }}
@@ -43,7 +51,18 @@ export default function HeroSection() {
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
           className="absolute -right-8 bottom-5 h-24 w-24 rounded-full bg-[#F3C844] sm:-right-12 sm:bottom-8 sm:h-40 sm:w-40 lg:bottom-16 lg:right-[-5rem] lg:h-64 lg:w-64"
-        />
+        >
+          <m.span
+            className="absolute inset-[-22%] rounded-full bg-[#F3C844] blur-2xl"
+            animate={{ opacity: [0.22, 0.5, 0.22] }}
+            transition={{
+              duration: 3.4,
+              delay: 0.6,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+        </m.div>
 
         <m.figure
           style={{ y: photoY }}
@@ -53,6 +72,7 @@ export default function HeroSection() {
             className="relative h-full w-full"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -6 }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
@@ -75,6 +95,7 @@ export default function HeroSection() {
             className="relative h-full w-full"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -6 }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.55, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
@@ -90,20 +111,22 @@ export default function HeroSection() {
         </m.figure>
 
         <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-36 pt-8 text-center md:px-8 sm:pb-40 sm:pt-10 lg:py-16">
-          <HeroEntrance delay={0.04}>
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#74652F] sm:text-xs">
-              ONE PLATFORM FOR YOUR SCHOOL
-            </p>
-          </HeroEntrance>
-          <HeroEntrance delay={0.1}>
-            <h1
-              className="mb-5 max-w-3xl font-serif text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl"
-              style={{ fontFamily: "var(--font-serif)" }}
-            >
-              Run your school from{" "}
-              <DrawUnderline delay={0.32}>one simple place.</DrawUnderline>
-            </h1>
-          </HeroEntrance>
+          <Eyebrow
+            immediate
+            align="center"
+            className="mb-4 uppercase text-[#74652F]"
+          >
+            ONE PLATFORM FOR YOUR SCHOOL
+          </Eyebrow>
+          <h1
+            className="mb-5 max-w-3xl font-serif text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl md:text-5xl"
+            style={{ fontFamily: "var(--font-serif)" }}
+          >
+            <WordReveal text="Run your school from" delay={0.1} />{" "}
+            <DrawUnderline delay={0.58}>
+              <WordReveal text="one simple place." delay={0.34} />
+            </DrawUnderline>
+          </h1>
           <HeroEntrance delay={0.16}>
             <p className="mb-6 max-w-2xl text-xs leading-relaxed text-[#57534E] sm:text-sm md:text-base">
               {FEATURE_MODULES_LIST} in one connected platform for your school.

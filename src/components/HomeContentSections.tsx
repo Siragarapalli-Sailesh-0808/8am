@@ -9,11 +9,14 @@ import Link from "next/link";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 import {
   CountUp,
+  CtaShine,
+  Eyebrow,
   LayerReveal,
   ScrollReveal,
   SlideLabel,
   StaggerGrid,
   StaggerItem,
+  WordReveal,
 } from "@/components/MotionPrimitives";
 import { FEATURE_MODULES_LIST } from "@/lib/features";
 
@@ -84,14 +87,14 @@ export default function IntroductionSection() {
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <ScrollReveal className="mx-auto max-w-3xl text-center">
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+          <Eyebrow align="center" className="mb-3 text-[#927000]">
             ONE PLATFORM
-          </p>
+          </Eyebrow>
           <h2
             className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            One place for every school task.
+            <WordReveal text="One place for every school task." trigger="view" delay={0} />
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
             8am brings {FEATURE_MODULES_LIST} together in one school platform.
@@ -104,6 +107,7 @@ export default function IntroductionSection() {
           {INTRODUCTION_HIGHLIGHTS.map(({ Icon, ...highlight }, index) => (
             <StaggerItem
               key={highlight.title}
+              from={index % 3 === 0 ? "left" : index % 3 === 2 ? "right" : "up"}
               className={`mx-auto w-full px-0 text-center sm:px-2 ${
                 index === 2 ? "col-span-full md:col-span-1" : ""
               }`}
@@ -120,7 +124,7 @@ export default function IntroductionSection() {
                   className="mb-2 font-serif text-sm font-bold text-[#222222] md:text-lg"
                   style={{ fontFamily: "var(--font-serif)" }}
                 >
-                  {highlight.title}
+                  <WordReveal text={highlight.title} trigger="view" delay={0} />
                 </h3>
                 <p className="text-center text-[11px] leading-relaxed text-[#706A60] sm:text-xs">
                   {highlight.description}
@@ -150,14 +154,12 @@ export function Why8amSection() {
       />
       <div className="relative z-10 mx-auto grid max-w-6xl gap-6 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <ScrollReveal>
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-            WHY 8AM
-          </p>
+          <Eyebrow className="mb-3 text-[#927000]">WHY 8AM</Eyebrow>
           <h2
             className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            Made for daily school work.
+            <WordReveal text="Made for daily school work." trigger="view" delay={0} />
           </h2>
           <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
             8am keeps common school tasks in one easy-to-use platform.
@@ -166,21 +168,24 @@ export function Why8amSection() {
             className="mt-8 font-serif text-xl font-bold text-[#222222] sm:text-2xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            What makes 8am simple?
+            <WordReveal text="What makes 8am simple?" trigger="view" delay={0} />
           </h3>
         </ScrollReveal>
         <StaggerGrid className="grid gap-4 sm:grid-cols-2">
           {WHY_8AM_HIGHLIGHTS.map((highlight, index) => (
-            <StaggerItem key={highlight.title}>
+            <StaggerItem
+              key={highlight.title}
+              from={index % 2 === 0 ? "left" : "right"}
+            >
               <article
-                className={`h-full rounded-xl border p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-5 ${
+                className={`group h-full rounded-xl border p-4 transition-all duration-300 hover:-translate-y-2 hover:border-[#E0B100] hover:shadow-[0_14px_32px_rgba(64,59,50,0.1)] sm:p-5 ${
                   index === 1
                     ? "border-[#D6C16D] bg-[#F3C844]"
                     : "border-[#E8E2D3] bg-white"
                 }`}
               >
-                <h4 className="font-serif text-base font-bold leading-snug text-[#222222] sm:text-lg">
-                  {highlight.title}
+                <h4 className="relative inline-block font-serif text-base font-bold leading-snug text-[#222222] after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#927000] after:transition-transform after:duration-300 group-hover:after:scale-x-100 sm:text-lg">
+                  <WordReveal text={highlight.title} trigger="view" delay={0} />
                 </h4>
                 <p className="pt-4 text-sm leading-relaxed text-[#57534E]">
                   {highlight.description}
@@ -211,14 +216,14 @@ export function ExperienceSection() {
       <div className="relative z-10 mx-auto max-w-6xl px-5 md:px-8">
         <ScrollReveal className="grid gap-6 border-b border-[#E5DDCE] pb-7 md:grid-cols-[1.05fr_0.95fr] md:items-start md:gap-12 md:pb-9">
           <div>
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+            <Eyebrow className="mb-3 text-[#927000]">
               WHAT 8AM HELPS YOU DO
-            </p>
+            </Eyebrow>
             <h2
               className="max-w-2xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Less switching. More clarity.
+              <WordReveal text="Less switching. More clarity." trigger="view" delay={0} />
             </h2>
           </div>
           <div>
@@ -243,6 +248,7 @@ export function ExperienceSection() {
           {EXPERIENCE_HIGHLIGHTS.map((highlight, index) => (
             <StaggerItem
               key={highlight.title}
+              from={index % 3 === 0 ? "left" : index % 3 === 2 ? "right" : "up"}
               className={`${
                 index === 0
                   ? "md:pr-8"
@@ -272,7 +278,7 @@ export function ExperienceSection() {
                   </span>
                 </div>
                 <h3 className="font-serif text-lg font-bold text-[#222222] sm:text-xl">
-                  {highlight.title}
+                  <WordReveal text={highlight.title} trigger="view" delay={0} />
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
                   {highlight.description}
@@ -334,14 +340,12 @@ export function VisionSection() {
         </div>
 
         <ScrollReveal delay={0.08} className="max-w-xl">
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-            OUR VISION
-          </p>
+          <Eyebrow className="mb-3 text-[#927000]">OUR VISION</Eyebrow>
           <h2
             className="mb-5 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            A simpler school experience.
+            <WordReveal text="A simpler school experience." trigger="view" delay={0} />
           </h2>
           <p className="mb-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
             From ERP and Finance to Transport, LMS, and assessment, 8am brings
@@ -380,14 +384,12 @@ export function GetStartedSection() {
       />
       <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:px-8">
         <ScrollReveal>
-          <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
-            GET STARTED
-          </p>
+          <Eyebrow className="mb-4 text-[#F3C844]">GET STARTED</Eyebrow>
           <h2
             className="mb-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            Ready to simplify your school?
+            <WordReveal text="Ready to simplify your school?" trigger="view" delay={0} />
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
             Explore how {FEATURE_MODULES_LIST} work together for your school.
@@ -395,8 +397,9 @@ export function GetStartedSection() {
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/demo"
-              className="group inline-flex items-center justify-center rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-all hover:-translate-y-0.5 hover:bg-[#F7D66B]"
+              className="group relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-all hover:-translate-y-0.5 hover:bg-[#F7D66B]"
             >
+              <CtaShine />
               <SlideLabel text="Book a Demo" />
             </Link>
             <Link

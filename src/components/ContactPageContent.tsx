@@ -11,11 +11,14 @@ import {
 import Link from "next/link";
 import ContactEnquiryForm from "@/components/ContactEnquiryForm";
 import {
+  CtaShine,
+  Eyebrow,
   HeroEntrance,
   ScrollReveal,
   SlideLabel,
   StaggerGrid,
   StaggerItem,
+  WordReveal,
 } from "@/components/MotionPrimitives";
 import { FEATURE_MODULES_LIST } from "@/lib/features";
 import { EMAIL, PHONE_DISPLAY, PHONE_NUMBER } from "@/lib/site";
@@ -77,16 +80,12 @@ export default function ContactPageContent() {
       >
         <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-6 px-5 py-10 sm:min-h-[35rem] md:grid-cols-[1fr_0.85fr] md:px-8 md:py-12">
           <div className="relative z-10 min-w-0">
-            <HeroEntrance delay={0.04}>
-              <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-                GET IN TOUCH
-              </p>
-            </HeroEntrance>
-            <HeroEntrance delay={0.1}>
-              <h1 className="mb-5 max-w-xl font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
-                We&apos;d Love to Hear From You.
-              </h1>
-            </HeroEntrance>
+            <Eyebrow immediate className="mb-4 text-[#927000]">
+              GET IN TOUCH
+            </Eyebrow>
+            <h1 className="mb-5 max-w-xl font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
+              <WordReveal text="We'd Love to Hear From You." delay={0.1} />
+            </h1>
             <HeroEntrance delay={0.16}>
               <p className="mb-7 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
                 Have questions about {FEATURE_MODULES_LIST}? Our team can help
@@ -166,11 +165,11 @@ export default function ContactPageContent() {
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
         <ScrollReveal className="mx-auto max-w-4xl text-center">
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+          <Eyebrow align="center" className="mb-3 text-[#927000]">
             LET&apos;S CONNECT
-          </p>
+          </Eyebrow>
           <h2 className="mx-auto mb-4 max-w-3xl font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-            Let&apos;s Talk About the Modules Your School Needs.
+            <WordReveal text="Let's Talk About the Modules Your School Needs." trigger="view" delay={0} />
           </h2>
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#57534E] sm:text-base">
             Ask us about any 8am module, from ERP and Finance to Transport,
@@ -187,11 +186,9 @@ export default function ContactPageContent() {
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <ScrollReveal className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-                REACH OUT TO US
-              </p>
+              <Eyebrow className="mb-3 text-[#927000]">REACH OUT TO US</Eyebrow>
               <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-                We&apos;re Just a Message Away.
+                <WordReveal text="We're Just a Message Away." trigger="view" delay={0} />
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-[#57534E]">
@@ -200,14 +197,17 @@ export default function ContactPageContent() {
             </p>
           </ScrollReveal>
           <StaggerGrid className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {contactItems.map(({ title, description, href, Icon }) => (
-              <StaggerItem key={title}>
+            {contactItems.map(({ title, description, href, Icon }, index) => (
+              <StaggerItem
+                key={title}
+                from={index % 2 === 0 ? "left" : "right"}
+              >
                 <article className="group h-full rounded-xl border border-[#E8E2D3] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#D9BF6E] hover:shadow-lg sm:p-5">
                   <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF4D6] text-[#927000] transition-colors group-hover:bg-[#E0B100] group-hover:text-[#222222]">
                     <Icon aria-hidden="true" className="h-5 w-5" />
                   </span>
                   <h3 className="mb-2 text-sm font-semibold text-[#222222]">
-                    {title}
+                    <WordReveal text={title} trigger="view" delay={0} />
                   </h3>
                   {href ? (
                     <a
@@ -234,11 +234,9 @@ export default function ContactPageContent() {
       >
         <div className="mx-auto grid max-w-6xl gap-3 px-5 md:grid-cols-[0.75fr_1.25fr] md:items-center md:gap-10 md:px-8">
           <ScrollReveal>
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              SEND US AN ENQUIRY
-            </p>
+            <Eyebrow className="mb-3 text-[#927000]">SEND US AN ENQUIRY</Eyebrow>
             <h2 className="mb-2 max-w-md font-serif text-xl font-bold leading-tight text-[#222222] sm:mb-3 sm:text-3xl">
-              Tell Us How We Can Help.
+              <WordReveal text="Tell Us How We Can Help." trigger="view" delay={0} />
             </h2>
             <p className="text-xs leading-relaxed text-[#57534E] sm:text-base">
               Please share your details and message. Our team will get in touch
@@ -269,19 +267,20 @@ export default function ContactPageContent() {
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <ScrollReveal className="mb-9 max-w-2xl">
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              NEED HELP?
-            </p>
+            <Eyebrow className="mb-3 text-[#927000]">NEED HELP?</Eyebrow>
             <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-              Common Questions, Clear Answers.
+              <WordReveal text="Common Questions, Clear Answers." trigger="view" delay={0} />
             </h2>
           </ScrollReveal>
           <StaggerGrid className="grid gap-3 md:grid-cols-2">
-            {faqs.map(({ question, answer }) => (
-              <StaggerItem key={question}>
+            {faqs.map(({ question, answer }, index) => (
+              <StaggerItem
+                key={question}
+                from={index % 2 === 0 ? "left" : "right"}
+              >
                 <article className="h-full rounded-xl border border-[#E8E2D3] bg-white p-4 transition-colors hover:border-[#D9BF6E] sm:p-5">
                   <h3 className="mb-3 text-base font-semibold leading-snug text-[#222222]">
-                    {question}
+                    <WordReveal text={question} trigger="view" delay={0} />
                   </h3>
                   <p className="text-sm leading-relaxed text-[#57534E]">
                     {answer}
@@ -306,11 +305,11 @@ export default function ContactPageContent() {
           className="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#F3C844] opacity-10 sm:h-80 sm:w-80"
         />
         <ScrollReveal className="relative mx-auto max-w-6xl px-5 text-center md:px-8">
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
+          <Eyebrow align="center" className="mb-3 text-[#F3C844]">
             HERE WHEN YOU&apos;RE READY
-          </p>
+          </Eyebrow>
           <h2 className="mb-4 font-serif text-3xl font-bold leading-tight sm:text-4xl">
-            Need Help Choosing the Right Modules?
+            <WordReveal text="Need Help Choosing the Right Modules?" trigger="view" delay={0} />
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
             Tell us about your school, and we&apos;ll help you explore the
@@ -319,8 +318,9 @@ export default function ContactPageContent() {
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/demo"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#F3C844] px-6 py-3.5 text-sm font-semibold text-[#222222] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-[#F3C844] px-6 py-3.5 text-sm font-semibold text-[#222222] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
+              <CtaShine />
               <SlideLabel text="Book a Demo" />
               <ArrowRight
                 aria-hidden="true"

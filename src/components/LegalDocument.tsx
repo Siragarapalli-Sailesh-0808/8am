@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { WordReveal } from "@/components/MotionPrimitives";
 
 function renderInline(text: string): ReactNode[] {
   const nodes: ReactNode[] = [];
@@ -94,7 +95,7 @@ export default function LegalDocument({ markdown }: { markdown: string }) {
           key={`h1-${key}`}
           className="font-serif text-3xl font-bold leading-tight tracking-tight text-[#222222] sm:text-4xl"
         >
-          {renderInline(trimmed.slice(2))}
+          <WordReveal text={trimmed.slice(2)} trigger="view" delay={0} />
         </h1>,
       );
       key += 1;
@@ -108,7 +109,7 @@ export default function LegalDocument({ markdown }: { markdown: string }) {
           key={`h2-${key}`}
           className="mt-10 font-serif text-xl font-bold leading-tight text-[#222222] sm:text-2xl"
         >
-          {renderInline(trimmed.slice(3))}
+          <WordReveal text={trimmed.slice(3)} trigger="view" delay={0} />
         </h2>,
       );
       key += 1;

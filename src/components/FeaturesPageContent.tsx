@@ -1,7 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import FeatureGroupsSection from "@/components/FeatureGroupsSection";
-import { HeroEntrance, SlideLabel } from "@/components/MotionPrimitives";
+import {
+  Eyebrow,
+  HeroEntrance,
+  SlideLabel,
+  WordReveal,
+} from "@/components/MotionPrimitives";
 import WalkthroughCtaSection from "@/components/WalkthroughCtaSection";
 
 export default function FeaturesPageContent() {
@@ -10,16 +15,12 @@ export default function FeaturesPageContent() {
       <section className="relative flex min-h-[33rem] items-center overflow-hidden bg-[#FBF8F1] py-10 home-warm-background sm:min-h-[35rem] md:py-12">
         <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
           <div className="mx-auto max-w-4xl text-center">
-          <HeroEntrance delay={0.04}>
-            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-              THE 8AM SCHOOL PLATFORM
-            </p>
-          </HeroEntrance>
-          <HeroEntrance delay={0.1}>
-            <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
-              School work, organized in one place.
-            </h1>
-          </HeroEntrance>
+          <Eyebrow immediate align="center" className="mb-4 text-[#927000]">
+            THE 8AM SCHOOL PLATFORM
+          </Eyebrow>
+          <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-[#222222] sm:text-5xl md:text-6xl">
+            <WordReveal text="School work, organized in one place." delay={0.1} />
+          </h1>
           <HeroEntrance delay={0.16}>
             <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-[#57534E] sm:text-base">
               Explore ERP, finance, HR, transport, communication, CRM, LMS, grade

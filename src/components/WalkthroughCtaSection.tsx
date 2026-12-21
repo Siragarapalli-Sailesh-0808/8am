@@ -1,6 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { ScrollReveal, SlideLabel } from "@/components/MotionPrimitives";
+import {
+  CtaShine,
+  Eyebrow,
+  ScrollReveal,
+  SlideLabel,
+  WordReveal,
+} from "@/components/MotionPrimitives";
 
 interface WalkthroughCtaSectionProps {
   id?: string;
@@ -39,11 +45,9 @@ export default function WalkthroughCtaSection({
       />
       <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:px-8">
         <ScrollReveal className="min-w-0">
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
-            {eyebrow}
-          </p>
+          <Eyebrow className="mb-3 text-[#F3C844]">{eyebrow}</Eyebrow>
           <h2 className="font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
-            {heading}
+            <WordReveal text={heading} trigger="view" delay={0} />
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
             {description}
@@ -73,8 +77,9 @@ export default function WalkthroughCtaSection({
           <div className="mt-5 flex flex-col gap-2.5 sm:flex-row md:flex-col lg:flex-row">
             <Link
               href="/demo"
-              className="group inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#222222] px-5 py-3 text-sm font-semibold text-[#F3C844] transition-colors hover:bg-[#333333]"
+              className="group relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-lg bg-[#222222] px-5 py-3 text-sm font-semibold text-[#F3C844] transition-colors hover:bg-[#333333]"
             >
+              <CtaShine />
               <SlideLabel text="Book a Demo" />
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>

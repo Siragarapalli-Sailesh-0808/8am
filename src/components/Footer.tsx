@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ScrollReveal } from "@/components/MotionPrimitives";
+import { ScrollReveal, WordReveal } from "@/components/MotionPrimitives";
 import { EMAIL, PHONE_NUMBER } from "@/lib/site";
 
 const quickLinks = [
@@ -43,7 +43,7 @@ export default function Footer() {
 
           <nav aria-label="Quick Links" className="lg:text-right">
             <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em]">
-              Quick Links
+              <WordReveal text="Quick Links" trigger="view" delay={0} />
             </h2>
             <ul className="space-y-2 lg:flex lg:flex-col lg:items-end">
               {quickLinks.map((link) => (
@@ -58,7 +58,7 @@ export default function Footer() {
 
           <div className="lg:text-right">
             <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em]">
-              Get in Touch
+              <WordReveal text="Get in Touch" trigger="view" delay={0} />
             </h2>
             <ul className="space-y-2 lg:flex lg:flex-col lg:items-end">
               <li>
@@ -81,7 +81,7 @@ export default function Footer() {
 
           <div className="lg:text-right">
             <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em]">
-              Follow Us
+              <WordReveal text="Follow Us" trigger="view" delay={0} />
             </h2>
             <ul className="space-y-2 lg:flex lg:flex-col lg:items-end">
               {socialNetworks.map((network) => (
@@ -94,7 +94,7 @@ export default function Footer() {
 
           <nav aria-label="Legal" className="lg:text-right">
             <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em]">
-              Legal
+              <WordReveal text="Legal" trigger="view" delay={0} />
             </h2>
             <ul className="space-y-2 lg:flex lg:flex-col lg:items-end">
               <li>

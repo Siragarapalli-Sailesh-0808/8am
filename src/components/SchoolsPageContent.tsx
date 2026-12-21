@@ -7,12 +7,15 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import {
+  CtaShine,
+  Eyebrow,
   HeroEntrance,
   LineDraw,
   ScrollReveal,
   SlideLabel,
   StaggerGrid,
   StaggerItem,
+  WordReveal,
 } from "@/components/MotionPrimitives";
 import SchoolTechIllustration from "@/components/SchoolTechIllustration";
 
@@ -48,19 +51,15 @@ export default function SchoolsPageContent() {
       >
         <div className="relative mx-auto grid min-h-[33rem] max-w-6xl items-center gap-6 px-5 py-10 sm:min-h-[35rem] md:grid-cols-2 md:px-8 md:py-12">
           <div className="relative z-10 min-w-0">
-            <HeroEntrance delay={0.04}>
-              <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
-                FOR SCHOOLS
-              </p>
-            </HeroEntrance>
-            <HeroEntrance delay={0.1}>
-              <h1
-                className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
-                style={{ fontFamily: "var(--font-serif)" }}
-              >
-                A simpler way to manage your school.
-              </h1>
-            </HeroEntrance>
+            <Eyebrow immediate className="mb-4 text-[#927000]">
+              FOR SCHOOLS
+            </Eyebrow>
+            <h1
+              className="mb-5 font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-5xl"
+              style={{ fontFamily: "var(--font-serif)" }}
+            >
+              <WordReveal text="A simpler way to manage your school." delay={0.1} />
+            </h1>
             <HeroEntrance delay={0.16}>
               <p className="mb-6 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
                 Bring school administration, staff, academic planning, and daily
@@ -104,14 +103,14 @@ export default function SchoolsPageContent() {
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <ScrollReveal className="mx-auto mb-8 max-w-2xl text-center md:mb-10">
-            <p className="mb-3 text-[10px] font-semibold tracking-[0.2em] text-[#927000] sm:text-xs">
+            <Eyebrow align="center" className="mb-3 text-[#927000]">
               SCHOOL TEAM ACCESS
-            </p>
+            </Eyebrow>
             <h2
               className="mb-4 font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              A role for everyone on your team.
+              <WordReveal text="A role for everyone on your team." trigger="view" delay={0} />
             </h2>
             <p className="text-sm leading-relaxed text-[#57534E] sm:text-base">
               Give owners, principals, administrators, teachers, and staff
@@ -124,8 +123,11 @@ export default function SchoolsPageContent() {
               delay={0.2}
               className="absolute left-[12.5%] right-[12.5%] top-[57px] hidden h-px bg-[#D8C78D] lg:block"
             />
-            {SCHOOL_ROLES.map(({ Icon, ...role }) => (
-              <StaggerItem key={role.title}>
+            {SCHOOL_ROLES.map(({ Icon, ...role }, index) => (
+              <StaggerItem
+                key={role.title}
+                from={index % 2 === 0 ? "left" : "right"}
+              >
                 <article className="relative flex flex-col items-center text-center">
                   <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#E8E2D3] bg-[#FBF8F1] text-[#927000]">
                     <Icon aria-hidden="true" className="h-5 w-5" />
@@ -136,7 +138,7 @@ export default function SchoolsPageContent() {
                   />
                   <div className="mt-4">
                     <h4 className="mb-2 font-serif text-base font-bold leading-snug text-[#222222]">
-                      {role.title}
+                      <WordReveal text={role.title} trigger="view" delay={0} />
                     </h4>
                     <p className="text-sm leading-relaxed text-[#57534E]">
                       {role.description}
@@ -163,14 +165,12 @@ export default function SchoolsPageContent() {
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 md:grid-cols-[1.05fr_0.95fr] md:px-8">
           <ScrollReveal>
-            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#F3C844] sm:text-xs">
-              GET STARTED
-            </p>
+            <Eyebrow className="mb-4 text-[#F3C844]">GET STARTED</Eyebrow>
             <h2
               className="mb-5 font-serif text-3xl font-bold leading-tight sm:text-4xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              See how 8am can help your school.
+              <WordReveal text="See how 8am can help your school." trigger="view" delay={0} />
             </h2>
             <p className="mb-6 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
               See how 8am helps school leaders and staff keep essential
@@ -179,8 +179,9 @@ export default function SchoolsPageContent() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/demo"
-                className="group inline-flex items-center justify-center rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-all hover:-translate-y-0.5 hover:bg-[#F7D66B]"
+                className="group relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-[#F3C844] px-6 py-3 text-sm font-semibold text-[#222222] transition-all hover:-translate-y-0.5 hover:bg-[#F7D66B]"
               >
+                <CtaShine />
                 <SlideLabel text="Book a Demo" />
               </Link>
               <Link

@@ -2,9 +2,14 @@ import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import FeatureCapabilityPreview from "@/components/FeatureCapabilityPreview";
 import {
+  Eyebrow,
   HeroEntrance,
   ScrollReveal,
   SlideLabel,
+  SlideReveal,
+  StaggerGrid,
+  StaggerItem,
+  WordReveal,
 } from "@/components/MotionPrimitives";
 import WalkthroughCtaSection from "@/components/WalkthroughCtaSection";
 import {
@@ -27,11 +32,11 @@ function FeatureDetails({
 
   return (
     <div>
-      <p className="mb-4 break-words text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs sm:tracking-[0.2em]">
+      <Eyebrow className="mb-4 break-words text-[#927000]">
         {displayTitle.toUpperCase()}
-      </p>
+      </Eyebrow>
       <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-        {feature.title}
+        <WordReveal text={feature.title} trigger="view" delay={0} />
       </h2>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
         {feature.description}
@@ -64,38 +69,42 @@ function FeaturePoints({
 
   if (style === "cards") {
     return (
-      <ul className="grid gap-3 sm:grid-cols-2">
-        {points.map((point) => (
-          <li
+      <StaggerGrid className="grid gap-3 sm:grid-cols-2">
+        {points.map((point, index) => (
+          <StaggerItem
             key={point}
-            className="flex items-start gap-3 rounded-xl border border-[#E8E2D3] bg-white/80 p-4 text-sm leading-relaxed text-[#57534E]"
+            from={index % 2 === 0 ? "left" : "right"}
           >
-            <Check
-              aria-hidden="true"
-              className="mt-0.5 h-4 w-4 shrink-0 text-[#927000]"
-            />
-            {point}
-          </li>
+            <div className="flex h-full items-start gap-3 rounded-xl border border-[#E8E2D3] bg-white/80 p-4 text-sm leading-relaxed text-[#57534E] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#E0B100] hover:shadow-[0_10px_24px_rgba(64,59,50,0.08)]">
+              <Check
+                aria-hidden="true"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#927000]"
+              />
+              {point}
+            </div>
+          </StaggerItem>
         ))}
-      </ul>
+      </StaggerGrid>
     );
   }
 
   if (style === "grid") {
     return (
-      <ul className="grid gap-3 sm:grid-cols-3">
+      <StaggerGrid className="grid gap-3 sm:grid-cols-3">
         {points.map((point, index) => (
-          <li
+          <StaggerItem
             key={point}
-            className="rounded-xl bg-[#F8F6F0] p-4 text-sm leading-relaxed text-[#57534E]"
+            from={index % 3 === 0 ? "left" : index % 3 === 2 ? "right" : "up"}
           >
-            <span className="mb-2 block text-[9px] font-bold tracking-widest text-[#927000]">
-              0{index + 1}
-            </span>
-            {point}
-          </li>
+            <div className="h-full rounded-xl bg-[#F8F6F0] p-4 text-sm leading-relaxed text-[#57534E] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_10px_24px_rgba(64,59,50,0.08)]">
+              <span className="mb-2 block text-[9px] font-bold tracking-widest text-[#927000]">
+                0{index + 1}
+              </span>
+              {point}
+            </div>
+          </StaggerItem>
         ))}
-      </ul>
+      </StaggerGrid>
     );
   }
 
@@ -149,11 +158,9 @@ export default function FeatureModulePage({
                 </span>
               </div>
             </HeroEntrance>
-            <HeroEntrance delay={0.1}>
-              <h1 className="max-w-xl font-serif text-3xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-4xl">
-                {module.heroTitle}
-              </h1>
-            </HeroEntrance>
+            <h1 className="max-w-xl font-serif text-3xl font-bold leading-[1.08] tracking-tight text-[#222222] sm:text-4xl">
+              <WordReveal text={module.heroTitle} delay={0.1} />
+            </h1>
             <HeroEntrance delay={0.16}>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#57534E] sm:text-base">
                 {module.heroDescription}
@@ -206,27 +213,29 @@ export default function FeatureModulePage({
                 </span>
               </div>
 
-              <ul className="space-y-3">
+              <StaggerGrid className="space-y-3">
                 {module.features.map((feat, idx) => (
-                  <li key={feat.title}>
+                  <StaggerItem key={feat.title} from="right">
                     <Link
                       href={`#module-capability-${idx + 1}`}
-                      className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#EEE8DC] bg-[#FBF8F1]/60 px-4 py-3 text-sm font-semibold text-[#222222] transition-colors hover:border-[#E0B100] hover:bg-[#FFFBF0]"
+                      className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-[#EEE8DC] bg-[#FBF8F1]/60 px-4 py-3 text-sm font-semibold text-[#222222] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#E0B100] hover:bg-[#FFFBF0] hover:shadow-[0_10px_24px_rgba(64,59,50,0.08)]"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
                         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FFF4D6] text-[9px] font-bold text-[#927000]">
                           0{idx + 1}
                         </span>
-                        <span className="truncate">{feat.title}</span>
+                        <span className="relative truncate after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[#F3C844] after:transition-transform after:duration-300 group-hover:after:scale-x-100">
+                          {feat.title}
+                        </span>
                       </span>
                       <ArrowRight
                         aria-hidden="true"
                         className="h-3.5 w-3.5 shrink-0 text-[#927000] transition-transform group-hover:translate-x-0.5"
                       />
                     </Link>
-                  </li>
+                  </StaggerItem>
                 ))}
-              </ul>
+              </StaggerGrid>
             </div>
           </HeroEntrance>
         </div>
@@ -239,11 +248,11 @@ export default function FeatureModulePage({
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="border-t border-[#E8E2D3] py-10 md:py-12">
             <ScrollReveal className="mx-auto max-w-4xl text-center">
-              <p className="mb-4 break-words text-[10px] font-semibold tracking-[0.16em] text-[#927000] sm:text-xs sm:tracking-[0.2em]">
+              <Eyebrow align="center" className="mb-4 break-words text-[#927000]">
                 {module.introLabel}
-              </p>
+              </Eyebrow>
               <h2 className="font-serif text-3xl font-bold leading-tight text-[#222222] sm:text-4xl">
-                {module.introTitle}
+                <WordReveal text={module.introTitle} trigger="view" delay={0} />
               </h2>
               <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-[#57534E] sm:text-base">
                 {module.introDescription}
@@ -260,17 +269,27 @@ export default function FeatureModulePage({
           const points = (
             <FeaturePoints points={feature.points} style={design.pointsStyle} />
           );
+          const reverse = design.layout === "reverse";
           const details = (
-            <ScrollReveal className="min-w-0 space-y-8">
+            <SlideReveal
+              from={reverse ? "right" : "left"}
+              className="min-w-0 space-y-8"
+            >
               <FeatureDetails module={module} feature={feature} />
               {points}
-            </ScrollReveal>
+            </SlideReveal>
           );
           const preview = (
-            <FeatureCapabilityPreview
-              label={displayTitle}
-              scene={scene}
-            />
+            <SlideReveal
+              from={reverse ? "left" : "right"}
+              delay={0.08}
+              className="min-w-0"
+            >
+              <FeatureCapabilityPreview
+                label={displayTitle}
+                scene={scene}
+              />
+            </SlideReveal>
           );
           const sectionBackground =
             design.scene.kind === "fee-plan"
