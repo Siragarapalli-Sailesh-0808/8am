@@ -431,7 +431,7 @@ function DemoBookingScene() {
         <rect
           x="22"
           y="344"
-          width="192"
+          width="210"
           height="44"
           rx="22"
           fill="#FFFFFF"
