@@ -159,15 +159,6 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-h1 .font-serif,
-h2 .font-serif {
-  font-family: "ITC Avant Garde Gothic", "Century Gothic", "Poppins", sans-serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  padding-bottom: 0.06em;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

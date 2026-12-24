@@ -1535,7 +1535,6 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           note: "Inquiry logged",
           nodeClass: "border-[#E0B100] bg-[#FFF4D6] text-[#927000]",
           active: false,
-          completed: true,
         },
         {
           label: scene.labels[1],
@@ -1543,7 +1542,6 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           note: "Call recorded",
           nodeClass: "border-[#E0B100] bg-[#FFF4D6] text-[#927000]",
           active: false,
-          completed: true,
         },
         {
           label: scene.labels[2],
@@ -1551,7 +1549,6 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           note: "Institution visit",
           nodeClass: "border-[#F3C844] bg-[#F3C844] text-[#222222] ring-4 ring-[#FFF4D6]",
           active: true,
-          completed: false,
         },
         {
           label: "Joined",
@@ -1559,7 +1556,6 @@ function SceneContent({ scene }: { scene: FeaturePreviewScene }) {
           note: "Student enrolled",
           nodeClass: "border-[#222222] bg-[#222222] text-[#F3C844]",
           active: false,
-          completed: false,
         },
       ];
 

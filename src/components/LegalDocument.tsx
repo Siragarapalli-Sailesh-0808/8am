@@ -229,5 +229,5 @@ export default function LegalDocument({ markdown }: { markdown: string }) {
     key += 1;
   }
 
-  return <article className="legal-document">{blocks}</article>;
+  return <article>{blocks}</article>;
 }
